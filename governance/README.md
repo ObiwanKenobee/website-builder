@@ -27,7 +27,15 @@ This directory contains the proposed governance charters and the process materia
 | [Member Nomination Template](member-nomination-template.md) | Fair, accessible and privacy-conscious selection process for governance roles |
 | [Meeting and Decision Record Template](meeting-decision-record-template.md) | Reusable record for meetings, conflicts, decisions, dissent and action tracking |
 
-## 3. Proposed governance architecture
+## 3. Current posture and next action
+
+The four charters and five establishment tools are now present in the repository. This is a documentation milestone only. Consultation has not been opened, no nominations are being accepted, no governing body has been appointed and no charter has been adopted.
+
+The next legitimate action is to identify the responsible founding authority and a time-limited temporary convenor, confirm resources and establish a privacy-safe route for public and community feedback. Only then should the convenor publish dates and issue the invitation described in the [Public Consultation Protocol](public-consultation-protocol.md).
+
+Do not publish an active nomination call until the selection process, selection panel, accessibility support and secure submission channel have been approved.
+
+## 4. Proposed governance architecture
 
 The proposed architecture separates strategic oversight from community authority and independent review:
 
@@ -39,7 +47,7 @@ The proposed architecture separates strategic oversight from community authority
 
 The exact legal form, relationship between bodies, authority of office-holders and appointment mechanism must be confirmed by the responsible organization before adoption.
 
-## 4. Non-negotiable establishment conditions
+## 5. Non-negotiable establishment conditions
 
 Before public nominations or formal appointments begin:
 
@@ -53,7 +61,7 @@ Before public nominations or formal appointments begin:
 
 If these conditions cannot be met, continue with document review and planning; do not stage a simulated election or announce a body as operational.
 
-## 5. Decision-making safeguards
+## 6. Decision-making safeguards
 
 - Individual consent, collective authorization and independent ethics approval are distinct safeguards.
 - A Committee vote cannot waive participant rights, legal duties, independent ethics decisions or legitimate community authority.
@@ -63,7 +71,7 @@ If these conditions cannot be met, continue with document review and planning; d
 - Conflicts, dissent, abstentions, recusals, decisions and action owners must be recorded.
 - Public records should be transparent by default while protecting personal, sensitive, confidential and security-relevant information.
 
-## 6. Status register
+## 7. Status register
 
 Update this table only when there is evidence of completion. Link to a public record where safe; store confidential evidence in an approved restricted location and reference it without exposing protected information.
 
@@ -81,7 +89,7 @@ Update this table only when there is evidence of completion. Link to a public re
 | Ethics/data oversight capability operational | Not started | Named accountable people, expertise and escalation procedure |
 | First annual plan, budget and review calendar approved | Not started | Approved plan and meeting schedule |
 
-## 7. Relationship to the wider Platform
+## 8. Relationship to the wider Platform
 
 - [Platform overview](../docs/overview.md)
 - [Research methodology](../docs/research-methodology.md)

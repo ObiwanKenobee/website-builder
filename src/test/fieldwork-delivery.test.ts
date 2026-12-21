@@ -50,6 +50,7 @@ const brief: CommunityDecisionBrief = {
 
 function evidenceRecord(input: {
   id: string;
+  themeId?: string;
   decisionBriefId?: string;
   projectId?: string;
   sourceLabel?: string;
@@ -65,6 +66,7 @@ function evidenceRecord(input: {
     accessBasis: "community-authorized",
     permissionReference: "permission-ref-01",
     finding: "The service record documents interruptions and maintenance visits.",
+    themeId: input.themeId,
     decisionBriefId: input.decisionBriefId,
     projectId: input.projectId,
     reviewStatus: "draft",
@@ -158,6 +160,23 @@ describe("fieldwork delivery traceability", () => {
     expect(result.project.status).toBe("proposed");
     expect(result.project.sourceEvidenceIds).toEqual(["evidence-brief"]);
     expect(result.project.actions).toEqual([]);
+  });
+
+  it("carries reviewed evidence from the shared theme into a later decision project", () => {
+    const themeEvidence = evidenceRecord({
+      id: "evidence-theme",
+      themeId: brief.themeId,
+    });
+    const result = createProjectFromBrief({
+      id: "project-from-theme",
+      createdAt: "2026-12-07T10:00:00.000Z",
+      brief,
+      evidence: [themeEvidence],
+    });
+
+    expect(result.allowed).toBe(true);
+    if (!result.allowed) return;
+    expect(result.project.sourceEvidenceIds).toEqual(["evidence-theme"]);
   });
 
   it("does not promote deliberation or a brief without reviewed evidence into a project", () => {

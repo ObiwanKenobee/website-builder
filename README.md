@@ -135,17 +135,20 @@ src/
 ├── components/
 │   ├── household-reflection.tsx       # Six-domain reflection interface
 │   ├── household-workspace.tsx        # Resources, needs, aspirations, evidence and priorities
+│   └── community-decision-studio.tsx  # Shared themes, commons and decision briefs
 │   └── ui/                            # Reusable interface primitives
 ├── lib/
 │   ├── household-reflection.ts        # Reflection domains and summary
-│   └── household-workspace.ts         # Workspace types and pure helpers
+│   ├── household-workspace.ts         # Household workspace types and helpers
+│   └── community-intelligence.ts      # Community and decision models
 ├── routes/
 │   ├── __root.tsx                     # Application shell and site metadata
 │   └── index.tsx                      # Platform homepage and workspace entry point
 ├── test/
 │   ├── app-routing.test.tsx
 │   ├── household-reflection.test.ts
-│   └── household-workspace.test.ts
+│   ├── household-workspace.test.ts
+│   └── community-intelligence.test.ts
 └── styles.css                         # Design tokens, layout and responsive styles
 ```
 

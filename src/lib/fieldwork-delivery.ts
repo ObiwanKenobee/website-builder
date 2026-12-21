@@ -39,6 +39,11 @@ export function reviewEvidenceMetadata(input: {
   if (!Number.isFinite(Date.parse(input.reviewedAt))) {
     reasons.push("The evidence review timestamp is missing or invalid.");
   }
+  if (Number.isFinite(Date.parse(input.evidence.collectedAt)) &&
+      Number.isFinite(Date.parse(input.reviewedAt)) &&
+      Date.parse(input.reviewedAt) < Date.parse(input.evidence.collectedAt)) {
+    reasons.push("The evidence review cannot pre-date the evidence collection date.");
+  }
   if (input.evidence.reviewStatus === "contested") {
     reasons.push("Contested evidence cannot be marked as reviewed without first resolving or documenting the contest.");
   }
@@ -122,6 +127,9 @@ export function createProjectFromBrief(input: {
   if (!brief.selectedOptionId) {
     reasons.push("The decision brief must identify a selected response option.");
   }
+  if (brief.selectedOptionId && !brief.optionsConsidered.some((option) => option.id === brief.selectedOptionId)) {
+    reasons.push("The selected response option must exist in the decision brief snapshot.");
+  }
   if (!brief.firstStep.trim()) reasons.push("The decision brief must include a practical first step.");
   if (!brief.steward.trim()) reasons.push("The decision brief must name an accountable steward role.");
 
@@ -185,6 +193,28 @@ export function evaluateActionCompletion(
     if (!evidenceIsReviewed(item)) {
       reasons.push(`Evidence '${item.title}' has not completed provenance review.`);
     }
+  }
+
+  return { allowed: reasons.length === 0, reasons };
+}
+
+export function evaluateProjectCompletion(
+  project: DeliveryProject,
+  evidence: TraceableEvidence[],
+): { allowed: boolean; reasons: string[] } {
+  const reasons: string[] = [];
+
+  if (project.actions.length === 0) {
+    reasons.push("A project needs at least one recorded action before it can be marked completed.");
+  }
+
+  for (const action of project.actions) {
+    if (action.status !== "completed") {
+      reasons.push(`Action '${action.title}' is not marked complete.`);
+      continue;
+    }
+    const check = evaluateActionCompletion(action, project, evidence);
+    reasons.push(...check.reasons);
   }
 
   return { allowed: reasons.length === 0, reasons };

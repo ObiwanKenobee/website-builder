@@ -256,6 +256,12 @@ describe("fieldwork delivery traceability", () => {
       sourceLabel: "Service-point mapping record",
     });
     expect(evaluateActionCompletion(withEvidence, project, [scopedEvidence]).allowed).toBe(true);
+    expect(
+      evaluateActionCompletion({ ...withEvidence, status: "planned" }, project, [scopedEvidence]).allowed,
+    ).toBe(false);
+    expect(
+      evaluateActionCompletion({ ...withEvidence, status: "blocked" }, project, [scopedEvidence]).allowed,
+    ).toBe(false);
     expect(evaluateActionCompletion(withEvidence, { ...project, status: "proposed" }, [scopedEvidence]).allowed).toBe(false);
     expect(
       evaluateActionCompletion(withEvidence, { ...project, planningAuthorizationReference: "" }, [scopedEvidence]).allowed,

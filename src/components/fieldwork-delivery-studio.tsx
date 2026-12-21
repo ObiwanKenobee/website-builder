@@ -120,7 +120,7 @@ function SelectField({
 }
 
 function StatusLabel({ value }: { value: string }) {
-  return <span className={`delivery-status is-${value}`}>{value.replaceAll("-", " ")}</span>;
+  return <span className={`delivery-status is-${value}`}>{value.replace(/-/g, " ")}</span>;
 }
 
 export function FieldworkDeliveryStudio({
@@ -312,7 +312,7 @@ export function FieldworkDeliveryStudio({
       : item));
     setFeedback(nextStatus === "completed"
       ? "Action marked complete with reviewed delivery evidence. This is a record of the entered evidence, not an independent audit."
-      : `Action status updated to ${nextStatus.replaceAll("-", " ")}.`);
+      : `Action status updated to ${nextStatus.replace(/-/g, " ")}.`);
   };
 
   const markProjectCompleted = (project: DeliveryProject) => {
@@ -477,7 +477,7 @@ export function FieldworkDeliveryStudio({
               <small>{item.sourceLabel} · {item.sourceType}</small>
               <p>{item.finding || "No finding entered."}</p>
               <p><b>Limitation:</b> {item.limitations}</p>
-              <div className="delivery-record__meta"><span>Access: {item.accessBasis.replaceAll("-", " ")}</span><span>Reviewed by: {item.reviewedByRole ?? "Not reviewed"}</span></div>
+              <div className="delivery-record__meta"><span>Access: {item.accessBasis.replace(/-/g, " ")}</span><span>Reviewed by: {item.reviewedByRole ?? "Not reviewed"}</span></div>
               {item.reviewStatus === "draft" && (
                 <button type="button" className="delivery-text-button" onClick={() => reviewEvidence(item)}>Review provenance fields</button>
               )}
@@ -510,7 +510,7 @@ export function FieldworkDeliveryStudio({
                 <small>{project.actions.length} actions · {project.sourceEvidenceIds.length} originating evidence items</small>
               </button>
               {project.status !== "completed" && (
-                <div className="delivery-action__controls" style={{ padding: "0 15px 8px" }}>
+                <div className="delivery-project__actions">
                   <button type="button" className="delivery-text-button" onClick={() => markProjectCompleted(project)}>Mark project complete</button>
                 </div>
               )}

@@ -213,6 +213,16 @@ describe("fieldwork delivery traceability", () => {
       projectId: "another-project",
     });
     expect(evaluateActionCompletion(withEvidence, project, [wrongProjectEvidence]).allowed).toBe(false);
+
+    const selfReviewedEvidence = {
+      ...scopedEvidence,
+      reviewedByRole: action.accountableRole,
+    };
+    const selfReview = evaluateActionCompletion(withEvidence, project, [selfReviewedEvidence]);
+    expect(selfReview.allowed).toBe(false);
+    expect(selfReview.reasons).toContain(
+      "Delivery evidence was reviewed by the same role accountable for the action.",
+    );
   });
 
   it("marks a project complete only after every action has reviewed delivery evidence", () => {
@@ -275,6 +285,21 @@ describe("fieldwork delivery traceability", () => {
         review: { ...humanReview, reviewerRole: project.stewardRole },
       }).allowed,
     ).toBe(false);
+
+    const selfReviewedVerification = [
+      evidence[0],
+      { ...evidence[1], reviewedByRole: humanReview.reviewerRole },
+    ];
+    const sameRoleReview = evaluateOutcomeReview({
+      outcome,
+      project,
+      evidence: selfReviewedVerification,
+      review: humanReview,
+    });
+    expect(sameRoleReview.allowed).toBe(false);
+    expect(sameRoleReview.reasons).toContain(
+      "The verification evidence was reviewed by the same role now recording the outcome review.",
+    );
   });
 
   it("records a human review without converting it into an automatic impact or causal claim", () => {

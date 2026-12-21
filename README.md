@@ -256,6 +256,21 @@ Do not enter names, precise addresses, identification numbers, financial account
 
 Evidence notes can be linked to proposed priorities within the same framework dimension, retaining the source's limitation alongside the finding. The workspace is a planning and conversation aid—not a validated household assessment, eligibility instrument, poverty classification or composite flourishing score. Its categories and indicators require contextual adaptation and validation with the people who will use them.
 
+## 🧭 Community Intelligence & Decision Studio
+
+The homepage also includes a local-first community facilitation workbench with four connected areas:
+
+- **Community themes** — record community-defined pressures and opportunities at an agreed geographic scope, including affected groups and existing responses.
+- **Commons & partners** — map collective assets and record institutional relationships with explicit engagement states (identified, invited, exploring, committed or delivered).
+- **Decision studio** — compare response options across equity and dignity, feasibility, long-term resilience and ecological effects. Ratings are qualitative prompts, not weighted scores or automated rankings.
+- **Decision briefs** — record the question, options considered, selected path (or explicitly open deliberation), community reasoning, voices still to hear, unresolved issues, safeguards, next step, steward and review point.
+
+### Community intelligence data boundary
+
+Community notes are facilitator-entered and held in React memory only. This prototype does not automatically aggregate data from household workspaces, infer representation or consent, establish consensus, contact partners, or claim an institutional commitment unless the facilitator records that status. Refreshing or leaving the page clears the session. Do not enter personal names, exact household locations or sensitive personal data.
+
+A decision brief is a structured record, not proof of consent, democratic legitimacy, legal approval or impact. The qualitative trade-off review does not calculate a winner. Community governance, representation, consent, dissent, evidence quality, safeguarding and independent review must be established before live institutional use or multi-party data collection.
+
 ## 🤝 Contributing
 
 We welcome contributions from researchers, practitioners, policymakers, community leaders, faith institutions, technologists, and households themselves.

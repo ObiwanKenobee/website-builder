@@ -1,8 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import {
   ArrowRight,
-  Check,
-  ChevronDown,
   Compass,
   FileText,
   Handshake,
@@ -37,6 +35,7 @@ import {
   type PartnerEngagement,
   type TradeoffDimension,
   type TradeoffRating,
+  type LucideIcon,
 } from "@/lib/community-intelligence";
 
 type StudioTab = "overview" | "themes" | "commons" | "options" | "briefs";
@@ -461,7 +460,7 @@ export function CommunityDecisionStudio() {
     }));
   };
 
-  const tabs: { id: StudioTab; label: string; count?: number; icon: typeof Compass }[] = [
+  const tabs: { id: StudioTab; label: string; count?: number; icon: LucideIcon }[] = [
     { id: "overview", label: "Overview", icon: Compass },
     { id: "themes", label: "Shared themes", count: summary.themes, icon: Waves },
     { id: "commons", label: "Assets & partners", count: summary.assets + summary.partners, icon: Handshake },
@@ -627,7 +626,7 @@ export function CommunityDecisionStudio() {
                 {data.assets.map((asset) => (
                   <article className="community-list-row" key={asset.id}>
                     <span><Sprout size={16} /></span>
-                    <div><strong>{asset.title}</strong><small>{assetTypeOptions.find((item) => item.value === asset.type)?.label} · {stewardOptions.find((item) => item.value === asset.steward)?.label}</small>{asset.contribution && <p>{asset.contribution}</p>}</div>
+                    <div><strong>{asset.title}</strong><small>{assetTypeOptions.find((item) => item.value === asset.type)?.label} · {stewardOptions.find((item) => item.value === asset.steward)?.label}</small>{asset.themeId && <small>Theme: {data.themes.find((theme) => theme.id === asset.themeId)?.title}</small>}{asset.contribution && <p>{asset.contribution}</p>}</div>
                     <button type="button" aria-label={`Remove asset ${asset.title}`} onClick={() => removeAsset(asset.id)}><Trash2 size={13} /></button>
                   </article>
                 ))}
@@ -649,7 +648,7 @@ export function CommunityDecisionStudio() {
                 {data.partners.map((partner) => (
                   <article className="community-list-row" key={partner.id}>
                     <span><Handshake size={16} /></span>
-                    <div><strong>{partner.organisation}</strong><small>{partner.role || "Role not specified"} · {engagementOptions.find((item) => item.value === partner.engagement)?.label}</small>{partner.contribution && <p>{partner.contribution}</p>}</div>
+                    <div><strong>{partner.organisation}</strong><small>{partner.role || "Role not specified"} · {engagementOptions.find((item) => item.value === partner.engagement)?.label}</small>{partner.themeId && <small>Theme: {data.themes.find((theme) => theme.id === partner.themeId)?.title}</small>}{partner.contribution && <p>{partner.contribution}</p>}</div>
                     <button type="button" aria-label={`Remove partner ${partner.organisation}`} onClick={() => removePartner(partner.id)}><Trash2 size={13} /></button>
                   </article>
                 ))}

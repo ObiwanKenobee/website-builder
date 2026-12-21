@@ -165,7 +165,7 @@ describe("fieldwork delivery traceability", () => {
   });
 
   it("requires a recorded external authorization reference before moving a proposal to planned", () => {
-    const proposal = { ...project, status: "proposed" as const, planningAuthorizationReference: undefined };
+    const proposal = { ...project, status: "proposed" as const };
 
     const missingReference = recordProjectPlanningAuthorization({
       project: proposal,
@@ -258,6 +258,9 @@ describe("fieldwork delivery traceability", () => {
     });
     expect(evaluateActionCompletion(withEvidence, project, [scopedEvidence]).allowed).toBe(true);
     expect(evaluateActionCompletion(withEvidence, { ...project, status: "proposed" }, [scopedEvidence]).allowed).toBe(false);
+    expect(
+      evaluateActionCompletion(withEvidence, { ...project, planningAuthorizationReference: "" }, [scopedEvidence]).allowed,
+    ).toBe(false);
 
     const wrongProjectEvidence = evidenceRecord({
       id: "evidence-action",
@@ -314,6 +317,12 @@ describe("fieldwork delivery traceability", () => {
     ).toBe(true);
     expect(
       evaluateOutcomeReview({ outcome, project: { ...project, status: "proposed" }, evidence, review: humanReview }).allowed,
+    ).toBe(false);
+    expect(
+      evaluateOutcomeReview({ outcome: { ...outcome, reviewStatus: "contested" }, project, evidence, review: humanReview }).allowed,
+    ).toBe(false);
+    expect(
+      evaluateOutcomeReview({ outcome, project: { ...project, planningAuthorizationReference: "" }, evidence, review: humanReview }).allowed,
     ).toBe(false);
 
     expect(

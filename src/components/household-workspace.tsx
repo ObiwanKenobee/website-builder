@@ -1,10 +1,8 @@
-import { useMemo, useState, type FormEvent, type LucideIcon } from "react";
+import { useMemo, useState, type FormEvent, type LucideIcon, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Boxes,
   Check,
-  CheckCircle2,
-  ClipboardList,
   FileText,
   HandHeart,
   HeartHandshake,
@@ -146,7 +144,7 @@ function Field({
 }: {
   label: string;
   htmlFor: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <label className="workspace-field" htmlFor={htmlFor}>
@@ -251,13 +249,26 @@ export function HouseholdWorkspace() {
   };
 
   const removeEntry = (collection: "resources" | "needs" | "aspirations" | "evidence", id: string) => {
-    setWorkspace((current) => ({
-      ...current,
-      [collection]: current[collection].filter((entry) => entry.id !== id),
-      ...(collection === "needs" || collection === "aspirations"
-        ? { priorities: current.priorities.filter((priority) => priority.sourceId !== id) }
-        : {}),
-    }));
+    setWorkspace((current) => {
+      if (collection === "resources") {
+        return { ...current, resources: current.resources.filter((entry) => entry.id !== id) };
+      }
+      if (collection === "needs") {
+        return {
+          ...current,
+          needs: current.needs.filter((entry) => entry.id !== id),
+          priorities: current.priorities.filter((priority) => priority.sourceId !== id),
+        };
+      }
+      if (collection === "aspirations") {
+        return {
+          ...current,
+          aspirations: current.aspirations.filter((entry) => entry.id !== id),
+          priorities: current.priorities.filter((priority) => priority.sourceId !== id),
+        };
+      }
+      return { ...current, evidence: current.evidence.filter((entry) => entry.id !== id) };
+    });
   };
 
   const clearWorkspace = () => {
@@ -336,7 +347,7 @@ export function HouseholdWorkspace() {
               <Icon size={15} />
               {tab.label}
               {tab.id !== "overview" && (
-                <span>{summary.counts[tab.id === "resources" ? "resources" : tab.id]}</span>
+                <span>{summary.counts[tab.id]}</span>
               )}
             </button>
           );

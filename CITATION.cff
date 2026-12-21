@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, framework, or its research and policy resources, please cite it using the metadata below."
+type: software
+title: "The Regenerative Home Platform: Reimagining the Household as the Foundation of Human Flourishing"
+abstract: >-
+  The Regenerative Home Platform (RHP) is an interdisciplinary research,
+  policy, and practice platform that reimagines the household as foundational
+  infrastructure for human flourishing. It brings together research,
+  a proposed multidimensional flourishing framework, software prototypes,
+  governance resources, and community-learning materials to support
+  evidence-informed and participatory approaches to household wellbeing
+  and regenerative development in Africa and beyond.
+authors:
+  - family-names: Ochako
+    given-names: Eugene
+keywords:
+  - household infrastructure
+  - human flourishing
+  - regenerative development
+  - household wellbeing
+  - multidimensional measurement
+  - social policy
+  - interdisciplinary research
+  - Africa
+  - open science
+  - public-interest technology
+license: CC-BY-4.0
+repository-code: "https://github.com/ObiwanKenobee/website-builder"
+url: "https://regenerativehome.org"

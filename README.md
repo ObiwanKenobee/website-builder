@@ -23,6 +23,7 @@
 - [The Regenerative Household Flourishing Framework](#-the-regenerative-household-flourishing-framework)
 - [Roadmap](#-roadmap)
 - [Getting Started](#-getting-started)
+- [Fieldwork Delivery & Outcome Traceability](#-fieldwork-delivery--outcome-traceability)
 - [Household Workspace Prototype](#-household-workspace-prototype)
 - [Community Intelligence & Decision Studio](#-community-intelligence--decision-studio)
 - [Contributing](#-contributing)
@@ -319,6 +320,14 @@ The homepage also includes a local-first community facilitation workbench with f
 Community notes are facilitator-entered and held in React memory only. This prototype does not automatically aggregate data from household workspaces, infer representation or consent, establish consensus, contact partners, or claim an institutional commitment unless the facilitator records that status. Refreshing or leaving the page clears the session. Do not enter personal names, exact household locations or sensitive personal data.
 
 A decision brief is a structured record, not proof of consent, democratic legitimacy, legal approval or impact. The qualitative trade-off review does not calculate a winner. Community governance, representation, consent, dissent, evidence quality, safeguarding and independent review must be established before live institutional use or multi-party data collection.
+
+## 🧭 Fieldwork Delivery & Outcome Traceability
+
+The third fieldwork layer connects reviewed evidence to decision briefs, proposed projects, accountable actions and human-reviewed outcome records. It keeps a defined baseline separate from observed values, records evidence and contextual factors, and does not calculate composite impact scores or infer causation.
+
+See the [Fieldwork Delivery & Outcome Traceability specification](docs/fieldwork-delivery-traceability.md) for the workflow and release requirements.
+
+The current interface is local-only. “Reviewed” states document human-entered metadata or outcome review; they are not independent audit certificates or proof of impact. Persistent storage, export, multi-party access and service allocation remain out of scope until the governance and security gates are met.
 
 ## 🤝 Contributing
 

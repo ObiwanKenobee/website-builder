@@ -31,7 +31,7 @@ Each evidence record carries:
 - limitations, uncertainty and missing perspectives;
 - access basis and a non-identifying permission reference where required;
 - a review state, reviewing role and timestamp;
-- a link to a decision brief or project.
+- a link to a community theme, decision brief or project. Theme-linked evidence can be registered before a decision is written and carried into a later project proposal.
 
 The current interface offers public-source, community-authorized, internal-record and unknown access bases. Participant-consented material is deliberately not enabled in this local-only interface because it cannot obtain or enforce a real consent grant. Unknown access basis blocks provenance review.
 

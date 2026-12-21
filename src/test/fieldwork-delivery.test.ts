@@ -4,6 +4,7 @@ import {
   createProjectFromBrief,
   evaluateActionCompletion,
   evaluateOutcomeReview,
+  evaluateProjectCompletion,
   recordHumanOutcomeReview,
   reviewEvidenceMetadata,
   type DeliveryAction,
@@ -197,6 +198,30 @@ describe("fieldwork delivery traceability", () => {
       projectId: "another-project",
     });
     expect(evaluateActionCompletion(withEvidence, project, [wrongProjectEvidence]).allowed).toBe(false);
+  });
+
+  it("marks a project complete only after every action has reviewed delivery evidence", () => {
+    const action: DeliveryAction = {
+      id: "action-finished",
+      title: "Complete a service-point repair",
+      description: "Record and review the repair.",
+      accountableRole: "Maintenance lead",
+      dueAt: "2027-01-31T00:00:00.000Z",
+      status: "completed",
+      deliveryEvidenceIds: ["evidence-action"],
+    };
+    const activeProject = { ...project, actions: [action] };
+    const deliveryEvidence = evidenceRecord({
+      id: "evidence-action",
+      projectId: project.id,
+      sourceLabel: "Repair acceptance record",
+    });
+
+    expect(evaluateProjectCompletion(activeProject, [deliveryEvidence]).allowed).toBe(true);
+    expect(
+      evaluateProjectCompletion({ ...activeProject, actions: [{ ...action, status: "in-progress" }] }, [deliveryEvidence]).allowed,
+    ).toBe(false);
+    expect(evaluateProjectCompletion({ ...activeProject, actions: [] }, []).allowed).toBe(false);
   });
 
   it("requires baseline and observation dates in order, separate reviewed verification evidence and a distinct reviewer role", () => {

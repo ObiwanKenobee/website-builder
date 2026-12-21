@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { FileCheck2, FolderKanban, GitBranch, Plus, ShieldCheck, Waypoints } from "lucide-react";
 
-import type { CommunityDecisionBrief } from "@/lib/community-intelligence";
+import type { CommunityDecisionBrief, CommunityTheme } from "@/lib/community-intelligence";
 import {
   createProjectFromBrief,
   evaluateActionCompletion,
@@ -15,7 +15,7 @@ import {
 } from "@/lib/fieldwork-delivery";
 import type { EvidenceAccessBasis } from "@/lib/fieldwork-governance";
 
-type EvidenceTargetKind = "brief" | "project";
+type EvidenceTargetKind = "theme" | "brief" | "project";
 
 const makeId = (prefix: string) =>
   `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -125,15 +125,17 @@ function StatusLabel({ value }: { value: string }) {
 
 export function FieldworkDeliveryStudio({
   briefs,
+  themes,
 }: {
   briefs: CommunityDecisionBrief[];
+  themes: CommunityTheme[];
 }) {
   const [evidence, setEvidence] = useState<TraceableEvidence[]>([]);
   const [projects, setProjects] = useState<DeliveryProject[]>([]);
   const [outcomes, setOutcomes] = useState<OutcomeRecord[]>([]);
   const [feedback, setFeedback] = useState("");
 
-  const [evidenceTargetKind, setEvidenceTargetKind] = useState<EvidenceTargetKind>("brief");
+  const [evidenceTargetKind, setEvidenceTargetKind] = useState<EvidenceTargetKind>("theme");
   const [evidenceTargetId, setEvidenceTargetId] = useState("");
   const [evidenceDraft, setEvidenceDraft] = useState({
     title: "",
@@ -187,9 +189,11 @@ export function FieldworkDeliveryStudio({
   const reviewedProjectEvidence = projectEvidence.filter((item) => item.reviewStatus === "reviewed");
   const outcomeProjectEvidence = evidence.filter((item) => item.projectId === outcomeDraft.projectId);
   const outcomeReviewedEvidence = outcomeProjectEvidence.filter((item) => item.reviewStatus === "reviewed");
-  const evidenceTargets = evidenceTargetKind === "brief"
-    ? briefs.map((brief) => ({ value: brief.id, label: brief.decisionQuestion }))
-    : projects.map((project) => ({ value: project.id, label: project.title }));
+  const evidenceTargets = evidenceTargetKind === "theme"
+    ? themes.map((theme) => ({ value: theme.id, label: theme.title }))
+    : evidenceTargetKind === "brief"
+      ? briefs.map((brief) => ({ value: brief.id, label: brief.decisionQuestion }))
+      : projects.map((project) => ({ value: project.id, label: project.title }));
 
   const addEvidence = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -212,6 +216,7 @@ export function FieldworkDeliveryStudio({
       accessBasis: evidenceDraft.accessBasis,
       permissionReference: evidenceDraft.permissionReference.trim(),
       finding: evidenceDraft.finding.trim(),
+      themeId: evidenceTargetKind === "theme" ? evidenceTargetId : undefined,
       decisionBriefId: evidenceTargetKind === "brief" ? evidenceTargetId : undefined,
       projectId: evidenceTargetKind === "project" ? evidenceTargetId : undefined,
       reviewStatus: "draft",
@@ -425,11 +430,11 @@ export function FieldworkDeliveryStudio({
                 setEvidenceTargetKind(next);
                 setEvidenceTargetId("");
               }}
-              options={[{ value: "brief", label: "Decision brief" }, { value: "project", label: "Project" }]}
+              options={[{ value: "theme", label: "Community theme" }, { value: "brief", label: "Decision brief" }, { value: "project", label: "Project" }]}
             />
             <SelectField
               id="delivery-evidence-target"
-              label={evidenceTargetKind === "brief" ? "Decision brief" : "Project"}
+              label={evidenceTargetKind === "theme" ? "Community theme" : evidenceTargetKind === "brief" ? "Decision brief" : "Project"}
               value={evidenceTargetId}
               onChange={setEvidenceTargetId}
               options={[{ value: "", label: "Choose a record" }, ...evidenceTargets]}

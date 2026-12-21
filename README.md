@@ -254,7 +254,7 @@ The workspace is intentionally an in-page prototype. Records are held in React m
 
 Do not enter names, precise addresses, identification numbers, financial account details or other sensitive personal information. Before introducing persistence or multi-party sharing, the project needs a reviewed consent model, role-based access, retention and deletion rules, encryption, auditability, community governance and a clear process for withdrawal and benefit-sharing.
 
-The workspace is a planning and conversation aid—not a validated household assessment, eligibility instrument, poverty classification or composite flourishing score. Its categories and indicators require contextual adaptation and validation with the people who will use them.
+Evidence notes can be linked to proposed priorities within the same framework dimension, retaining the source's limitation alongside the finding. The workspace is a planning and conversation aid—not a validated household assessment, eligibility instrument, poverty classification or composite flourishing score. Its categories and indicators require contextual adaptation and validation with the people who will use them.
 
 ## 🤝 Contributing
 

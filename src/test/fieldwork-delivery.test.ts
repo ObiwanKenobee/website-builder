@@ -67,9 +67,9 @@ function evidenceRecord(input: {
     accessBasis: "community-authorized",
     permissionReference: "permission-ref-01",
     finding: "The service record documents interruptions and maintenance visits.",
-    themeId: input.themeId,
-    decisionBriefId: input.decisionBriefId,
-    projectId: input.projectId,
+    ...(input.themeId ? { themeId: input.themeId } : {}),
+    ...(input.decisionBriefId ? { decisionBriefId: input.decisionBriefId } : {}),
+    ...(input.projectId ? { projectId: input.projectId } : {}),
     reviewStatus: "draft",
   };
 
@@ -132,13 +132,12 @@ describe("fieldwork delivery traceability", () => {
     expect(item.reviewStatus).toBe("reviewed");
     expect(item.reviewedByRole).toBe("Evidence reviewer");
 
+    const { reviewedByRole: _reviewedByRole, reviewedAt: _reviewedAt, ...itemWithoutReview } = item;
     const incomplete = reviewEvidenceMetadata({
       evidence: {
-        ...item,
+        ...itemWithoutReview,
         reviewStatus: "draft",
         limitations: "",
-        reviewedByRole: undefined,
-        reviewedAt: undefined,
       },
       reviewerRole: "",
       reviewedAt: "not-a-date",

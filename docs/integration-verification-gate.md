@@ -36,6 +36,7 @@ Run from the repository root with the pinned lockfile:
 
 ```bash
 bun install --frozen-lockfile
+bun run typecheck
 bun run test
 bun run lint
 bun run build
@@ -60,6 +61,8 @@ On 21 December 2026, the workflow failed on both the earlier delivery branch and
 
 
 **Latest runner-probe result:** the one-off diagnostic run `50833906519` failed on both `ubuntu-latest` (job `156887997254`) and `ubuntu-24.04` (job `156887996609`), each with `runner_id = 0` and no steps. The updated PR workflow reproduced this on push run `50834080892` and pull-request run `50834091866`; both the minimal pinned-image probe and the quality job failed before step execution. The repository-level escalation is tracked in [Issue #10](https://github.com/ObiwanKenobee/website-builder/issues/10).
+
+**Latest regression after the lifecycle hardening commits:** push run `50849708944` and pull-request run `50849719485` also failed before step execution. The two jobs in each run report `runner_id = 0`, an empty runner name and `steps: []`. The PR-triggered run remains the relevant branch check; it has not reached checkout or any quality command. The official GitHub Status page currently reports Actions operational and no incident for 21 December 2026.
 
 **Interpretation:** the failure occurred before any workflow step was reported. There is no evidence that checkout, dependency installation, tests, lint or build ran. Treat runner allocation/startup or GitHub Actions service availability as the leading diagnostic area, not as a confirmed root cause and not as a code-test failure.
 

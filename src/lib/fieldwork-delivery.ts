@@ -216,6 +216,9 @@ export function evaluateActionCompletion(
   if (!project.planningAuthorizationReference?.trim()) {
     reasons.push("An external authorization reference must be recorded before delivery can be marked complete.");
   }
+  if (action.status !== "in-progress" && action.status !== "completed") {
+    reasons.push("An action must be started before it can be marked complete.");
+  }
   if (!action.id.trim() || !action.title.trim()) {
     reasons.push("The action needs an identifier and a clear title.");
   }

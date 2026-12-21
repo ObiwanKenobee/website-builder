@@ -15,6 +15,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { HouseholdReflection } from "@/components/household-reflection";
 import { HouseholdWorkspace } from "@/components/household-workspace";
+import { CommunityDecisionStudio } from "@/components/community-decision-studio";
 import {
   reflectionDomains,
   type ReflectionDomainId,
@@ -77,6 +78,7 @@ function Index() {
             <a href="#framework">The framework</a>
             <a href="#approach">Our approach</a>
             <a href="#workspace">Workspace</a>
+            <a href="#community-studio">Community studio</a>
             <a href="#reflection">Reflection tool</a>
           </nav>
 
@@ -284,6 +286,22 @@ function Index() {
             </p>
           </div>
           <HouseholdWorkspace />
+        </div>
+      </section>
+
+
+      <section className="community-section section" id="community-studio">
+        <div className="container">
+          <div className="community-section__heading">
+            <span className="eyebrow eyebrow--dark">THE SECOND FIELDWORK PRODUCT</span>
+            <h2>From household insight to <em>community agency.</em></h2>
+            <p>
+              A facilitation studio for naming shared priorities, recognising existing
+              capabilities, comparing possible responses and recording accountable decisions.
+              Every theme begins with community voice; every decision keeps its uncertainty visible.
+            </p>
+          </div>
+          <CommunityDecisionStudio />
         </div>
       </section>
 

@@ -14,6 +14,7 @@ import {
 import { createFileRoute } from "@tanstack/react-router";
 
 import { HouseholdReflection } from "@/components/household-reflection";
+import { HouseholdWorkspace } from "@/components/household-workspace";
 import {
   reflectionDomains,
   type ReflectionDomainId,
@@ -75,6 +76,7 @@ function Index() {
           <nav className="site-nav" aria-label="Main navigation">
             <a href="#framework">The framework</a>
             <a href="#approach">Our approach</a>
+            <a href="#workspace">Workspace</a>
             <a href="#reflection">Reflection tool</a>
           </nav>
 
@@ -266,6 +268,22 @@ function Index() {
             </p>
           </div>
           <HouseholdReflection />
+        </div>
+      </section>
+
+
+      <section className="workspace-section section" id="workspace">
+        <div className="container">
+          <div className="workspace-section__heading">
+            <span className="eyebrow eyebrow--dark">THE FIRST FIELDWORK PRODUCT</span>
+            <h2>Understand the household.<br /><em>Act with it, not around it.</em></h2>
+            <p>
+              A practical workspace for mapping strengths, naming constraints, expressing
+              aspirations and agreeing on evidence-informed next steps. It is a working
+              prototype, designed for conversation and learning.
+            </p>
+          </div>
+          <HouseholdWorkspace />
         </div>
       </section>
 

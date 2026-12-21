@@ -140,7 +140,7 @@ export function FieldworkDeliveryStudio({
     sourceLabel: "",
     sourceType: "Community record",
     collectionMethod: "Document review",
-    collectedAt: new Date().toISOString().slice(0, 10),
+    collectedAt: "",
     limitations: "",
     accessBasis: "public-source" as EvidenceAccessBasis,
     permissionReference: "",

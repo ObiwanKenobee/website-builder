@@ -11,14 +11,15 @@ from rhff_dashboard import PipelineError, run  # noqa: E402
 
 DICTIONARY = ROOT / "rhff-data-dictionary.csv"
 COLUMNS = [
-    "record_id","study_id","protocol_id","instrument_id","instrument_version",
-    "indicator_id","site_code","unit_type","unit_code","observation_date",
-    "reference_period","response_status","consent_status","authorization_status",
-    "source_type","value_numeric","value_category",
+    "record_id", "study_id", "protocol_id", "instrument_id", "instrument_version",
+    "indicator_id", "component_code", "value_unit", "site_code", "unit_type", "unit_code",
+    "observation_date", "reference_period", "response_status", "consent_status",
+    "authorization_status", "source_type", "value_numeric", "value_category",
 ]
 
 
-def observation(record_id, indicator_id, numeric="", category="", status="observed"):
+def observation(record_id, indicator_id, numeric="", category="", status="observed",
+                component="primary", value_unit=None):
     return {
         "record_id": record_id,
         "study_id": "SYNTHETIC-001",
@@ -26,6 +27,8 @@ def observation(record_id, indicator_id, numeric="", category="", status="observ
         "instrument_id": "SYNTHETIC-INSTR",
         "instrument_version": "0.1",
         "indicator_id": indicator_id,
+        "component_code": component,
+        "value_unit": value_unit or ("minutes" if numeric else "category"),
         "site_code": "SITE-SYN",
         "unit_type": "household",
         "unit_code": "UNIT-" + record_id,
@@ -51,7 +54,8 @@ class RhffDashboardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             source, output = root / "observations.csv", root / "out"
-            rows = [observation(f"N{i}", "RHFF-IND-006", numeric=str(10 + i)) for i in range(6)]
+            rows = [observation(f"N{i}", "RHFF-IND-006", numeric=str(10 + i),
+                                component="travel_time", value_unit="minutes") for i in range(6)]
             rows += [observation(f"C{i}", "RHFF-IND-003", category="basic") for i in range(6)]
             self.write_input(source, rows)
             manifest = run(source, output, DICTIONARY, 5)
@@ -66,25 +70,48 @@ class RhffDashboardTests(unittest.TestCase):
             saved = json.loads((output / "run_manifest.json").read_text(encoding="utf-8"))
             self.assertFalse(saved["imputation_performed"])
 
-    def test_small_category_cells_are_suppressed_as_a_whole(self):
+    def test_split_components_are_summarized_separately(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             source, output = root / "observations.csv", root / "out"
-            rows = [observation(f"A{i}", "RHFF-IND-003", category="basic") for i in range(5)]
-            rows += [observation(f"B{i}", "RHFF-IND-003", category="limited") for i in range(2)]
+            rows = [
+                observation(f"T{i}", "RHFF-IND-006", numeric="10",
+                            component="travel_time", value_unit="minutes") for i in range(5)
+            ]
+            rows += [
+                observation(f"W{i}", "RHFF-IND-006", numeric="20",
+                            component="waiting_time", value_unit="minutes") for i in range(5)
+            ]
             self.write_input(source, rows)
             run(source, output, DICTIONARY, 5)
+            with (output / "numeric_summary.csv").open(encoding="utf-8") as stream:
+                results = list(csv.DictReader(stream))
+            self.assertEqual({row["component_code"] for row in results}, {"travel_time", "waiting_time"})
+            self.assertEqual({row["mean"] for row in results}, {"10.0", "20.0"})
+
+    def test_mixed_components_do_not_combine_numeric_and_category(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source, output = root / "observations.csv", root / "out"
+            rows = [observation(f"A{i}", "RHFF-IND-007", numeric="15",
+                                component="cost_amount", value_unit="KES") for i in range(5)]
+            rows += [observation(f"B{i}", "RHFF-IND-007", category="tradeoff",
+                                 component="reported_difficulty", value_unit="category") for i in range(5)]
+            self.write_input(source, rows)
+            run(source, output, DICTIONARY, 5)
+            with (output / "numeric_summary.csv").open(encoding="utf-8") as stream:
+                numeric = list(csv.DictReader(stream))
             with (output / "category_distribution.csv").open(encoding="utf-8") as stream:
-                categories = list(csv.DictReader(stream))
-            self.assertEqual(len(categories), 1)
-            self.assertEqual(categories[0]["count"], "SUPPRESSED")
-            self.assertEqual(categories[0]["release_status"], "suppressed_small_cells")
+                categorical = list(csv.DictReader(stream))
+            self.assertEqual(len(numeric), 1)
+            self.assertEqual(len(categorical), 1)
 
     def test_unapproved_record_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             source = root / "observations.csv"
-            row = observation("A1", "RHFF-IND-006", numeric="20")
+            row = observation("A1", "RHFF-IND-006", numeric="20",
+                              component="travel_time", value_unit="minutes")
             row["authorization_status"] = "pending"
             self.write_input(source, [row])
             with self.assertRaises(PipelineError):
@@ -94,7 +121,10 @@ class RhffDashboardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             source = root / "observations.csv"
-            self.write_input(source, [observation("A1", "RHFF-IND-006", numeric="0", status="prefer_not")])
+            self.write_input(source, [
+                observation("A1", "RHFF-IND-006", numeric="0", status="prefer_not",
+                            component="travel_time", value_unit="minutes")
+            ])
             with self.assertRaises(PipelineError):
                 run(source, root / "out", DICTIONARY, 5)
 

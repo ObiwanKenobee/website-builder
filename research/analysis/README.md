@@ -1,59 +1,59 @@
 # RHFF Scoring-Free Analysis Pipeline
 
-**Version:** 0.1 · 21 December 2026 · **Status:** Research tooling draft, not a validated statistical package.  
+**Version:** 0.2 · 21 December 2026 · **Status:** Research tooling draft, not a validated statistical package.  
 **Runtime:** Python 3.10+; standard library only.
 
 ## Purpose
 
-Validate a de-identified, authorized long-format observation file and produce indicator-level descriptive summaries without scores.
+Validate de-identified observation records and produce descriptive summaries at indicator-component level without constructing scores. The pipeline checks schema, indicator IDs, declared authorization/consent states, response states and value types; summarizes numeric and categorical components separately; applies small-cell suppression; and records input/dictionary hashes.
 
-The tool checks schema, indicator IDs, declared authorization/consent states, response states and numeric/category formats; computes numeric summaries only where the dictionary permits; produces category distributions only where disclosure controls allow; suppresses small cells; and records input/dictionary hashes in a manifest.
+It does not calculate an RHFF score, weighted index, flourishing threshold, household ranking, causal effect or population estimate. It does not impute values or automatically disaggregate by personal attributes. X context and Q process measures remain separate from M1–M6 outcomes.
 
-It does not calculate a total/domain score, weighted index, flourishing cut-off, household ranking, causal effect or population estimate. It does not impute values or automatically disaggregate by personal attributes. X contextual and Q process measures remain separate from M1–M6.
-
-The tool checks declared authorization values; it cannot verify a genuine ethics approval, research licence or lawful basis. The study lead must verify the actual approvals.
+The tool checks declared authorization values, not genuine ethics approvals, research licences or lawful bases. The study lead must verify actual approvals.
 
 ## Input contract
 
-UTF-8 CSV; one row per observation, indicator, study unit and observation date/reference period. Use only pseudonymous unit codes. Do not include names, phone numbers, national IDs, account data, exact addresses, raw quotations, free-text notes or exact household coordinates.
+UTF-8 CSV in long format: one row per observation, indicator component, study unit and observation date/reference period. Use pseudonymous unit codes only. Do not include names, phone numbers, national IDs, account data, exact addresses, raw quotations, free-text notes or exact household coordinates.
 
 Required fields:
 - record_id (random unique row code), study_id, protocol_id;
 - instrument_id, instrument_version, indicator_id;
+- component_code (pre-specified sub-measure; use primary for single-component indicators);
+- value_unit (explicit unit such as minutes, days, KES, proportion or category);
 - site_code (broad and disclosure-reviewed), unit_type, unit_code (pseudonymous);
 - observation_date (YYYY-MM-DD), reference_period;
-- response_status: observed, dont_know, not_applicable, prefer_not, refused, not_asked, not_measured, technical_failure, stopped;
+- response_status: observed, dont_know, not_applicable, prefer_not, refused, not_asked, not_measured, technical_failure or stopped;
 - consent_status: confirmed or not_applicable_authorized;
 - authorization_status: approved or not_required_confirmed;
 - source_type: self_report, observation, administrative, technical, laboratory or derived;
-- value_numeric (numeric indicators only) or value_category (categorical indicators only).
+- value_numeric for numeric components, or value_category for categorical components.
 
-A non-observed response must have both value fields blank. Do not place free-text material in the analytical CSV. Category codes must be defined in the approved instrument/codebook.
+A non-observed response must have both value fields blank. Indicators marked split_components require separate component codes. Mixed-components indicators can have numeric and categorical rows, but each component/unit cell must contain only one value type. Never aggregate different units (e.g. travel minutes and queue minutes, or KES and counts). Do not put qualitative free text in the analytic CSV.
 
 ## Run
 
 From repository root:
 
-`python3 research/analysis/rhff_dashboard.py --input /secure/path/observations.csv --output-dir /secure/path/rhff-output`
+python3 research/analysis/rhff_dashboard.py --input /secure/path/observations.csv --output-dir /secure/path/rhff-output
 
-Optional: `--dictionary research/analysis/rhff-data-dictionary.csv`; `--min-cell-size 5`. Five is a demonstration default, not a universal privacy threshold. Review may require a higher threshold or prohibit release.
+Optional: --dictionary research/analysis/rhff-data-dictionary.csv; --min-cell-size 5. Five is a demonstration default, not a universal privacy threshold; review may require a higher threshold or prohibit release.
 
-Never store sensitive source files or outputs in the public repository. Use the secure, approved study environment.
+Do not write sensitive source files or outputs into the public repository. Use the secure, approved study environment.
 
 ## Outputs
 
 | File | Content |
 |---|---|
-| numeric_summary.csv | Indicator/site/unit-type mean, median, min, max, only for permitted numeric variables and releasable cells |
-| category_distribution.csv | Category counts; full distribution suppressed if any category is a small cell |
-| response_status_summary.csv | Missingness/response state summaries; distribution suppressed when any status is a small cell |
+| numeric_summary.csv | Indicator-component/site/unit-type/date numeric mean, median, min and max only for releasable cells |
+| category_distribution.csv | Component-level category counts; full distribution suppressed if any category is a small cell |
+| response_status_summary.csv | Component-level response-state counts; suppressed when any status is a small cell |
 | run_manifest.json | Software, run timestamp, input/dictionary SHA-256, record counts, suppression parameter and no-score statement |
 
-No record IDs or unit codes are released. Suppression does not eliminate differencing or contextual re-identification risk.
+Outputs include component code and value unit for traceability. Record IDs and unit codes are never released. Suppression does not eliminate differencing or contextual re-identification risk.
 
 ## Interpretive rules
 
-Numeric summaries describe observed records only. They are not population estimates unless design and weights support that inference. Means/medians are not thresholds. Ordinal/nominal values remain categories. Missingness is not zero. X/Q do not enter household outcome summaries. Disclosure review is still required for site names, overlapping tables and repeated releases.
+Numeric summaries describe observed records only. They are not population estimates unless design and weights support that inference. Means/medians are not thresholds. Ordinal/nominal values remain categories. Missingness is not zero. X/Q do not enter household outcomes. Disclosure review is still required for site names, overlapping tables and repeated releases.
 
 ## Reproducibility
 
@@ -61,4 +61,4 @@ Archive in the secure study environment: input and hash; RHFF catalogue/data dic
 
 The synthetic example is fabricated test data, not evidence about any community. Run tests using:
 
-`python3 -m unittest discover -s research/analysis/tests -v`
+python3 -m unittest discover -s research/analysis/tests -v

@@ -50,9 +50,9 @@ These are limited to support and participant-defined belonging, not diagnosis.
 
 | Item | Indicator | Candidate item |
 |---|---|---|
-| IND-M3-01 | RHFF-IND-023 | When you want support, is there someone or a group you could approach in a way that feels safe and acceptable? Do not request names. |
-| IND-M3-02 | RHFF-IND-024 | Do you know of a support service/pathway you could reach safely if needed? Ask only when approved referral arrangements are operational. |
-| IND-M3-03 | RHFF-IND-049 | Do you feel accepted in a relationship or place without pressure to conform? Optional, locally test wording. |
+| IND-M3-01 | RHFF-IND-023 | How connected or accepted do you feel in relationships or groups that matter to you, without pressure to conform? | Use locally tested item-level responses; do not equate belonging with conformity or continued involvement in an unsafe relationship. |
+| IND-M3-02 | RHFF-IND-024 | Do you know of a support service/pathway you could reach safely if needed? | Ask only when approved referral arrangements are operational; record pathway awareness and accessibility, not incident details. |
+| IND-M3-03 | RHFF-IND-049 | If you needed practical help with an everyday task, is there a person or organization you could approach for the kind of help you would choose? | Record support type and availability separately; do not request names or contact details. |
 
 Do not ask what happened, who caused it or where. If a participant discloses a safety concern, do not investigate; follow the approved safeguarding response.
 

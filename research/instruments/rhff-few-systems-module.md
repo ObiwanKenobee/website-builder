@@ -25,7 +25,7 @@ Study/protocol [approved code]; instrument RHP-INS-010/0.1; broad site/season co
 | FEW-M1-03 | RHFF-IND-027 | For locally prioritized nutritious foods, record availability, affordability, distance, cultural acceptability and seasonality separately. |
 | FEW-M1-04 | RHFF-IND-028 | Map participant-identified interactions among food, water and energy; keep the account as reported evidence, not causal proof. |
 | FEW-M1-05 | RHFF-IND-029 | Record actual primary/secondary cooking fuels and technologies, frequency, ventilation and reasons for fuel stacking. |
-| FEW-M1-06 | RHFF-IND-030 | Record perceptions of relevant ecological/shared-resource conditions separately from technical measures. |
+| FEW-M1-06 | RHFF-IND-030 | Which pre-specified ecological or shared-resource parameter is being measured by the qualified technical team? | Technical record only: parameter, unit, method, site code, date/season, sampling authority, uncertainty and QA. Keep participant perceptions in a separate contextual record; they are not a substitute for technical measurement. |
 | FEW-M1-07 | RHFF-IND-031 | Record food/water-related disruption, affected resource, duration and response. Do not attribute events to climate change without appropriate evidence. |
 
 ## Water and energy profile

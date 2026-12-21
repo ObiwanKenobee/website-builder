@@ -135,7 +135,7 @@ src/
 ├── components/
 │   ├── household-reflection.tsx       # Six-domain reflection interface
 │   ├── household-workspace.tsx        # Resources, needs, aspirations, evidence and priorities
-│   └── community-decision-studio.tsx  # Shared themes, commons and decision briefs
+│   ├── community-decision-studio.tsx  # Shared themes, commons and decision briefs
 │   └── ui/                            # Reusable interface primitives
 ├── lib/
 │   ├── household-reflection.ts        # Reflection domains and summary

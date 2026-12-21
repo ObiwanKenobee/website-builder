@@ -122,73 +122,28 @@ The Platform connects eight domains that are usually siloed:
 
 ## 📁 Repository Structure
 
+The repository currently contains the public-facing platform website and the first interactive household reflection experience.
+
 ```text
-regenerative-home-platform/
-│
-├── 📄 README.md                          # This file
-├── 📄 LICENSE                            # CC BY 4.0
-├── 📄 CONTRIBUTING.md                    # Contribution guidelines
-├── 📄 CODE_OF_CONDUCT.md                 # Community standards
-├── 📄 CITATION.cff                       # Citation metadata
-│
-├── 📂 docs/                              # Documentation
-│   ├── overview.md
-│   ├── eight-domains.md
-│   ├── theory-of-change.md
-│   └── glossary.md
-│
-├── 📂 framework/                         # Regenerative Household Flourishing Framework
-│   ├── rhff-domains.md
-│   ├── rhff-indicators.csv
-│   ├── rhff-methodology.md
-│   └── rhff-adaptation-guide.md
-│
-├── 📂 research/                          # Research outputs
-│   ├── papers/
-│   │   ├── household-as-infrastructure.md
-│   │   ├── poverty-as-systems-failure.md
-│   │   ├── emotional-infrastructure.md
-│   │   ├── few-nexus-household.md
-│   │   ├── ai-household-coordination.md
-│   │   ├── intergenerational-economies.md
-│   │   ├── faith-community-trust.md
-│   │   └── measuring-flourishing-africa.md
-│   └── evidence-briefs/
-│
-├── 📂 pilots/                            # Participatory pilots
-│   ├── pilot-01-urban/
-│   ├── pilot-02-rural/
-│   └── templates/
-│
-├── 📂 tools/                             # Measurement & data tools
-│   ├── survey-instruments/
-│   ├── time-use-modules/
-│   ├── data-protocols/
-│   └── dashboards/
-│
-├── 📂 policy/                            # Policy translation
-│   ├── playbooks/
-│   ├── budget-analysis/
-│   └── advocacy/
-│
-├── 📂 ai-design/                         # AI design charter & reviews
-│   ├── design-charter.md
-│   ├── review-checklist.md
-│   └── case-studies/
-│
-├── 📂 governance/                        # Governance & ethics
-│   ├── steering-committee.md
-│   ├── community-advisory-board.md
-│   ├── ethics-protocols.md
-│   └── data-sovereignty.md
-│
-└── 📂 community/                         # Community of practice
-    ├── fellowships/
-    ├── events/
-    └── learning-network/
+public/
+└── favicon.svg
+
+src/
+├── components/
+│   ├── household-reflection.tsx  # Private, client-side reflection interface
+│   └── ui/                       # Reusable interface primitives
+├── lib/
+│   └── household-reflection.ts   # Six-domain model and reflection summary
+├── routes/
+│   ├── __root.tsx                # Application shell and site metadata
+│   └── index.tsx                 # Platform homepage
+├── test/
+│   ├── app-routing.test.tsx
+│   └── household-reflection.test.ts
+└── styles.css                    # Design tokens, layout and responsive styles
 ```
 
----
+The research, policy and practice areas described in this README are the platform's programme direction. Dedicated research papers, field instruments, pilot datasets and governance documents should be added as they are developed with the relevant practitioners and communities; they should not be treated as already published simply because they appear in the roadmap.
 
 ## 📊 The Regenerative Household Flourishing Framework
 
@@ -246,45 +201,36 @@ methods:
 
 ## 🚀 Getting Started
 
-### For Researchers
+### Run the platform website
+
+This repository uses Bun, TanStack Start, React, TypeScript and Vite.
 
 ```bash
-# Clone the repository
-git clone https://github.com/regenerative-home-platform/rhp.git
-cd rhp
-
-# Read the framework
-cat framework/rhff-domains.md
-
-# Access survey instruments
-ls tools/survey-instruments/
-
-# Review data protocols before collecting any data
-cat tools/data-protocols/README.md
+git clone https://github.com/ObiwanKenobee/website-builder.git
+cd website-builder
+bun install
+bun run dev
 ```
 
-### For Policymakers
+Run the available checks before opening a pull request:
 
-1. Start with [`docs/overview.md`](docs/overview.md)
-2. Read the [`policy/playbooks/`](policy/playbooks/) directory
-3. Review the [`framework/rhff-adaptation-guide.md`](framework/rhff-adaptation-guide.md)
-4. Contact the Secretariat for a policy lab
+```bash
+bun run test
+bun run lint
+bun run build
+```
+
+### For Researchers and Policymakers
+
+Start with the framework and principles described in this README. Use GitHub Issues to propose research questions, evidence briefs, policy questions or opportunities for a participatory pilot. Distinguish established evidence from hypotheses and proposed methods.
 
 ### For Community Organizations
 
-1. Review the [`governance/community-advisory-board.md`](governance/community-advisory-board.md)
-2. Read [`framework/rhff-adaptation-guide.md`](framework/rhff-adaptation-guide.md)
-3. Explore [`pilots/templates/`](pilots/templates/) for co-design tools
-4. Reach out to join the Community Advisory Board
+Use the six domains as a shared conversation starter—not as a ranking of households or a substitute for local knowledge. Adapt language and priorities with participants, and agree on consent, data access and benefit-sharing before any data collection.
 
 ### For Technologists
 
-1. Read [`ai-design/design-charter.md`](ai-design/design-charter.md)
-2. Review [`ai-design/review-checklist.md`](ai-design/review-checklist.md)
-3. Study [`ai-design/case-studies/`](ai-design/case-studies/)
-4. Submit a public-interest AI proposal via Issues
-
----
+Start with `src/routes/index.tsx`, `src/components/household-reflection.tsx` and `src/lib/household-reflection.ts`. The current reflection tool runs in client-side state only; it does not submit or persist household responses. Do not introduce collection of identifiable household data without an agreed governance and security design.
 
 ## 🤝 Contributing
 
@@ -319,7 +265,7 @@ git push origin feature/your-contribution
 
 ### Contribution Guidelines
 
-- ✅ Follow the [Code of Conduct](CODE_OF_CONDUCT.md)
+- ✅ Engage respectfully and honor community-defined boundaries
 - ✅ Respect **data sovereignty** — never share identifiable household data
 - ✅ Use **inclusive language** and center lived experience
 - ✅ Cite sources properly (see [Citation](#-citation))
@@ -386,7 +332,7 @@ The Platform treats household data as **intimate and sovereign**. All work follo
 | 🟡 **Controlled** | Aggregated community data | Access via application, ethics review |
 | 🟢 **Open** | Anonymized, aggregated, published | Public, CC BY 4.0 |
 
-See [`governance/data-sovereignty.md`](governance/data-sovereignty.md) for full protocols.
+The data-sovereignty principles in this README are a starting point; operational protocols must be co-designed and published before any household data collection.
 
 ---
 

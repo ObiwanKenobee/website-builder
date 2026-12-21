@@ -12,6 +12,7 @@ import {
   Trash2,
   UsersRound,
   Waves,
+  type LucideIcon,
 } from "lucide-react";
 
 import {
@@ -35,7 +36,6 @@ import {
   type PartnerEngagement,
   type TradeoffDimension,
   type TradeoffRating,
-  type LucideIcon,
 } from "@/lib/community-intelligence";
 
 type StudioTab = "overview" | "themes" | "commons" | "options" | "briefs";

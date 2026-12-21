@@ -364,7 +364,7 @@ If you use the Regenerative Home Platform's frameworks, tools, or research, plea
   author       = {{Regenerative Home Platform}},
   year         = {2026},
   publisher    = {GitHub},
-  howpublished = {\url{https://github.com/regenerative-home-platform/rhp}},
+  howpublished = {\url{https://github.com/ObiwanKenobee/website-builder}},
   note         = {Open-access research, measurement, and policy platform}
 }
 ```

@@ -23,6 +23,9 @@
 - [The Regenerative Household Flourishing Framework](#-the-regenerative-household-flourishing-framework)
 - [Roadmap](#-roadmap)
 - [Getting Started](#-getting-started)
+- [Household Workspace Prototype](#-household-workspace-prototype)
+- [Community Intelligence & Decision Studio](#-community-intelligence--decision-studio)
+- [Fieldwork Delivery & Outcome Traceability](#-fieldwork-delivery--outcome-traceability)
 - [Contributing](#-contributing)
 - [Governance](#-governance)
 - [Ethics & Data Sovereignty](#-ethics--data-sovereignty)
@@ -284,6 +287,45 @@ Use the six domains as a shared conversation starter—not as a ranking of house
 ### For Technologists
 
 Start with `src/routes/index.tsx`, `src/components/household-reflection.tsx` and `src/lib/household-reflection.ts`. The current reflection tool runs in client-side state only; it does not submit or persist household responses. Do not introduce collection of identifiable household data without an agreed governance and security design. See [Research Methodology](docs/research-methodology.md) and [Ethics and Data Governance](docs/ethics-and-data-governance.md) before adding any data collection or transmission. For AI-enabled features, also apply the [Responsible AI Design Charter](ai-design/design-charter.md) and complete the [AI Design Review Checklist](ai-design/review-checklist.md).
+
+## 🧭 Household Workspace Prototype
+
+The homepage includes a local-first workspace for organising a working picture of household life across five connected collections:
+
+- **Resources & capabilities** — household, community, social, institutional and ecological strengths.
+- **Needs & constraints** — issues described in participants' own terms, with time sensitivity kept distinct from human worth.
+- **Aspirations** — household-defined desired futures and time horizons.
+- **Evidence register** — sources, findings and limitations, so observation is not confused with interpretation.
+- **Working priorities** — needs or aspirations promoted into a proposed action with a rationale, first step, stewardship and progress stage.
+
+### Prototype data boundary
+
+The workspace is intentionally an in-page prototype. Records are held in React memory only; there is no database, server submission, account, synchronisation, export or sharing feature. Refreshing or leaving the page clears the working session.
+
+Do not enter names, precise addresses, identification numbers, financial account details or other sensitive personal information. Before introducing persistence or multi-party sharing, the project needs a reviewed consent model, role-based access, retention and deletion rules, encryption, auditability, community governance and a clear process for withdrawal and benefit-sharing.
+
+Evidence notes can be linked to proposed priorities within the same framework dimension, retaining the source's limitation alongside the finding. The workspace is a planning and conversation aid—not a validated household assessment, eligibility instrument, poverty classification or composite flourishing score. Its categories and indicators require contextual adaptation and validation with the people who will use them.
+
+## 🧭 Community Intelligence & Decision Studio
+
+The homepage also includes a local-first community facilitation workbench with four connected areas:
+
+- **Community themes** — record community-defined pressures and opportunities at an agreed geographic scope, including affected groups and existing responses.
+- **Commons & partners** — map collective assets and record institutional relationships with explicit engagement states (identified, invited, exploring, committed or delivered).
+- **Decision studio** — compare response options across equity and dignity, feasibility, long-term resilience and ecological effects. Ratings are qualitative prompts, not weighted scores or automated rankings.
+- **Decision briefs** — record the question, options considered, selected path (or explicitly open deliberation), community reasoning, voices still to hear, unresolved issues, safeguards, next step, steward and review point.
+
+### Community intelligence data boundary
+
+Community notes are facilitator-entered and held in React memory only. This prototype does not automatically aggregate data from household workspaces, infer representation or consent, establish consensus, contact partners, or claim an institutional commitment unless the facilitator records that status. Refreshing or leaving the page clears the session. Do not enter personal names, exact household locations or sensitive personal data.
+
+A decision brief is a structured record, not proof of consent, democratic legitimacy, legal approval or impact. The qualitative trade-off review does not calculate a winner. Community governance, representation, consent, dissent, evidence quality, safeguarding and independent review must be established before live institutional use or multi-party data collection.
+
+## 🧭 Fieldwork Delivery & Outcome Traceability
+
+The third fieldwork layer connects reviewed evidence to decision briefs, proposed projects, accountable actions and human-reviewed outcome records. It keeps a defined baseline separate from observed values, records evidence and contextual factors, and does not calculate composite impact scores or infer causation.
+
+The current implementation is local-only. Human review statuses are facilitator-entered records, not independent audit certificates or proof of impact. Persistent storage, export, multi-party access and service allocation remain out of scope until the governance and security gates are met.
 
 ## 🤝 Contributing
 

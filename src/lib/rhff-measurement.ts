@@ -326,42 +326,88 @@ export function validateRhffExport(value: unknown): value is RhffMeasurementExpo
   if (
     record.schemaVersion !== "rhff-measurement-export/2" ||
     record.frameworkVersion !== "0.2" ||
-    !record.adaptation || typeof record.adaptation !== "object" ||
-    !record.readiness || typeof record.readiness !== "object" ||
+    typeof record.exportedAt !== "string" ||
+    !record.adaptation ||
+    typeof record.adaptation !== "object" ||
+    !record.readiness ||
+    typeof record.readiness !== "object" ||
     !Array.isArray(record.selectedIndicatorIds) ||
     !Array.isArray(record.waves) ||
+    record.waves.length === 0 ||
     !Array.isArray(record.observations)
   ) return false;
 
+  const adaptation = record.adaptation as RhffAdaptationProfile;
+  const readiness = record.readiness as RhffReadiness;
+  const validSettlements: RhffAdaptationProfile["settlement"][] = [
+    "rural", "peri-urban", "urban", "mobile", "mixed", "other",
+  ];
+  const adaptationTextFields: (keyof Omit<RhffAdaptationProfile, "settlement">)[] = [
+    "country", "region", "language", "purpose", "referencePeriod",
+  ];
+  if (
+    !validSettlements.includes(adaptation.settlement) ||
+    !adaptationTextFields.every((field) => typeof adaptation[field] === "string")
+  ) return false;
+
+  const readinessFields: (keyof RhffReadiness)[] = [
+    "conceptReview", "translationReview", "cognitiveTesting",
+    "accessibilityReview", "approvalsConfirmed",
+  ];
+  if (!readinessFields.every((field) => typeof readiness[field] === "boolean")) return false;
+
   const indicatorIds = new Set(rhffIndicators.map((indicator) => indicator.id));
+  const selectedIds = new Set<string>();
+  for (const id of record.selectedIndicatorIds) {
+    if (typeof id !== "string" || !indicatorIds.has(id) || selectedIds.has(id)) return false;
+    selectedIds.add(id);
+  }
+
   const waveIds = new Set<string>();
-
-  if (!record.waves.every((wave) => {
-    if (!wave || typeof wave.id !== "string" || typeof wave.label !== "string" || typeof wave.date !== "string" || !wave.id) return false;
-    if (waveIds.has(wave.id)) return false;
+  for (const wave of record.waves) {
+    if (
+      !wave ||
+      typeof wave.id !== "string" ||
+      typeof wave.label !== "string" ||
+      typeof wave.date !== "string" ||
+      wave.id.length === 0 ||
+      waveIds.has(wave.id)
+    ) return false;
     waveIds.add(wave.id);
-    return true;
-  })) return false;
-
-  if (!record.selectedIndicatorIds.every((id) => typeof id === "string" && indicatorIds.has(id))) return false;
+  }
 
   const validSignals: RhffSignal[] = ["supportive", "mixed", "constraint", "unknown"];
   const validSources: RhffEvidenceSource[] = [
     "lived-experience", "community-deliberation", "service-record",
     "technical-observation", "public-research", "other",
   ];
-  return record.observations.every((observation) => Boolean(
-    observation &&
-    typeof observation.id === "string" &&
-    typeof observation.indicatorId === "string" &&
-    indicatorIds.has(observation.indicatorId) &&
-    typeof observation.waveId === "string" &&
-    waveIds.has(observation.waveId) &&
-    validSignals.includes(observation.signal) &&
-    typeof observation.value === "string" &&
-    validSources.includes(observation.source) &&
-    typeof observation.sourceReference === "string" &&
-    typeof observation.interpretation === "string" &&
-    typeof observation.recordedOn === "string"
-  ));
+  const observationIds = new Set<string>();
+  const observationKeys = new Set<string>();
+
+  for (const observation of record.observations) {
+    if (
+      !observation ||
+      typeof observation.id !== "string" ||
+      observation.id.length === 0 ||
+      observationIds.has(observation.id) ||
+      typeof observation.indicatorId !== "string" ||
+      !indicatorIds.has(observation.indicatorId) ||
+      !selectedIds.has(observation.indicatorId) ||
+      typeof observation.waveId !== "string" ||
+      !waveIds.has(observation.waveId) ||
+      !validSignals.includes(observation.signal) ||
+      typeof observation.value !== "string" ||
+      !validSources.includes(observation.source) ||
+      typeof observation.sourceReference !== "string" ||
+      typeof observation.interpretation !== "string" ||
+      typeof observation.recordedOn !== "string"
+    ) return false;
+
+    const observationKey = `${observation.indicatorId}::${observation.waveId}`;
+    if (observationKeys.has(observationKey)) return false;
+    observationIds.add(observation.id);
+    observationKeys.add(observationKey);
+  }
+
+  return true;
 }

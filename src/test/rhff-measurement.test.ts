@@ -80,7 +80,7 @@ describe("RHFF v0.2 export boundary", () => {
     expect(validateRhffExport(file)).toBe(true);
   });
 
-  it("rejects unknown indicators and orphaned observation waves", () => {
+  it("rejects unknown indicator IDs", () => {
     const file = {
       schemaVersion: "rhff-measurement-export/2",
       frameworkVersion: "0.2",
@@ -91,6 +91,27 @@ describe("RHFF v0.2 export boundary", () => {
       waves: [{ id: "baseline", label: "Baseline", date: "" }],
       observations: [],
     };
+    expect(validateRhffExport(file)).toBe(false);
+  });
+
+  it("rejects observation records that reference an unknown measurement wave", () => {
+    const file = createRhffExport({
+      adaptation: createEmptyAdaptationProfile(),
+      readiness: createEmptyReadiness(),
+      selectedIndicatorIds: ["RHFF-IND-001"],
+      waves: [{ id: "baseline", label: "Baseline", date: "" }],
+      observations: [{
+        id: "orphan",
+        indicatorId: "RHFF-IND-001",
+        waveId: "missing-wave",
+        signal: "unknown",
+        value: "Not yet known",
+        source: "lived-experience",
+        sourceReference: "",
+        interpretation: "",
+        recordedOn: "2026-12-21",
+      }],
+    });
     expect(validateRhffExport(file)).toBe(false);
   });
 });

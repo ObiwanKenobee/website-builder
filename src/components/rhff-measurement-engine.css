@@ -51,7 +51,7 @@
 .rhff-empty-note{margin:0;padding:15px;border:1px dashed var(--line);color:var(--muted-ink);font-size:10px;line-height:1.6}
 .rhff-catalogue-count,.rhff-wave-count,.rhff-adaptation-mark{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);color:var(--muted-ink);font-size:9px}
 .rhff-catalogue-count strong{color:var(--forest);font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:400}
-.rhff-catalogue-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,.36fr);gap:10px;margin-top:22px}
+.rhff-catalogue-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,.32fr) minmax(170px,.32fr);gap:10px;margin-top:22px}
 .rhff-search{display:flex;min-width:0;align-items:center;gap:9px;padding-left:11px;border:1px solid var(--line);color:var(--muted-ink)}
 .rhff-search input{width:100%;min-width:0;min-height:41px;padding:8px 10px 8px 0;border:0;outline:0;background:transparent;font:inherit;font-size:10px}
 .rhff-indicator-list{display:grid;max-height:680px;overflow-y:auto;margin-top:13px;border-top:1px solid var(--line)}
@@ -91,7 +91,7 @@
 .rhff-adaptation-footer p{margin:0;color:var(--muted-ink);font-size:9px;line-height:1.7}
 .rhff-engine__footer{justify-content:space-between;gap:12px;padding:13px 24px;border-top:1px solid var(--line);color:var(--muted-ink);background:oklch(.96 .02 90 / 42%);font-size:8px;letter-spacing:.04em}
 .rhff-engine button:focus-visible,.rhff-engine a:focus-visible,.rhff-engine input:focus-visible,.rhff-engine select:focus-visible,.rhff-engine textarea:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
-@media(max-width:900px){.rhff-evidence-layout,.rhff-adaptation-grid{grid-template-columns:1fr}.rhff-domain-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.rhff-evidence-layout,.rhff-adaptation-grid{grid-template-columns:1fr}.rhff-domain-grid{grid-template-columns:1fr 1fr}.rhff-catalogue-controls{grid-template-columns:1fr 1fr}.rhff-search{grid-column:1/-1}}
 @media(max-width:640px){
 .rhff-engine__top{align-items:flex-start;flex-direction:column;padding:17px}.rhff-engine__actions{width:100%}.rhff-engine__actions .rhff-button{flex:1}
 .rhff-engine__notice{margin:13px 14px 0}.rhff-engine__workspace{padding-inline:14px}.rhff-panel__heading{align-items:flex-start;flex-direction:column}.rhff-inline-field{width:100%}

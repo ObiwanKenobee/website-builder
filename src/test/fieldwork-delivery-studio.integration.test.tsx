@@ -144,7 +144,9 @@ describe("fieldwork delivery workspace integration", () => {
       optionValue(container, "delivery-action-evidence", "Service-point repair record"),
     );
     fireEvent.click(screen.getByRole("button", { name: "Add planned action" }));
+    expect(screen.queryByRole("button", { name: "Mark complete with evidence" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Start" }));
+    expect(screen.getByRole("button", { name: "Mark complete with evidence" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Mark complete with evidence" }));
     expect(screen.getByText(/Action marked complete with reviewed delivery evidence/)).toBeTruthy();
 

@@ -213,6 +213,9 @@ export function evaluateActionCompletion(
   if (project.status !== "active") {
     reasons.push("A delivery action can only be marked complete while its project is active.");
   }
+  if (!project.planningAuthorizationReference?.trim()) {
+    reasons.push("An external authorization reference must be recorded before delivery can be marked complete.");
+  }
   if (!action.id.trim() || !action.title.trim()) {
     reasons.push("The action needs an identifier and a clear title.");
   }
@@ -322,6 +325,12 @@ export function evaluateOutcomeReview(input: {
 
   if (project.status !== "active" && project.status !== "completed") {
     reasons.push("An outcome review requires a project that is active or completed.");
+  }
+  if (!project.planningAuthorizationReference?.trim()) {
+    reasons.push("An external authorization reference must be recorded before an outcome can be reviewed.");
+  }
+  if (outcome.reviewStatus === "contested") {
+    reasons.push("A contested outcome cannot be overwritten by a human review; retain the contest and document its resolution separately.");
   }
   if (outcome.projectId !== project.id) reasons.push("The outcome is not linked to the selected project.");
   if (!outcome.indicator.trim()) reasons.push("A measurable or clearly described indicator is required.");

@@ -23,6 +23,7 @@ The suite must demonstrate that:
 - a proposed project cannot accept delivery actions until a facilitator records a non-identifying external authorization reference and moves it to `planned`;
 - recording that reference does not authenticate the authority, validate a mandate or itself authorize delivery;
 - action completion requires an active project, an action explicitly started into `in-progress`, reviewed project-scoped evidence and a reviewer role distinct from the accountable action role;
+- the rendered UI exposes the completion control only while the project is active and the action is `in-progress`;
 - project completion requires active status, at least one action and all actions to pass the evidence gate;
 - a completed project is closed to new actions;
 - an outcome observation is strictly later than its baseline;

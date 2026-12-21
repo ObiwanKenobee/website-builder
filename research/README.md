@@ -27,7 +27,7 @@ No participant recruitment or data collection may begin until the required indep
 
 ## Instruments
 
-The [instrument register](instruments/README.md) contains six blank Version 0.1 review drafts for RHP-PROT-001: household survey, respondent time-use diary, key-informant interview guide, participatory mapping guide, community discussion guide and water-source observation checklist. They have not been approved for participant use. See the register for cognitive-testing, translation, ethics and release requirements.
+The [instrument register](instruments/README.md) contains six study-specific Version 0.1 review drafts for RHP-PROT-001 and four general RHFF modules (RHP-INS-007–010) covering core household conditions, individual agency and experience, community/institutional systems, and the food–water–energy nexus. All remain drafts and are not approved for participant use. The [RHFF validation protocol](protocols/rhff-instrument-validation.md) defines staged testing; the [data dictionary and analysis pipeline](analysis/README.md) define a scoring-free, reproducible data workflow.
 
 No instrument authorizes recruitment or data collection.
 
@@ -70,6 +70,7 @@ The eight papers are **Version 0.1 working drafts dated 21 December 2026**. They
 - `papers/` — longer conceptual and evidence-synthesis working papers.
 - `evidence-briefs/` — concise summaries of a particular evidence base or policy question.
 - `protocols/` — study-specific protocols, approval status and fieldwork safeguards.
-- `instruments/` — blank, versioned survey and fieldwork tools associated with approved protocols.
+- `instruments/` — blank, versioned survey and fieldwork tools associated with proposed or approved protocols.
+- `analysis/` — RHFF data dictionary, synthetic example data and scoring-free descriptive analysis code.
 
 The web platform presents these documents as a public research library. The Markdown files in this directory remain the version-controlled source of record.

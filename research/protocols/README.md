@@ -9,6 +9,7 @@ A protocol describes the research question, population, setting, methods, approv
 | ID | Protocol | Status | Scope |
 |---|---|---|---|
 | RHP-PROT-001 | [Household Water Security in Nakuru County, Kenya](household-water-security-nakuru.md) | Version 0.1 concept protocol; not approved for fieldwork | Exploratory mixed-methods baseline and feasibility study |
+| RHP-PROT-002 | [RHFF Instrument Validation Protocol](rhff-instrument-validation.md) | Version 0.1 research-development protocol; not submitted or approved | Staged content review, cognitive testing, feasibility and context-specific validation |
 
 ## Protocol status labels
 

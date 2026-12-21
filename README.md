@@ -139,6 +139,12 @@ docs/
 ├── research-methodology.md
 └── ethics-and-data-governance.md
 
+framework/
+├── rhff-domains.md             # Eight-domain conceptual architecture and boundaries
+├── rhff-indicators.csv         # Versioned candidate indicator catalogue
+├── rhff-methodology.md         # Measurement, validation and reporting standards
+└── rhff-adaptation-guide.md    # Local co-design, translation and contextual adaptation
+
 ai-design/
 ├── design-charter.md            # Responsible AI design principles and use boundaries
 ├── review-checklist.md          # Pre-release, pilot and change review gates
@@ -223,30 +229,33 @@ The directory also contains a [fellowship call template](community/fellowships/f
 
 ## 📊 The Regenerative Household Flourishing Framework
 
-The RHFF is the Platform's flagship measurement tool — a multidimensional framework organized around **six domains**.
+The Regenerative Household Flourishing Framework (RHFF) is the Platform's participatory measurement architecture for understanding the material, relational, economic, collective, ecological and digital conditions that enable people and households to flourish. **The RHFF has six provisional measurement domains; the Platform's eight research domains provide the wider inquiry architecture.** The two structures are connected but are not interchangeable.
 
-| Domain | Illustrative Indicators |
-|--------|------------------------|
-| **🏠 Material Infrastructure & Sovereignty** | Safe water; reliable energy; clean cooking fuel; adequate housing; sanitation; food security; household control over resource decisions; participation in community resource governance |
-| **⏱️ Care & Time Justice** | Unpaid care hours by gender/age; time poverty; access to childcare & elder care; support for care workers; distribution of domestic labor; leisure & rest time |
-| **❤️ Emotional & Relational Wellbeing** | Family functioning; emotional support; mental health; family safety; trust among members; conflict resolution; sense of belonging |
-| **📈 Economic Resilience & Intergenerational Mobility** | Savings & emergency funds; asset ownership; income diversity; education completion; skills transfer; business ownership; land & resource rights; intergenerational mobility |
-| **🤝 Collective & Spiritual Capital** | Community participation; faith community involvement; social trust; reciprocity & mutual aid; stokvel participation; collective efficacy; spiritual wellbeing |
-| **🤖 Digital & AI Agency** | Access to digital tools; control over household data; ability to contest algorithmic decisions; AI literacy; equitable distribution of technology-enabled time savings |
+| ID | RHFF measurement domain | What it examines |
+|---|---|---|
+| **M1** | **Material Infrastructure & Resource Sovereignty** | Water, sanitation, housing, energy, food access, essential services, ecological dependencies and resource agency. |
+| **M2** | **Care & Time Justice** | Paid and unpaid care, unmet care needs, time distribution, rest, time autonomy and care support. |
+| **M3** | **Emotional & Relational Wellbeing** | Safety, belonging, relational support, dignity and access to appropriate help. |
+| **M4** | **Economic Resilience & Intergenerational Mobility** | Livelihoods, assets, financial resilience, education, skills, tenure and opportunity across generations. |
+| **M5** | **Collective & Spiritual Capital** | Voluntary mutual aid, collective voice, institutional trust, inclusion, shared meaning and accountable community action. |
+| **M6** | **Digital & AI Agency** | Meaningful digital access, capability, data rights, privacy, human oversight and the ability to contest automated decisions. |
 
-### Methodology
+The eight research domains (D1–D8) continue to organize the research programme. They map across the six measurement domains: for example, the poverty-as-systems-failure domain is cross-cutting; care and emotional infrastructure inform M2 and M3; and measurement and learning (D8) is a quality-assurance layer, not a household outcome. See the [research-domain overview](docs/eight-domains.md) and the [RHFF crosswalk](framework/rhff-domains.md).
 
-```yaml
-methods:
-  household_surveys: "Validated items adapted from MPI, family wellbeing, time-use surveys"
-  time_use_modules: "Disaggregated by gender and age"
-  participatory_citizen_science: "Following the Maisha Bora model"
-  multidimensional_measurement: "Alkire-Foster style, decomposable by domain/region/household type"
-  qualitative_ethnography: "Capturing meaning of flourishing, faith, community dynamics"
-```
+### Framework resources
+
+- [Six measurement-domain definitions and research crosswalk](framework/rhff-domains.md)
+- [Candidate indicator catalogue (CSV)](framework/rhff-indicators.csv)
+- [Measurement methodology](framework/rhff-methodology.md)
+- [Local adaptation guide](framework/rhff-adaptation-guide.md)
+
+### Methodological position
+
+The RHFF begins with a **transparent six-domain dashboard**, not a composite index. The catalogue distinguishes household-condition candidates (M1–M6), cross-domain context (X) and measurement-process checks (Q). All indicators remain unvalidated candidates until tested for comprehension, relevance, reliability, validity, feasibility, accessibility and safety in a defined population and context. Thresholds and weights are normative choices and require explicit justification and public review. RHFF outputs in this version must not be used to rank named households, automate eligibility, determine access to essential services or replace specialist assessment.
+
+The framework is a research and learning resource, not an authorization to recruit participants or collect data. Any empirical application requires a study-specific protocol and all applicable independent ethics, licensing, data-protection and site approvals. See the [Platform research methodology](docs/research-methodology.md) and [ethics and data governance guidance](docs/ethics-and-data-governance.md).
 
 ---
-
 ## 🗺️ Roadmap
 
 ### Phase 0 — Convening & Co-Design `6 months`

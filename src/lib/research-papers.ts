@@ -8,8 +8,10 @@ import faithCommunityTrust from "../../research/papers/faith-community-trust.md?
 import measuringFlourishing from "../../research/papers/measuring-flourishing-africa.md?raw";
 import kenyaCareEconomy from "../../research/evidence-briefs/kenya-household-care-economy.md?raw";
 import povertyClimate from "../../research/evidence-briefs/poverty-and-climate-hazards-2025.md?raw";
+import householdInfrastructureSourceMatrix from "../../research/literature-review/household-as-infrastructure-source-matrix.md?raw";
+import householdPilotProtocol from "../../research/methods/household-infrastructure-pilot-protocol.md?raw";
 
-export type ResearchKind = "Working paper" | "Evidence brief";
+export type ResearchKind = "Working paper" | "Evidence brief" | "Research resource";
 
 export interface ResearchDocument {
   slug: string;
@@ -21,19 +23,23 @@ export interface ResearchDocument {
   summary: string;
   keywords: string[];
   content: string;
+  version?: string;
+  sourcePath?: string;
 }
 
 export const researchDocuments: ResearchDocument[] = [
   {
     slug: "household-as-infrastructure",
     title: "The Household as Infrastructure",
-    subtitle: "Reframing development around the systems that sustain everyday life",
+    subtitle: "A relational systems framework for research, public investment and human flourishing",
     kind: "Working paper",
     number: "01",
     theme: "Foundations",
     summary: "A systems lens for understanding the material resources, care, relationships, capabilities and external connections through which households sustain life and pursue opportunity.",
-    keywords: ["household infrastructure", "social reproduction", "care", "capabilities", "development"],
+    keywords: ["household infrastructure", "social reproduction", "care", "capabilities", "development", "Kenya", "public investment"],
     content: householdInfrastructure,
+    version: "0.2",
+    sourcePath: "research/papers/household-as-infrastructure.md",
   },
   {
     slug: "poverty-as-systems-failure",
@@ -134,7 +140,34 @@ export const researchDocuments: ResearchDocument[] = [
     keywords: ["multidimensional poverty", "climate hazards", "UNDP", "MPI", "resilience"],
     content: povertyClimate,
   },
+  {
+    slug: "household-infrastructure-source-matrix",
+    title: "Household as Infrastructure: Source Matrix",
+    subtitle: "A traceable map of concepts, evidence contributions and research limits",
+    kind: "Research resource",
+    number: "01",
+    theme: "Literature review",
+    summary: "A curated source matrix separating conceptual scholarship, global care-economy evidence and Kenya’s official time-use and household satellite-account statistics.",
+    keywords: ["literature review", "evidence matrix", "infrastructure", "KNBS", "care economy", "social reproduction"],
+    content: householdInfrastructureSourceMatrix,
+    version: "0.1",
+    sourcePath: "research/literature-review/household-as-infrastructure-source-matrix.md",
+  },
+  {
+    slug: "household-infrastructure-pilot-protocol",
+    title: "Household Infrastructure: Pilot Protocol Blueprint",
+    subtitle: "A participatory mixed-methods design for testing the framework",
+    kind: "Research resource",
+    number: "02",
+    theme: "Research methods",
+    summary: "A proposed field-study blueprint covering research questions, site selection, instrument design, ethics, data governance, analysis and decision gates.",
+    keywords: ["research protocol", "mixed methods", "fieldwork", "ethics", "community research", "data governance"],
+    content: householdPilotProtocol,
+    version: "0.1",
+    sourcePath: "research/methods/household-infrastructure-pilot-protocol.md",
+  },
 ];
 
 export const workingPapers = researchDocuments.filter((document) => document.kind === "Working paper");
 export const evidenceBriefs = researchDocuments.filter((document) => document.kind === "Evidence brief");
+export const researchResources = researchDocuments.filter((document) => document.kind === "Research resource");

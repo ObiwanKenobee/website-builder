@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, FileText, Search, Sprout } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { evidenceBriefs, workingPapers } from "@/lib/research-papers";
+import { evidenceBriefs, researchResources, workingPapers } from "@/lib/research-papers";
 
 export const Route = createFileRoute("/research/")({
   head: () => ({
@@ -26,6 +26,17 @@ function ResearchIndex() {
     () =>
       workingPapers.filter((paper) =>
         [paper.title, paper.subtitle, paper.summary, paper.theme, ...paper.keywords]
+          .join(" ")
+          .toLowerCase()
+          .includes(normalizedQuery),
+      ),
+    [normalizedQuery],
+  );
+
+  const filteredResources = useMemo(
+    () =>
+      researchResources.filter((resource) =>
+        [resource.title, resource.subtitle, resource.summary, resource.theme, ...resource.keywords]
           .join(" ")
           .toLowerCase()
           .includes(normalizedQuery),
@@ -80,10 +91,13 @@ function ResearchIndex() {
               <i />
               <strong>02</strong>
               <span>EVIDENCE BRIEFS</span>
+              <i />
+              <strong>02</strong>
+              <span>RESEARCH RESOURCES</span>
             </div>
           </div>
           <div className="research-hero__foot">
-            <span>VERSION 0.1 · 21 DECEMBER 2026</span>
+            <span>RESEARCH LIBRARY · UPDATED 21 DECEMBER 2026</span>
             <span>OPEN RESEARCH LIBRARY</span>
           </div>
         </div>
@@ -169,6 +183,27 @@ function ResearchIndex() {
           <p className="research-empty">No evidence briefs match “{query}”.</p>
         )}
 
+        <div className="research-section-heading research-section-heading--briefs" id="resources">
+          <div><span>03 / METHODS & LITERATURE</span><h2>Research resources</h2></div>
+          <p>Traceable source reviews and practical research-design documents supporting the paper series.</p>
+        </div>
+        {filteredResources.length ? (
+          <div className="research-brief-grid">
+            {filteredResources.map((resource) => (
+              <article className="research-brief" key={resource.slug}>
+                <span className="research-brief__icon"><BookOpen size={20} /></span>
+                <div>
+                  <span className="research-card__kind">RESEARCH RESOURCE · {resource.number}</span>
+                  <h3>{resource.title}</h3>
+                  <p>{resource.summary}</p>
+                  <a href={"/research/" + resource.slug}>Open resource <ArrowRight size={15} /></a>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="research-empty">No research resources match “{query}”.</p>
+        )}
         <div className="research-integrity">
           <div className="research-integrity__mark"><Sprout size={21} /></div>
           <div>

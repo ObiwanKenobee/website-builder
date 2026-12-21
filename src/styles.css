@@ -2882,3 +2882,58 @@
     flex-direction: column;
   }
 }
+
+
+/* Research document tables and inline code */
+.paper-table-wrap {
+  width: 100%;
+  margin: 18px 0 24px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.paper-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.paper-prose th,
+.paper-prose td {
+  min-width: 110px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.paper-prose th {
+  color: var(--paper);
+  background: var(--forest);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.paper-prose td {
+  color: var(--muted-ink);
+}
+
+.paper-prose tr:last-child td {
+  border-bottom: 0;
+}
+
+.paper-prose tr:nth-child(even) td {
+  background: oklch(0.96 0.012 145 / 55%);
+}
+
+.paper-prose code {
+  padding: 0.12em 0.35em;
+  color: var(--forest-deep);
+  background: oklch(0.93 0.02 145 / 70%);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.88em;
+}

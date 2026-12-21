@@ -17,7 +17,7 @@ The first working-paper series contains eight connected papers:
 7. [Faith, Community and Trust](papers/faith-community-trust.md)
 8. [Measuring Flourishing in Africa](papers/measuring-flourishing-africa.md)
 
-These papers are a connected research agenda, not eight claims of completed empirical research. They establish working concepts, synthesize selected literature, identify testable propositions and propose methods for future validation.
+These papers are a connected research agenda, not eight claims of completed empirical research. Paper 01 is now Version 0.2 and serves as the expanded conceptual foundation. It establishes a bounded definition, connects theoretical traditions, proposes a layered model and identifies testable propositions and methods for future validation.
 
 ## Evidence briefs
 
@@ -25,6 +25,11 @@ Short evidence briefs translate selected public research and policy documents in
 
 - [Kenya's household care economy](evidence-briefs/kenya-household-care-economy.md)
 - [Multidimensional poverty and climate hazards](evidence-briefs/poverty-and-climate-hazards-2025.md)
+
+## Research resources
+
+- [Household as Infrastructure: Source Matrix](literature-review/household-as-infrastructure-source-matrix.md) — a curated literature and evidence traceability matrix, not a systematic review.
+- [Household Infrastructure: Pilot Protocol Blueprint](methods/household-infrastructure-pilot-protocol.md) — a proposed participatory mixed-methods design, not an approved ethics protocol or authorization for fieldwork.
 
 ## Editorial and evidence standards
 
@@ -41,7 +46,7 @@ Every research output should:
 
 ## Working-paper status
 
-The eight papers are **Version 0.1 working drafts dated 21 December 2026**. They have not been peer reviewed, empirically validated or formally endorsed by participating communities. References are starting points for a structured literature review, not an exhaustive systematic review.
+The eight papers are working drafts dated 21 December 2026. Paper 01 is **Version 0.2**; the remaining papers are **Version 0.1**. They have not been peer reviewed, empirically validated or formally endorsed by participating communities. References are starting points for a structured literature review, not an exhaustive systematic review.
 
 ## Proposed research cycle
 
@@ -57,5 +62,7 @@ The eight papers are **Version 0.1 working drafts dated 21 December 2026**. They
 
 - `papers/` — longer conceptual and evidence-synthesis working papers.
 - `evidence-briefs/` — concise summaries of a particular evidence base or policy question.
+- `literature-review/` — source matrices and structured reviews.
+- `methods/` — research protocols, field instruments and methodological notes.
 
 The web platform presents these documents as a public research library. The Markdown files in this directory remain the version-controlled source of record.

@@ -6,6 +6,7 @@ import {
   evaluateOutcomeReview,
   evaluateProjectCompletion,
   recordHumanOutcomeReview,
+  recordProjectPlanningAuthorization,
   reviewEvidenceMetadata,
   type DeliveryAction,
   type DeliveryProject,
@@ -95,7 +96,8 @@ const project: DeliveryProject = {
   selectedOptionTitle: brief.selectedOptionTitle,
   stewardRole: "Community project coordinator",
   sourceEvidenceIds: ["evidence-decision"],
-  status: "proposed",
+  planningAuthorizationReference: "AUTH-REF-01",
+  status: "active",
   actions: [],
 };
 
@@ -162,6 +164,35 @@ describe("fieldwork delivery traceability", () => {
     expect(result.project.actions).toEqual([]);
   });
 
+  it("requires a recorded external authorization reference before moving a proposal to planned", () => {
+    const proposal = { ...project, status: "proposed" as const, planningAuthorizationReference: undefined };
+
+    const missingReference = recordProjectPlanningAuthorization({
+      project: proposal,
+      authorizationReference: "  ",
+    });
+    expect(missingReference.allowed).toBe(false);
+    if (!missingReference.allowed) {
+      expect(missingReference.reasons).toContain("An external authorization reference is required before planning.");
+    }
+
+    const planned = recordProjectPlanningAuthorization({
+      project: proposal,
+      authorizationReference: "  AUTH-REF-2026-001  ",
+    });
+    expect(planned.allowed).toBe(true);
+    if (planned.allowed) {
+      expect(planned.project.status).toBe("planned");
+      expect(planned.project.planningAuthorizationReference).toBe("AUTH-REF-2026-001");
+    }
+
+    const alreadyActive = recordProjectPlanningAuthorization({
+      project,
+      authorizationReference: "AUTH-REF-2026-002",
+    });
+    expect(alreadyActive.allowed).toBe(false);
+  });
+
   it("carries reviewed evidence from the shared theme into a later decision project", () => {
     const themeEvidence = evidenceRecord({
       id: "evidence-theme",
@@ -226,6 +257,7 @@ describe("fieldwork delivery traceability", () => {
       sourceLabel: "Service-point mapping record",
     });
     expect(evaluateActionCompletion(withEvidence, project, [scopedEvidence]).allowed).toBe(true);
+    expect(evaluateActionCompletion(withEvidence, { ...project, status: "proposed" }, [scopedEvidence]).allowed).toBe(false);
 
     const wrongProjectEvidence = evidenceRecord({
       id: "evidence-action",
@@ -263,6 +295,9 @@ describe("fieldwork delivery traceability", () => {
 
     expect(evaluateProjectCompletion(activeProject, [deliveryEvidence]).allowed).toBe(true);
     expect(
+      evaluateProjectCompletion({ ...activeProject, status: "proposed" }, [deliveryEvidence]).allowed,
+    ).toBe(false);
+    expect(
       evaluateProjectCompletion({ ...activeProject, actions: [{ ...action, status: "in-progress" }] }, [deliveryEvidence]).allowed,
     ).toBe(false);
     expect(evaluateProjectCompletion({ ...activeProject, actions: [] }, []).allowed).toBe(false);
@@ -277,6 +312,9 @@ describe("fieldwork delivery traceability", () => {
     expect(
       evaluateOutcomeReview({ outcome, project, evidence, review: humanReview }).allowed,
     ).toBe(true);
+    expect(
+      evaluateOutcomeReview({ outcome, project: { ...project, status: "proposed" }, evidence, review: humanReview }).allowed,
+    ).toBe(false);
 
     expect(
       evaluateOutcomeReview({

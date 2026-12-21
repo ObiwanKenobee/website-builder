@@ -781,7 +781,7 @@ export function CommunityDecisionStudio() {
         <p>All information remains in this page's React state and is lost on refresh or navigation. Do not enter personal names, exact household locations or sensitive personal data. No community records are uploaded, persisted, exported or shared.</p>
       </div>
 
-      <FieldworkDeliveryStudio briefs={data.briefs} />
+      <FieldworkDeliveryStudio briefs={data.briefs} themes={data.themes} />
     </section>
   );
 }

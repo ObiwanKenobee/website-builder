@@ -88,6 +88,7 @@ export interface DeliveryProject {
   selectedOptionTitle: string;
   stewardRole: string;
   sourceEvidenceIds: string[];
+  planningAuthorizationReference?: string;
   status: ProjectStatus;
   actions: DeliveryAction[];
 }
@@ -168,6 +169,40 @@ export function createProjectFromBrief(input: {
   };
 }
 
+export type ProjectPlanningResult =
+  | { allowed: true; project: DeliveryProject; reasons: [] }
+  | { allowed: false; reasons: string[] };
+
+/**
+ * Records a facilitator-entered reference to an external authorization process.
+ * The reference is not authenticated here and does not itself prove authority.
+ */
+export function recordProjectPlanningAuthorization(input: {
+  project: DeliveryProject;
+  authorizationReference: string;
+}): ProjectPlanningResult {
+  const reasons: string[] = [];
+
+  if (input.project.status !== "proposed") {
+    reasons.push("Only a proposed project can be moved to planned status.");
+  }
+  if (!input.authorizationReference.trim()) {
+    reasons.push("An external authorization reference is required before planning.");
+  }
+
+  if (reasons.length > 0) return { allowed: false, reasons };
+
+  return {
+    allowed: true,
+    reasons: [],
+    project: {
+      ...input.project,
+      planningAuthorizationReference: input.authorizationReference.trim(),
+      status: "planned",
+    },
+  };
+}
+
 export function evaluateActionCompletion(
   action: DeliveryAction,
   project: DeliveryProject,
@@ -175,6 +210,9 @@ export function evaluateActionCompletion(
 ): { allowed: boolean; reasons: string[] } {
   const reasons: string[] = [];
 
+  if (project.status !== "active") {
+    reasons.push("A delivery action can only be marked complete while its project is active.");
+  }
   if (!action.id.trim() || !action.title.trim()) {
     reasons.push("The action needs an identifier and a clear title.");
   }
@@ -210,6 +248,9 @@ export function evaluateProjectCompletion(
 ): { allowed: boolean; reasons: string[] } {
   const reasons: string[] = [];
 
+  if (project.status !== "active") {
+    reasons.push("A project must be active before it can be marked completed.");
+  }
   if (project.actions.length === 0) {
     reasons.push("A project needs at least one recorded action before it can be marked completed.");
   }
@@ -279,6 +320,9 @@ export function evaluateOutcomeReview(input: {
   const { outcome, project, evidence, review } = input;
   const reasons: string[] = [];
 
+  if (project.status !== "active" && project.status !== "completed") {
+    reasons.push("An outcome review requires a project that is active or completed.");
+  }
   if (outcome.projectId !== project.id) reasons.push("The outcome is not linked to the selected project.");
   if (!outcome.indicator.trim()) reasons.push("A measurable or clearly described indicator is required.");
   if (!outcome.definition.trim()) reasons.push("The indicator definition is required.");

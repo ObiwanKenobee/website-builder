@@ -49,7 +49,8 @@ Candidate wording only. Local terminology, response options, recall periods and 
 | HH-M1-03 | RHFF-IND-004 | During the previous 30 days, how often was energy for the selected priority activity unavailable when needed? | Days or tested categories; record source and activity |
 | HH-M1-04 | RHFF-IND-005 | Are there housing conditions that you consider unsafe, unhealthy or difficult to use? | No / yes / uncertain / prefer not; optional broad categories |
 | HH-M1-05 | RHFF-IND-006 | For the selected priority service, how long was a typical one-way journey and how long was the wait? | Travel minutes and waiting minutes separately |
-| HH-M1-06 | RHFF-IND-007 | During the previous 30 days, did paying for the selected service mean delaying or going without another valued essential need? | Never / once / more than once / unsure / prefer not |
+| HH-M1-06a | RHFF-IND-007 | During the previous 30 days, how much did the household pay for the specified essential service? | Record amount, currency (KES where applicable), service and recall period; optional and only where necessary and approved. Do not request household income. |
+| HH-M1-06b | RHFF-IND-007 | During the previous 30 days, did paying for this service mean delaying or going without another valued essential need? | Never / once / more than once / unsure / prefer not; keep this categorical response separate from the amount. |
 | HH-X-01 | RHFF-IND-011 | During the previous 12 months, did a disruptive event affect access to an essential resource or service? | Event category and broad period; no unnecessary trauma details |
 
 **Technical boundary:** RHFF-IND-002 (drinking-water quality) requires an appropriately collected laboratory result or permissioned authoritative record. Taste, smell, appearance and reputation do not establish safety.

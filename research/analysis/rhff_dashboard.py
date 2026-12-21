@@ -131,8 +131,8 @@ def validate(rows, columns, dictionary):
             raise PipelineError(f"Row {line}: split-component indicator requires a named component_code")
 
         unit_observation = (
-            row["study_id"], indicator, row["component_code"], row["unit_code"],
-            row["observation_date"], row["reference_period"],
+            row["study_id"], row["site_code"], row["unit_type"], indicator,
+            row["component_code"], row["unit_code"], row["observation_date"], row["reference_period"],
         )
         if unit_observation in seen_unit_observations:
             raise PipelineError(f"Row {line}: duplicate unit observation for indicator/component")

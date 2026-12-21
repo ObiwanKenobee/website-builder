@@ -30,13 +30,13 @@ Study/protocol: [approved code]; instrument: RHP-INS-009/0.1; session type: [int
 | Item | Indicator | Prompt / record |
 |---|---|---|
 | COMM-M5-01 | RHFF-IND-032 | How are shared-resource decisions made and who influences them? Record opportunity, participation, influence and accountability separately. |
-| COMM-M5-02 | RHFF-IND-050 | What practical mutual support is available and under what conditions? Record availability, reciprocity and choice. |
-| COMM-M5-03 | RHFF-IND-051 | How do people contribute to voluntary mutual aid, if they choose? Record participation and freedom to decline. |
-| COMM-M5-04 | RHFF-IND-052 | How can community members raise priorities and influence decisions? Separate invitation, attendance, expression, response and influence. |
-| COMM-M5-05 | RHFF-IND-053 | Which specific institutions are viewed as reliable or unreliable, and why? No general trust score. |
-| COMM-M5-06 | RHFF-IND-054 | What accountability/complaint routes exist and what happens in practice? |
-| COMM-M5-07 | RHFF-IND-055 | What barriers prevent some groups participating in a specified activity/institution? |
-| COMM-M5-08 | RHFF-IND-056 | Can someone decline support or participation without losing unrelated services or facing retaliation? |
+| COMM-M5-02 | RHFF-IND-050 | Do people participate in voluntary mutual-aid or reciprocal-support arrangements, if they choose? | Record participation, type of contribution and perceived reciprocity separately; non-participation is not a deficit. |
+| COMM-M5-03 | RHFF-IND-051 | What opportunities exist for people to raise priorities and influence community decisions? | Separate invitation, attendance, expression, response and actual influence. |
+| COMM-M5-04 | RHFF-IND-052 | How much confidence do people place in specific institution types, and why? | Ask about each institution separately; record uncertainty and reasons; do not create one general trust score. |
+| COMM-M5-05 | RHFF-IND-053 | What accountability and complaint routes exist, and how do institutions respond in practice? | Record rule availability, accessibility, receipt, response time, explanation and unresolved concerns. |
+| COMM-M5-06 | RHFF-IND-054 | What barriers prevent people who wish to participate from joining or influencing this specified activity/institution? | Identify the activity and barriers; do not assume everyone wishes to participate. |
+| COMM-M5-07 | RHFF-IND-055 | In a recent shared initiative, could participants define the problem, deliberate, coordinate action and review results? | Use a case-based process assessment with multiple perspectives, outcomes and dissent. |
+| COMM-M5-08 | RHFF-IND-056 | Can someone decline community or faith-based support without losing unrelated services or facing pressure to adopt beliefs or practices? | Use safe, private and voluntary evidence; do not collect belief identity. |
 
 When spiritual/faith meaning is relevant, let participants define the terms and decide whether to discuss them. Do not assume shared belief or require religious participation.
 

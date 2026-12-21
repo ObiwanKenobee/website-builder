@@ -140,6 +140,12 @@ ai-design/
 ├── review-checklist.md          # Pre-release, pilot and change review gates
 └── case-studies/                # Design scenarios and reusable case-study template
 
+governance/
+├── steering-committee.md        # Strategic oversight, authority and accountability
+├── community-advisory-board.md  # Community rights, co-decision and pause procedures
+├── ethics-protocols.md          # Ethics review, safeguarding and research approval gates
+└── data-sovereignty.md          # Data rights, custody, use, sharing and remedy
+
 research/
 ├── papers/                       # Eight working-paper drafts
 ├── evidence-briefs/              # Evidence syntheses and source notes
@@ -175,6 +181,7 @@ The [docs/](docs/) directory contains the platform's shared orientation and refe
 - [AI design charter](ai-design/design-charter.md) — human-agency principles, acceptable-use boundaries and AI lifecycle requirements.
 - [AI review checklist](ai-design/review-checklist.md) — practical review gates for AI features, pilots and provider integrations.
 - [AI case studies](ai-design/case-studies/) — illustrative design exercises and a reusable case-study template.
+- [Governance charters](governance/) — proposed Steering Committee, Community Advisory Board, ethics protocols and data-sovereignty rules. These documents are drafts for review, not evidence that bodies have been constituted.
 
 These documents complement the research papers and evidence briefs. They clarify the Platform's shared concepts; they do not replace the evidence standards or validation requirements described in the Research Programme.
 
@@ -316,62 +323,34 @@ git push origin feature/your-contribution
 
 ## 🏛️ Governance
 
-### Structure
+RHP's proposed governance architecture connects strategic oversight, community authority, research integrity and operational accountability. The detailed charters are **drafts for public and community review**; the repository does not claim that any committee has been appointed or that a legal entity has adopted these rules.
 
-```text
-┌─────────────────────────────────────────────────────┐
-│                  STEERING COMMITTEE                 │
-│   Researchers • Policymakers • Community Reps •     │
-│   Faith Leaders • Technologists • Funders          │
-└─────────────────────┬───────────────────────────────┘
-                      │
-        ┌─────────────┼─────────────┐
-        │             │             │
-   ┌────▼────┐  ┌─────▼─────┐  ┌────▼────┐
-   │SECRETARIAT│ │THEMATIC   │  │COMMUNITY│
-   │           │ │LEADS (×8) │  │ADVISORY │
-   │           │ │           │  │BOARD    │
-   └───────────┘ └───────────┘  └─────────┘
-                      │
-              ┌───────▼────────┐
-              │ETHICS & DATA   │
-              │SOVEREIGNTY     │
-              │COMMITTEE       │
-              └────────────────┘
-```
+- [Steering Committee Charter](governance/steering-committee.md) — mission, strategy, institutional oversight, decision rights, conflicts and public accountability.
+- [Community Advisory Board Charter](governance/community-advisory-board.md) — community representation, reserved co-decision rights, pause requests and mandatory responses.
+- [Ethics Protocols](governance/ethics-protocols.md) — risk screening, independent review, permissions, monitoring, incident response and go/no-go gates.
+- [Data Sovereignty Charter](governance/data-sovereignty.md) — individual and collective rights, data classification, lifecycle controls, sharing, AI use and remedy.
 
-### Roles
-
-- **Steering Committee** — Strategic oversight, funder relations, final decisions
-- **Secretariat** — Coordination, communications, finance, ethics
-- **Thematic Leads** — One per pillar; research and practice leadership
-- **Community Advisory Board** — Households and community organizations with **decision-making authority** on participatory work
-- **Ethics & Data Sovereignty Committee** — Privacy, consent, data governance
+The proposed architecture is not a substitute for a responsible legal entity, a competent independent ethics review body, individual consent, applicable regulatory permissions or the legitimate governance of each participating community. Until the appointment and adoption processes are completed, each project must identify its actual accountable people and obtain the independent reviews and permissions that apply.
 
 ---
 
 ## 🔐 Ethics & Data Sovereignty
 
-Read the [Ethics and Data Governance standard](docs/ethics-and-data-governance.md) for operational requirements, and the [Research Methodology standard](docs/research-methodology.md) for study design and reporting. The Platform treats household data as **intimate and sovereign**. All work follows these principles:
+The Platform's operational baseline is set out in [Ethics and Data Governance](docs/ethics-and-data-governance.md), [Research Methodology](docs/research-methodology.md) and the four governance charters above.
 
-### Core Principles
+No human-participant recruitment or collection of personal or sensitive household data may begin before the project has a documented purpose, accountable lead, risk assessment, consent and safeguarding plan, data lifecycle, required independent ethics review and applicable licences or permissions.
 
-1. **Consent is ongoing, not one-time.** Households can withdraw data at any time.
-2. **Community ownership.** Data protocols are co-designed with communities.
-3. **Privacy by design.** No identifiable household data in public repositories.
-4. **Benefit sharing.** Communities receive findings, tools, and capacity in return for participation.
-5. **Right to contest.** Households can challenge how their data is used and interpreted.
-6. **No extraction.** Data is not sold or shared with commercial actors without explicit consent.
+Core commitments:
 
-### Data Classification
+1. Individual consent and legitimate collective authorization are distinct; neither replaces the other.
+2. Personal and community-governed information is not an unrestricted institutional or commercial asset.
+3. Collection is minimized, purpose-bound, access-controlled and subject to documented retention and deletion.
+4. Funders and technology providers do not gain unrestricted access or ownership by financing or hosting a project.
+5. Secondary use, publication, cross-border transfer and AI model training require specific review and any additional permissions or lawful basis that apply.
+6. People and communities have accessible routes to question, correct, restrict or seek remedy for relevant data uses.
+7. Community advisory decisions, independent ethics determinations and statutory rights cannot be overridden by the Steering Committee.
 
-| Class | Description | Handling |
-|-------|-------------|----------|
-| 🔴 **Restricted** | Identifiable household data | Encrypted, access-controlled, never public |
-| 🟡 **Controlled** | Aggregated community data | Access via application, ethics review |
-| 🟢 **Open** | Anonymized, aggregated, published | Public, CC BY 4.0 |
-
-The data-sovereignty principles in this README are a starting point; operational protocols must be co-designed and published before any household data collection.
+The classifications and controls in [Data Sovereignty](governance/data-sovereignty.md) are minimum internal standards. Actual legal roles and obligations must be determined for each project and jurisdiction.
 
 ---
 

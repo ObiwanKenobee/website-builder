@@ -19,10 +19,13 @@ describe("RHFF v0.2 measurement catalogue", () => {
     expect(rhffMeasurementDomains).toHaveLength(6);
     expect(rhffIndicatorGroups.map((group) => group.id)).toEqual(["M1", "M2", "M3", "M4", "M5", "M6", "X", "Q"]);
 
-    const roleCounts = Object.groupBy(rhffIndicators, (indicator) => indicator.role);
-    expect(roleCounts.household_condition_candidate).toHaveLength(51);
-    expect(roleCounts.cross_domain_context).toHaveLength(5);
-    expect(roleCounts.measurement_process).toHaveLength(8);
+    const roleCounts = rhffIndicators.reduce<Record<string, number>>((counts, indicator) => {
+      counts[indicator.role] = (counts[indicator.role] ?? 0) + 1;
+      return counts;
+    }, {});
+    expect(roleCounts.household_condition_candidate).toBe(51);
+    expect(roleCounts.cross_domain_context).toBe(5);
+    expect(roleCounts.measurement_process).toBe(8);
   });
 
   it("preserves the eight-domain research crosswalk", () => {

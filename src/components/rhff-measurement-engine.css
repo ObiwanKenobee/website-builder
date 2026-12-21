@@ -29,7 +29,7 @@
 .rhff-metric-strip>div{display:grid;gap:5px;padding:15px 17px;border-right:1px solid var(--line)}.rhff-metric-strip>div:last-child{border-right:0}
 .rhff-metric-strip strong{color:var(--forest);font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:400;line-height:1}.rhff-metric-strip span{color:var(--muted-ink);font-size:9px;line-height:1.4}
 .rhff-domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
-.rhff-domain-card{min-width:0;padding:17px;border:1px solid var(--line);background:var(--paper)}.rhff-domain-card.is-learning{border-style:dashed;background:oklch(.96 .018 90 / 38%)}
+.rhff-domain-card{min-width:0;padding:17px;border:1px solid var(--line);background:var(--paper)}.rhff-domain-card.is-crosscutting{border-style:dashed;background:oklch(.96 .018 90 / 38%)}
 .rhff-domain-card__top{display:flex;align-items:center;justify-content:space-between;gap:9px}.rhff-domain-card__top>span:first-child{color:var(--gold-deep);font-size:9px;font-weight:800;letter-spacing:.12em}
 .rhff-domain-tag,.rhff-candidate-tag{display:inline-flex;align-items:center;padding:4px 6px;border:1px solid var(--line);color:var(--muted-ink);font-size:8px;font-weight:700}
 .rhff-domain-card h4{margin:11px 0 5px;color:var(--forest);font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:400}

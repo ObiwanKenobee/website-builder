@@ -22,6 +22,7 @@
 - [Research Programme](#-research-programme)
 - [Community of Practice](#-community-of-practice)
 - [The Regenerative Household Flourishing Framework](#-the-regenerative-household-flourishing-framework)
+- [RHFF Measurement Engine Prototype](#-rhff-measurement-engine-prototype)
 - [Roadmap](#-roadmap)
 - [Getting Started](#-getting-started)
 - [Household Workspace Prototype](#-household-workspace-prototype)
@@ -182,9 +183,11 @@ community/
 src/
 ├── components/
 │   ├── household-reflection.tsx
+│   ├── rhff-measurement-engine.tsx # Local-first RHFF v0.2 measurement workspace
 │   └── markdown-content.tsx      # Safe rendering for authored research Markdown
 ├── lib/
 │   ├── household-reflection.ts
+│   ├── rhff-measurement.ts      # CSV-backed RHFF catalogue, domain summaries and export validation
 │   └── research-papers.ts        # Research library catalogue and source content
 ├── routes/
 │   ├── index.tsx                 # Platform homepage
@@ -254,6 +257,30 @@ The RHFF begins with a **transparent six-domain dashboard**, not a composite ind
 
 The framework is a research and learning resource, not an authorization to recruit participants or collect data. Any empirical application requires a study-specific protocol and all applicable independent ethics, licensing, data-protection and site approvals. See the [Platform research methodology](docs/research-methodology.md) and [ethics and data governance guidance](docs/ethics-and-data-governance.md).
 
+
+## 🧰 RHFF Measurement Engine Prototype
+
+The homepage includes a local-first RHFF v0.2 measurement workspace. It reads the versioned source catalogue directly from `framework/rhff-indicators.csv`; the application does not maintain a second manually copied indicator list.
+
+The engine supports:
+- **Catalogue discovery:** search and filter the 64 candidate indicators by measurement group (M1–M6, X or Q) and research-domain crosswalk (D1–D8).
+- **Focused modules:** select only the indicators needed to answer a defined question.
+- **Evidence register:** record a working observation, its source, a current evidence reading and contextual interpretation for each selected indicator and wave.
+- **Longitudinal learning:** create measurement waves and compare indicator-level records side by side.
+- **Context and readiness:** record broad contextual adaptation information and a team's own review checklist.
+- **Portable working files:** import and export a versioned JSON file for local review and handoff.
+
+### Measurement architecture and boundaries
+
+The engine reflects the RHFF v0.2 architecture: six measurement domains (M1–M6), five cross-domain context candidates (X), eight measurement-process candidates (Q), and a separate eight-domain research crosswalk (D1–D8). X and Q are shown separately from household-condition domains. The interface reports evidence counts and qualitative readings, not a weighted household score.
+
+All 64 catalogue entries remain **candidate_unvalidated**. Selecting an indicator or recording an observation does not validate the measure, establish comparability, define a threshold, or authorize fieldwork. The working evidence register is a facilitator/research workspace—not a respondent-level survey or population estimate.
+
+### Prototype data boundary
+
+The engine keeps its working state in React memory only. It does not submit records to a server, create an account, sync across devices or persist information after the page session ends. Exported JSON files may contain sensitive contextual information; store and share them only under an approved data-management plan. Do not enter names, identity numbers, precise household locations or sensitive personal disclosures.
+
+The adaptation checklist is self-recorded and does not verify ethics approval, licences, legal compliance or validation. Any empirical use still requires local co-design, instrument testing, a study-specific protocol and all applicable independent ethics, licensing, data-protection and site approvals. The engine is a software prototype, not an authorization to collect human-participant data.
 ---
 ## 🗺️ Roadmap
 

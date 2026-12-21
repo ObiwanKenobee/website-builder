@@ -16,6 +16,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HouseholdReflection } from "@/components/household-reflection";
 import { HouseholdWorkspace } from "@/components/household-workspace";
 import { CommunityDecisionStudio } from "@/components/community-decision-studio";
+import { RhffMeasurementEngine } from "@/components/rhff-measurement-engine";
 import {
   reflectionDomains,
   type ReflectionDomainId,
@@ -80,6 +81,7 @@ function Index() {
             <a href="#workspace">Workspace</a>
             <a href="#community-studio">Community</a>
             <a href="#reflection">Reflection</a>
+            <a href="#measurement-engine">Measurement engine</a>
             <a href="/research">Research library</a>
           </nav>
 
@@ -274,6 +276,20 @@ function Index() {
         </div>
       </section>
 
+      <section className="rhff-engine-section section" id="measurement-engine">
+        <div className="container">
+          <div className="section-heading section-heading--reflection">
+            <span className="eyebrow eyebrow--dark">THE RHFF MEASUREMENT ENGINE · VERSION 0.2</span>
+            <h2>Make evidence <em>usable.</em></h2>
+            <p>
+              Select a focused set of indicators, record the evidence behind them and learn
+              across time—without turning people into a score. The engine keeps six measurement
+              domains distinct from the eight research domains and the cross-cutting evidence layers.
+            </p>
+          </div>
+          <RhffMeasurementEngine />
+        </div>
+      </section>
 
       <section className="workspace-section section" id="workspace">
         <div className="container">

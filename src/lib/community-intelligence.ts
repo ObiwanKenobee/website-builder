@@ -72,7 +72,7 @@ export interface DecisionOption {
   evidenceGaps: string;
 }
 
-export interface DecisionOptionSnapshot extends DecisionOption {}
+export type DecisionOptionSnapshot = DecisionOption;
 
 export interface CommunityDecisionBrief {
   id: string;

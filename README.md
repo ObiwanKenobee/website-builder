@@ -18,6 +18,7 @@
 - [The Eight Domains](#-the-eight-domains)
 - [Vision, Mission & Objectives](#-vision-mission--objectives)
 - [Repository Structure](#-repository-structure)
+- [Research Programme](#-research-programme)
 - [The Regenerative Household Flourishing Framework](#-the-regenerative-household-flourishing-framework)
 - [Roadmap](#-roadmap)
 - [Getting Started](#-getting-started)
@@ -122,28 +123,32 @@ The Platform connects eight domains that are usually siloed:
 
 ## 📁 Repository Structure
 
-The repository currently contains the public-facing platform website and the first interactive household reflection experience.
+The repository contains the public-facing platform, an interactive household reflection experience and an initial research library.
 
 ```text
-public/
-└── favicon.svg
+research/
+├── papers/                       # Eight working-paper drafts
+└── evidence-briefs/              # Evidence syntheses and source notes
 
 src/
 ├── components/
-│   ├── household-reflection.tsx  # Private, client-side reflection interface
-│   └── ui/                       # Reusable interface primitives
+│   ├── household-reflection.tsx
+│   └── markdown-content.tsx      # Safe rendering for authored research Markdown
 ├── lib/
-│   └── household-reflection.ts   # Six-domain model and reflection summary
+│   ├── household-reflection.ts
+│   └── research-papers.ts        # Research library catalogue and source content
 ├── routes/
-│   ├── __root.tsx                # Application shell and site metadata
-│   └── index.tsx                 # Platform homepage
-├── test/
-│   ├── app-routing.test.tsx
-│   └── household-reflection.test.ts
-└── styles.css                    # Design tokens, layout and responsive styles
+│   ├── index.tsx                 # Platform homepage
+│   ├── research.index.tsx        # Research library
+│   └── research.$slug.tsx        # Individual paper and evidence-brief reader
+└── styles.css
 ```
 
-The research, policy and practice areas described in this README are the platform's programme direction. Dedicated research papers, field instruments, pilot datasets and governance documents should be added as they are developed with the relevant practitioners and communities; they should not be treated as already published simply because they appear in the roadmap.
+The repository now includes eight Version 0.1 working-paper drafts and two evidence briefs under `research/`. These are programme working documents, not peer-reviewed publications or empirical findings from an RHP field pilot. They identify concepts, selected literature, propositions and methods for future validation with researchers and participating communities.
+
+## 🔬 Research Programme
+
+Start with [`research/README.md`](research/README.md) for the research series, evidence standards and editorial principles. The eight papers are in [`research/papers/`](research/papers/), with concise evidence syntheses in [`research/evidence-briefs/`](research/evidence-briefs/). Browse the collection through the platform's [Research Library](https://atlas-home-woad.vercel.app/research) after the feature branch is deployed.
 
 ## 📊 The Regenerative Household Flourishing Framework
 

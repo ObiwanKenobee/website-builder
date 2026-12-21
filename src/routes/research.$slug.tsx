@@ -51,7 +51,7 @@ function ResearchDocumentPage() {
           <a href="/">Home</a>
           <a href="/research">Research library</a>
         </nav>
-        <a className="research-header__back" href="https://github.com/ObiwanKenobee/website-builder/tree/feat/research-library/research" target="_blank" rel="noreferrer">
+        <a className="research-header__back" href="https://github.com/ObiwanKenobee/website-builder/tree/feat/research-paper-01-v02/research" target="_blank" rel="noreferrer">
           Source files <ArrowUpRight size={14} />
         </a>
       </header>
@@ -68,7 +68,7 @@ function ResearchDocumentPage() {
           <div className="paper-hero__details">
             <span>VERSION {document.version ?? "0.1"}</span>
             <span>21 DECEMBER 2026</span>
-            <span>WORKING DRAFT · NOT PEER REVIEWED</span>
+            <span>{isBrief ? "EVIDENCE BRIEF · SOURCE-BASED" : isResource ? "RESEARCH RESOURCE · PROPOSED / CURATED" : "WORKING DRAFT · NOT PEER REVIEWED"}</span>
           </div>
         </div>
       </section>
@@ -86,7 +86,7 @@ function ResearchDocumentPage() {
             </div>
           </div>
           <a className="paper-sidebar__link" href="/research"><ArrowLeft size={14} /> All research</a>
-          <a className="paper-sidebar__link" href={"https://github.com/ObiwanKenobee/website-builder/blob/feat/research-library/" + sourcePath} target="_blank" rel="noreferrer">
+          <a className="paper-sidebar__link" href={"https://github.com/ObiwanKenobee/website-builder/blob/feat/research-paper-01-v02/" + sourcePath} target="_blank" rel="noreferrer">
             Markdown source <ArrowUpRight size={14} />
           </a>
         </aside>

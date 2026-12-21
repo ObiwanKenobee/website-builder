@@ -67,7 +67,7 @@ function ResearchIndex() {
           <a href="#papers">Working papers</a>
           <a href="#evidence">Evidence briefs</a>
         </nav>
-        <a className="research-header__back" href="https://github.com/ObiwanKenobee/website-builder/tree/feat/research-library/research" target="_blank" rel="noreferrer">
+        <a className="research-header__back" href="https://github.com/ObiwanKenobee/website-builder/tree/feat/research-paper-01-v02/research" target="_blank" rel="noreferrer">
           Repository <ArrowUpRight size={14} />
         </a>
       </header>
@@ -215,7 +215,7 @@ function ResearchIndex() {
               or practice.
             </p>
           </div>
-          <a href="https://github.com/ObiwanKenobee/website-builder/tree/feat/research-library/research" target="_blank" rel="noreferrer">
+          <a href="https://github.com/ObiwanKenobee/website-builder/tree/feat/research-paper-01-v02/research" target="_blank" rel="noreferrer">
             View source files <ArrowUpRight size={14} />
           </a>
         </div>

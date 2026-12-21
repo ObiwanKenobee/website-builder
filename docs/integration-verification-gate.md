@@ -8,7 +8,7 @@
 
 The rendered Community Decision Studio now contains the evidence-to-outcome workspace. The integration scenario is:
 
-`Community theme → reviewed evidence → decision brief → proposed project → evidenced action → outcome baseline and observation → human review`
+`Community theme → reviewed evidence → decision brief → proposed project → external authorization reference recorded → planned → active → evidenced action → outcome baseline and observation → human review`
 
 The component integration test drives this path through the rendered React workspace. The domain tests continue to cover invalid transitions and evidence-role separation.
 
@@ -20,8 +20,11 @@ The suite must demonstrate that:
 - an evidence review cannot pre-date collection;
 - a project proposal requires an endorsed brief, a selected option present in the brief snapshot, a first step, a steward role and reviewed linked evidence;
 - the generated project starts as `proposed`, never active or authorized to spend;
-- action completion requires reviewed project-scoped evidence and a reviewer role distinct from the accountable action role;
-- project completion requires at least one action and all actions to pass the evidence gate;
+- a proposed project cannot accept delivery actions until a facilitator records a non-identifying external authorization reference and moves it to `planned`;
+- recording that reference does not authenticate the authority, validate a mandate or itself authorize delivery;
+- action completion requires an active project, reviewed project-scoped evidence and a reviewer role distinct from the accountable action role;
+- project completion requires active status, at least one action and all actions to pass the evidence gate;
+- a completed project is closed to new actions;
 - an outcome observation is strictly later than its baseline;
 - source and verification evidence are distinct, project-scoped and provenance-reviewed;
 - the outcome reviewer role differs from the project steward and verification-evidence reviewer roles;

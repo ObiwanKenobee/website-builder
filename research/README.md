@@ -25,6 +25,12 @@ The first proposed empirical protocol is [Household Water Security in Nakuru Cou
 
 No participant recruitment or data collection may begin until the required independent ethics review, NACOSTI licence, site permissions, data safeguards and other applicable approvals are in place.
 
+## Instruments
+
+The [instrument register](instruments/README.md) contains six blank Version 0.1 review drafts for RHP-PROT-001: household survey, respondent time-use diary, key-informant interview guide, participatory mapping guide, community discussion guide and water-source observation checklist. They have not been approved for participant use. See the register for cognitive-testing, translation, ethics and release requirements.
+
+No instrument authorizes recruitment or data collection.
+
 ## Evidence briefs
 
 Short evidence briefs translate selected public research and policy documents into concise findings, limitations and questions for practice. Start with:
@@ -64,5 +70,6 @@ The eight papers are **Version 0.1 working drafts dated 21 December 2026**. They
 - `papers/` — longer conceptual and evidence-synthesis working papers.
 - `evidence-briefs/` — concise summaries of a particular evidence base or policy question.
 - `protocols/` — study-specific protocols, approval status and fieldwork safeguards.
+- `instruments/` — blank, versioned survey and fieldwork tools associated with approved protocols.
 
 The web platform presents these documents as a public research library. The Markdown files in this directory remain the version-controlled source of record.

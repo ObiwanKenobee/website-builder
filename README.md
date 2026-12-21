@@ -138,7 +138,8 @@ docs/
 research/
 ├── papers/                       # Eight working-paper drafts
 ├── evidence-briefs/              # Evidence syntheses and source notes
-└── protocols/                    # Study protocols and approval status
+├── protocols/                    # Study protocols and approval status
+└── instruments/                  # Blank research instruments and field guides
 
 src/
 ├── components/
@@ -173,7 +174,7 @@ These documents complement the research papers and evidence briefs. They clarify
 
 ## 🔬 Research Programme
 
-Start with [`research/README.md`](research/README.md) for the research series, evidence standards and editorial principles. The [protocol directory](research/protocols/) contains proposed study designs and their approval status; the first is a Nakuru County household water-security concept protocol, not an authorization to begin fieldwork. The eight papers are in [`research/papers/`](research/papers/), with concise evidence syntheses in [`research/evidence-briefs/`](research/evidence-briefs/). Browse the collection through the platform's [Research Library](https://atlas-home-woad.vercel.app/research) after the feature branch is deployed.
+Start with [`research/README.md`](research/README.md) for the research series, evidence standards and editorial principles. The [protocol directory](research/protocols/) contains proposed study designs and their approval status; the first is a Nakuru County household water-security concept protocol, not an authorization to begin fieldwork. The [instrument register](research/instruments/) contains six review-draft field tools mapped to that protocol; none is approved for participant use yet. The eight papers are in [`research/papers/`](research/papers/), with concise evidence syntheses in [`research/evidence-briefs/`](research/evidence-briefs/). Browse the collection through the platform's [Research Library](https://atlas-home-woad.vercel.app/research) after the feature branch is deployed.
 
 ## 📊 The Regenerative Household Flourishing Framework
 

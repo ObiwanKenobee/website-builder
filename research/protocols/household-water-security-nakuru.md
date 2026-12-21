@@ -184,7 +184,20 @@ Potential key informants include relevant county and sub-county water, environme
 
 Group discussions should focus on shared systems, service experiences and priorities, not detailed disclosures about violence, family conflict, diagnoses or other sensitive matters. Explain that confidentiality among group participants cannot be guaranteed. Where power differences or conflicting interests exist, use separate sessions or individual interviews.
 
-## 8. Data collection
+## 8. Research instruments
+
+The linked instruments are blank Version 0.1 review drafts in [research/instruments/](../instruments/). They operationalize the protocol but are not yet approved for participant use:
+
+- [RHP-INS-001 — Household water-security survey](../instruments/household-water-security-survey.md)
+- [RHP-INS-002 — Household time-use diary](../instruments/household-time-use-diary.md)
+- [RHP-INS-003 — Key-informant interview guide](../instruments/key-informant-interview-guide.md)
+- [RHP-INS-004 — Community participatory mapping guide](../instruments/community-participatory-mapping.md)
+- [RHP-INS-005 — Community discussion guide](../instruments/community-discussion-guide.md)
+- [RHP-INS-006 — Water-source observation checklist](../instruments/water-source-observation-checklist.md)
+
+All tools require local co-design, methodological and community review, translation/accessibility work, cognitive testing and applicable independent ethics, licensing and site permissions before use. The public repository must contain blank instruments only, never completed forms or participant data.
+
+## 18. Data collection
 
 ### 8.1 Household survey modules
 
@@ -230,7 +243,7 @@ For every observation, distinguish direct observation, participant report, offic
 
 Return an accessible summary of emerging themes to each participating site. Invite corrections, missing explanations and locally prioritized improvements. This is not a promise that RHP will fund or deliver a water project. Recommendations must identify the institutions, technical evidence and resources required.
 
-## 9. Candidate indicators
+## 18. Candidate indicators
 
 These indicators require local review and instrument testing. They are not yet validated measures.
 
@@ -255,7 +268,7 @@ These indicators require local review and instrument testing. They are not yet v
 
 Do not create a composite household water-security score in this first phase. Domain-level results and qualitative interpretation are more appropriate while indicators are being tested.
 
-## 10. Ethics, permissions and data governance
+## 18. Ethics, permissions and data governance
 
 This study must follow the RHP [Research Methodology](../../docs/research-methodology.md) and [Ethics and Data Governance](../../docs/ethics-and-data-governance.md) standards.
 
@@ -306,7 +319,7 @@ Before collection, document the responsible data controller, lawful purpose, dat
 - Publish only reviewed, disclosure-controlled outputs.
 - Retain and delete data according to the approved schedule.
 
-## 11. Risk register
+## 18. Risk register
 
 | Risk | Mitigation |
 |---|---|
@@ -321,7 +334,7 @@ Before collection, document the responsible data controller, lawful purpose, dat
 | Data loss or unauthorized disclosure | Minimize identifiers, encrypt, restrict access and follow incident response |
 | Recommendations shift costs to unpaid labour | Assess time, affordability, maintenance and distributional effects before recommending options |
 
-## 12. Analysis plan
+## 18. Analysis plan
 
 ### Quantitative
 
@@ -335,7 +348,7 @@ Use a documented thematic framework covering reliability, affordability, time, c
 
 Use a joint evidence matrix to identify agreement, divergence, missing evidence, differing perspectives between residents and institutions, and alternative explanations. Do not use one source to automatically overrule local knowledge or treat anecdote as proof of a county-wide pattern.
 
-## 13. Outputs and dissemination
+## 18. Outputs and dissemination
 
 Proposed outputs, subject to approvals and resourcing:
 
@@ -348,7 +361,7 @@ Proposed outputs, subject to approvals and resourcing:
 
 Return findings to participating communities before or alongside broader public release where practicable. Provide a route for factual corrections. Do not identify households, private sources or individuals in public outputs without separate permission and a safety review.
 
-## 14. Proposed workplan and approval gates
+## 18. Proposed workplan and approval gates
 
 | Phase | Work | Exit condition |
 |---|---|---|
@@ -366,7 +379,7 @@ Do not proceed if the responsible institution, principal investigator or data co
 
 Any material change to sites, population, data uses, methods or risk profile must follow the applicable amendment process.
 
-## 15. Roles to assign
+## 18. Roles to assign
 
 | Function | Responsibility | Status |
 |---|---|---|
@@ -381,13 +394,13 @@ Any material change to sites, population, data uses, methods or risk profile mus
 
 No role should be described as filled until the person or institution has accepted it.
 
-## 16. Version history
+## 18. Version history
 
 | Version | Date | Change | Status |
 |---|---|---|---|
 | 0.1 | 21 December 2026 | Initial concept protocol, county frame, exploratory design, provisional sample and approval gates | Draft for scoping; not approved |
 
-## 17. References
+## 18. References
 
 1. County Government of Nakuru. *County Integrated Development Plan 2023–2027*. [Official PDF](https://nakuru.go.ke/wp-content/uploads/2025/01/Nakuru-CIDP-2023-2027.pdf).
 2. WHO/UNICEF Joint Monitoring Programme. *Drinking-water services*. [JMP topic page](https://washdata.org/topics/drinking-water).

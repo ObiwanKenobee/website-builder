@@ -106,6 +106,26 @@ class RhffDashboardTests(unittest.TestCase):
             self.assertEqual(len(numeric), 1)
             self.assertEqual(len(categorical), 1)
 
+    def test_small_category_cells_are_suppressed_as_a_whole(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source, output = root / "observations.csv", root / "out"
+            rows = [
+                observation(f"A{i}", "RHFF-IND-003", category="basic")
+                for i in range(5)
+            ]
+            rows += [
+                observation(f"B{i}", "RHFF-IND-003", category="limited")
+                for i in range(2)
+            ]
+            self.write_input(source, rows)
+            run(source, output, DICTIONARY, 5)
+            with (output / "category_distribution.csv").open(encoding="utf-8") as stream:
+                categories = list(csv.DictReader(stream))
+            self.assertEqual(len(categories), 1)
+            self.assertEqual(categories[0]["count"], "SUPPRESSED")
+            self.assertEqual(categories[0]["release_status"], "suppressed_small_cells")
+
     def test_unapproved_record_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

@@ -376,6 +376,8 @@ The Platform treats household data as **intimate and sovereign**. All work follo
 
 The data-sovereignty principles in this README are a starting point; operational protocols must be co-designed and published before any household data collection.
 
+A draft implementation baseline is available in [the Fieldwork Governance Protocol](docs/governance/fieldwork-governance.md). It specifies consent, mandate, disclosure, evidence-provenance and production-readiness gates for community review. The pure policy contracts in `src/lib/fieldwork-governance.ts` are not yet wired into the local-only prototype and do not make it consent-managed, secure or production-ready.
+
 ---
 
 ## 🌐 Partners

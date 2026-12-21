@@ -197,7 +197,7 @@ The linked instruments are blank Version 0.1 review drafts in [research/instrume
 
 All tools require local co-design, methodological and community review, translation/accessibility work, cognitive testing and applicable independent ethics, licensing and site permissions before use. The public repository must contain blank instruments only, never completed forms or participant data.
 
-## 18. Data collection
+## 9. Data collection
 
 ### 8.1 Household survey modules
 
@@ -243,7 +243,7 @@ For every observation, distinguish direct observation, participant report, offic
 
 Return an accessible summary of emerging themes to each participating site. Invite corrections, missing explanations and locally prioritized improvements. This is not a promise that RHP will fund or deliver a water project. Recommendations must identify the institutions, technical evidence and resources required.
 
-## 18. Candidate indicators
+## 10. Candidate indicators
 
 These indicators require local review and instrument testing. They are not yet validated measures.
 
@@ -268,7 +268,7 @@ These indicators require local review and instrument testing. They are not yet v
 
 Do not create a composite household water-security score in this first phase. Domain-level results and qualitative interpretation are more appropriate while indicators are being tested.
 
-## 18. Ethics, permissions and data governance
+## 11. Ethics, permissions and data governance
 
 This study must follow the RHP [Research Methodology](../../docs/research-methodology.md) and [Ethics and Data Governance](../../docs/ethics-and-data-governance.md) standards.
 
@@ -319,7 +319,7 @@ Before collection, document the responsible data controller, lawful purpose, dat
 - Publish only reviewed, disclosure-controlled outputs.
 - Retain and delete data according to the approved schedule.
 
-## 18. Risk register
+## 12. Risk register
 
 | Risk | Mitigation |
 |---|---|
@@ -334,7 +334,7 @@ Before collection, document the responsible data controller, lawful purpose, dat
 | Data loss or unauthorized disclosure | Minimize identifiers, encrypt, restrict access and follow incident response |
 | Recommendations shift costs to unpaid labour | Assess time, affordability, maintenance and distributional effects before recommending options |
 
-## 18. Analysis plan
+## 13. Analysis plan
 
 ### Quantitative
 
@@ -348,7 +348,7 @@ Use a documented thematic framework covering reliability, affordability, time, c
 
 Use a joint evidence matrix to identify agreement, divergence, missing evidence, differing perspectives between residents and institutions, and alternative explanations. Do not use one source to automatically overrule local knowledge or treat anecdote as proof of a county-wide pattern.
 
-## 18. Outputs and dissemination
+## 14. Outputs and dissemination
 
 Proposed outputs, subject to approvals and resourcing:
 
@@ -361,7 +361,7 @@ Proposed outputs, subject to approvals and resourcing:
 
 Return findings to participating communities before or alongside broader public release where practicable. Provide a route for factual corrections. Do not identify households, private sources or individuals in public outputs without separate permission and a safety review.
 
-## 18. Proposed workplan and approval gates
+## 15. Proposed workplan and approval gates
 
 | Phase | Work | Exit condition |
 |---|---|---|
@@ -379,7 +379,7 @@ Do not proceed if the responsible institution, principal investigator or data co
 
 Any material change to sites, population, data uses, methods or risk profile must follow the applicable amendment process.
 
-## 18. Roles to assign
+## 16. Roles to assign
 
 | Function | Responsibility | Status |
 |---|---|---|
@@ -394,7 +394,7 @@ Any material change to sites, population, data uses, methods or risk profile mus
 
 No role should be described as filled until the person or institution has accepted it.
 
-## 18. Version history
+## 17. Version history
 
 | Version | Date | Change | Status |
 |---|---|---|---|

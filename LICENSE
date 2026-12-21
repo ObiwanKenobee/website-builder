@@ -1,201 +1,253 @@
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
+# Licensing and Intellectual Property
 
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+## Regenerative Home Platform (RHP)
 
-   1. Definitions.
+**Building open, accountable and reusable infrastructure for human flourishing.**
 
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
+## 1. Our Licensing Philosophy
 
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
+The Regenerative Home Platform (RHP) is an open research, technology, policy and practice initiative.
 
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
+We believe knowledge and technology should be developed in ways that support collaboration, transparency, responsible innovation and the advancement of human flourishing.
 
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
+Our licensing approach seeks to:
 
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
+- Encourage open-source software development.
+- Enable responsible reuse of research and educational materials.
+- Support interdisciplinary research and collaboration.
+- Make methodologies and frameworks accessible.
+- Protect individual and community data sovereignty.
+- Recognize intellectual contributions and preserve appropriate attribution.
+- Prevent confusion between open knowledge and unrestricted access to community resources or personal information.
 
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
+Different categories of work within the Platform are therefore governed by licenses appropriate to their purpose.
 
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
+## 2. Software License — Apache License 2.0
 
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
+The software components of the Regenerative Home Platform are released under the **Apache License, Version 2.0**.
 
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
+This includes, unless otherwise indicated:
 
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
+- Application source code.
+- Frontend and backend implementations.
+- Software components and libraries created for the project.
+- APIs and software integrations.
+- Configuration and build files.
+- Developer tooling and automated tests.
+- Software architecture and implementation code.
 
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
+The full license is provided in the repository's `LICENSE` file.
 
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
+https://www.apache.org/licenses/LICENSE-2.0
 
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
+The Apache License 2.0 permits users to:
 
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
+- Use the software for personal, academic, governmental or commercial purposes.
+- Study and modify the source code.
+- Distribute original and modified versions.
+- Incorporate the software into other projects.
+- Develop derivative software.
+- Distribute software under appropriate licensing arrangements, subject to Apache 2.0 requirements.
 
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
+Redistribution must comply with the applicable copyright, attribution, modification-notice, patent and license-retention provisions.
 
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
+**SPDX identifier:** `Apache-2.0`
 
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
+## 3. Research and Knowledge License — Creative Commons Attribution 4.0 International
 
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
+Unless otherwise indicated, the Platform's original research and written knowledge materials are released under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
 
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
+This includes:
 
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
+- Research papers and working papers.
+- Evidence briefs and literature reviews.
+- Research methodologies and conceptual frameworks.
+- The Regenerative Household Flourishing Framework.
+- Educational resources and learning materials.
+- Governance frameworks and policy documents.
+- Responsible AI design principles.
+- Community facilitation frameworks.
+- Public-facing documentation and knowledge resources.
 
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
+Full license:
 
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
+https://creativecommons.org/licenses/by/4.0/
 
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
+Under CC BY 4.0, users may:
 
-   END OF TERMS AND CONDITIONS
+- Share and redistribute materials in any medium or format.
+- Adapt, translate, remix and transform materials.
+- Build upon existing research and frameworks.
+- Reuse materials for commercial and non-commercial purposes.
 
-   APPENDIX: How to apply the Apache License to your work.
+The conditions include providing appropriate attribution, linking to the license and indicating whether modifications were made.
 
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
+**SPDX identifier:** `CC-BY-4.0`
 
-   Copyright [yyyy] [name of copyright owner]
+### Attribution Expectations
 
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
+When reusing Platform materials, we request that attribution identify:
 
-       http://www.apache.org/licenses/LICENSE-2.0
+1. The original author or authors, where identified.
+2. The Regenerative Home Platform as the originating project where appropriate.
+3. The original title of the material.
+4. A link to the original publication or repository.
+5. The applicable license.
+6. Any modifications, adaptations or translations.
 
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
+Attribution must not imply endorsement by the original authors or the Platform.
+
+## 4. Data Sovereignty and Restricted Information
+
+The open licensing of software and knowledge does not mean that all information associated with the Platform is openly available.
+
+Household information, personal records, sensitive community information and restricted research data are outside the general public licensing grant unless explicitly and lawfully authorized for release.
+
+The Platform recognizes that:
+
+- Individuals retain rights relating to their personal information.
+- Communities may have legitimate collective interests in information concerning them.
+- Research participation does not automatically authorize unrestricted data publication.
+- Access to data does not automatically confer ownership or redistribution rights.
+- Funders, technology providers and research collaborators do not automatically acquire rights to community information.
+- Data collection, publication, secondary use and AI training require appropriate legal, ethical and governance review.
+
+No identifiable household or participant information should be published or redistributed without the necessary authorization.
+
+Applicable safeguards are described in:
+
+- `docs/ethics-and-data-governance.md`
+- `governance/data-sovereignty.md`
+- `governance/ethics-protocols.md`
+
+The general repository licenses do not authorize collection, processing, publication or redistribution of restricted information.
+
+## 5. Third-Party Materials
+
+The Platform may reference or incorporate external research, datasets, publications, software packages, photographs, illustrations and other third-party materials.
+
+Such materials remain subject to their original rights and licenses.
+
+Contributors must:
+
+- Identify third-party materials.
+- Preserve relevant copyright and attribution notices.
+- Verify permission to reuse or redistribute materials.
+- Document applicable licenses.
+- Avoid incorporating restricted or improperly licensed material.
+
+The presence of third-party material within the repository does not imply that it is licensed under Apache 2.0 or CC BY 4.0.
+
+## 6. Project Identity and Trademarks
+
+The name **Regenerative Home Platform**, its associated identity, logos and branding elements are not automatically licensed for unrestricted use by the software or content licenses.
+
+Permission to reuse open-source software or CC-licensed research does not constitute:
+
+- Authorization to represent an organization.
+- Permission to imply institutional endorsement.
+- Permission to register confusingly similar brands or identities.
+- Authorization to speak on behalf of the Platform.
+- Permission to use official visual identities in misleading ways.
+
+Descriptive references and appropriate attribution to the originating project are welcome.
+
+## 7. Contributions and Licensing
+
+We welcome contributions from researchers, developers, institutions, practitioners, community organizations and independent contributors.
+
+Unless separately agreed in writing, contributors retain their respective rights in their original contributions.
+
+By intentionally submitting material for inclusion in the Platform, contributors agree that:
+
+- Software contributions intended for the software components are submitted under Apache License 2.0.
+- Original research, documentation and educational contributions intended for the knowledge materials are submitted under CC BY 4.0.
+- They have the necessary rights and permissions to contribute the material.
+- Third-party material is appropriately identified.
+- They do not submit confidential, restricted or unauthorized personal information.
+
+Contributors must disclose any different licensing conditions before submitting material.
+
+The applicable license for an individual contribution may be clarified in its file, directory or accompanying documentation.
+
+## 8. Research Integrity and Attribution
+
+The Platform values intellectual honesty and transparent scholarship.
+
+Reuse and adaptation of research should respect:
+
+- Original authorship.
+- Scholarly attribution.
+- Research context and limitations.
+- Methodological transparency.
+- Appropriate acknowledgment of contributions.
+- Accurate representation of findings.
+
+A license to reuse research does not imply that its findings have been independently validated, peer-reviewed or endorsed by the Platform.
+
+Adaptations should clearly identify material changes and avoid misrepresenting the original work.
+
+## 9. No Warranty or Guarantee
+
+Unless expressly agreed otherwise in writing, software and research materials are provided under their respective licenses and applicable disclaimers.
+
+The Platform does not guarantee that:
+
+- Software will meet every user's requirements.
+- Research materials are free from errors.
+- Frameworks are universally applicable.
+- Proposed interventions will produce specific outcomes.
+- Third-party materials are suitable for every intended use.
+
+Users are responsible for evaluating the appropriateness of materials for their intended purposes and obtaining any additional permissions required.
+
+## 10. License Directory
+
+The repository maintains the following licensing structure:
+
+```text
+website-builder/
+│
+├── LICENSE                       # Apache License 2.0 for software
+├── LICENSE-CC-BY-4.0             # Creative Commons Attribution 4.0
+├── LICENSING.md                  # Project-wide licensing policy
+├── NOTICE                        # Attribution and project notices
+│
+├── src/                          # Software
+├── docs/                         # Documentation
+├── research/                     # Research and evidence
+├── ai-design/                    # AI design frameworks
+├── governance/                   # Governance and policy
+├── community/                    # Community knowledge resources
+└── partners/                     # Partnership landscape
+```
+
+Individual files may specify different licenses where required.
+
+Where a file has an explicit licensing notice, that notice takes precedence for that file.
+
+## 11. Licensing Questions
+
+For questions regarding licensing, copyright, attribution, permissions or proposed exceptions, contact:
+
+**Regenerative Home Platform**
+
+Email: eugeneochako@gmail.com
+
+Repository:
+https://github.com/ObiwanKenobee/website-builder
+
+Website:
+https://www.regenerativehome.org
+
+---
+
+## Our Commitment
+
+We believe that open knowledge should expand collective capability, not undermine human dignity.
+
+Our approach to intellectual property seeks to balance the openness necessary for scientific discovery and technological innovation with the responsibilities of stewardship, accountability and respect for individual and community rights.
+
+**Open knowledge. Responsible technology. Shared discovery. Human flourishing.**
+
+*The Regenerative Home Platform — Reimagining the Household as the Foundation of Human Flourishing.*

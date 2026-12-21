@@ -66,6 +66,7 @@ describe("household workspace model", () => {
       steward: "shared",
     });
     expect(priority.rationale).toBe("");
+    expect(priority.evidenceIds).toEqual([]);
     expect(isAlreadyPrioritized([priority], "n1")).toBe(true);
     expect(isAlreadyPrioritized([priority], "n2")).toBe(false);
   });

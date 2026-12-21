@@ -248,6 +248,19 @@ export function HouseholdWorkspace() {
     }));
   };
 
+  const togglePriorityEvidence = (priorityId: string, evidenceId: string, checked: boolean) => {
+    setWorkspace((current) => ({
+      ...current,
+      priorities: current.priorities.map((priority) => {
+        if (priority.id !== priorityId) return priority;
+        const evidenceIds = checked
+          ? [...new Set([...priority.evidenceIds, evidenceId])]
+          : priority.evidenceIds.filter((id) => id !== evidenceId);
+        return { ...priority, evidenceIds };
+      }),
+    }));
+  };
+
   const removeEntry = (collection: "resources" | "needs" | "aspirations" | "evidence", id: string) => {
     setWorkspace((current) => {
       if (collection === "resources") {
@@ -267,7 +280,14 @@ export function HouseholdWorkspace() {
           priorities: current.priorities.filter((priority) => priority.sourceId !== id),
         };
       }
-      return { ...current, evidence: current.evidence.filter((entry) => entry.id !== id) };
+      return {
+        ...current,
+        evidence: current.evidence.filter((entry) => entry.id !== id),
+        priorities: current.priorities.map((priority) => ({
+          ...priority,
+          evidenceIds: priority.evidenceIds.filter((evidenceId) => evidenceId !== id),
+        })),
+      };
     });
   };
 
@@ -647,6 +667,34 @@ export function HouseholdWorkspace() {
                           {stageOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                         </select>
                       </Field>
+                    </div>
+                    <div className="workspace-priority__evidence">
+                      <span className="workspace-priority__evidence-heading">
+                        <FileText size={14} /> Evidence linked to this priority
+                      </span>
+                      {workspace.evidence.filter((entry) => entry.area === priority.area).length === 0 ? (
+                        <p>No evidence notes are mapped to this dimension yet. Add one in the Evidence section.</p>
+                      ) : (
+                        <div className="workspace-evidence-options">
+                          {workspace.evidence
+                            .filter((entry) => entry.area === priority.area)
+                            .map((entry) => (
+                              <label key={entry.id}>
+                                <input
+                                  type="checkbox"
+                                  checked={priority.evidenceIds.includes(entry.id)}
+                                  onChange={(event) =>
+                                    togglePriorityEvidence(priority.id, entry.id, event.target.checked)
+                                  }
+                                />
+                                <span>
+                                  <strong>{entry.source}</strong>
+                                  <small>{entry.finding || "No finding summary entered"}{entry.limitation ? ` · Limitation: ${entry.limitation}` : ""}</small>
+                                </span>
+                              </label>
+                            ))}
+                        </div>
+                      )}
                     </div>
                   </article>
                 );

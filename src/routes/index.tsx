@@ -75,6 +75,7 @@ function Index() {
           <nav className="site-nav" aria-label="Main navigation">
             <a href="#framework">The framework</a>
             <a href="#approach">Our approach</a>
+            <a href="/research">Research library</a>
             <a href="#reflection">Reflection tool</a>
           </nav>
 

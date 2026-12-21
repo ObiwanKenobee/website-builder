@@ -99,6 +99,9 @@ For editorial standards, see the [Research Programme](../research/README.md).
 | [Glossary](glossary.md) | Establishes shared meanings for recurring terms |
 | [Research methodology](research-methodology.md) | Defines minimum standards for study design, analysis and reporting |
 | [Ethics and data governance](ethics-and-data-governance.md) | Sets participant protections, approval gates and data-handling requirements |
+| [Responsible AI design charter](../ai-design/design-charter.md) | Defines human-agency principles, permitted and prohibited uses, and AI lifecycle gates |
+| [AI design review checklist](../ai-design/review-checklist.md) | Applies the charter to individual features, pilots and provider integrations |
+| [AI design case studies](../ai-design/case-studies/) | Records illustrative scenarios, review decisions and reusable case-study structure |
 | [Research papers](../research/papers/) | Eight connected conceptual and evidence-synthesis working papers |
 | [Evidence briefs](../research/evidence-briefs/) | Focused readings of selected evidence and policy sources |
 | [Research programme guide](../research/README.md) | Explains research standards, paper status and the research cycle |

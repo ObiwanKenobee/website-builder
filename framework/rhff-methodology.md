@@ -1,13 +1,13 @@
 # RHFF Methodology
 
 **Framework:** Regenerative Household Flourishing Framework (RHFF)  
-**Version:** 0.1 · 21 December 2026  
+**Version:** 0.2 · 21 December 2026  
 **Status:** Methodological standard for design and review — not an approved study protocol  
 **Companion files:** [Domains](rhff-domains.md) · [Indicator catalogue](rhff-indicators.csv) · [Adaptation guide](rhff-adaptation-guide.md)
 
 ## 1. Purpose and methodological position
 
-This methodology explains how to translate the RHFF's eight-domain architecture into responsible, useful and testable research. It establishes minimum expectations for selecting indicators, defining units of analysis, adapting instruments, collecting and interpreting evidence, and communicating results.
+This methodology explains how to apply the RHFF's six measurement domains in relation to the Platform's eight research domains. It establishes minimum expectations for selecting indicators, defining units of analysis, adapting instruments, collecting and interpreting evidence, and communicating results. The catalogue also separates cross-domain context (X) and measurement-process indicators (Q) from household-condition candidates.
 
 The RHFF is designed as a **participatory measurement framework**, not as a universal questionnaire or ready-made index. The initial default is a transparent dashboard of separately reported indicators. Composite scores, thresholds and household classifications are not authorized by this version.
 
@@ -31,13 +31,13 @@ This document complements, and does not replace, the Platform-wide [Research Met
 
 The measurement chain should be explicit:
 
-`Normative commitments → Domain → Construct → Indicator → Instrument item or data source → Observation → Analysis → Interpretation → Decision`
+`Normative commitments → Measurement domain → Construct → Indicator → Instrument item or data source → Observation → Analysis → Interpretation → Decision`
 
 Each transition involves a choice. A construct such as agency cannot be represented by a single proxy without justification. A question about household participation does not necessarily measure control over a decision. A service being present does not establish that it is reliable, safe or affordable.
 
 For every proposed measure, document:
 1. the value or question it is intended to illuminate;
-2. the domain and construct it represents;
+2. the RHFF measurement domain (M1–M6), any linked research domain(s) (D1–D8), and the construct it represents;
 3. the operational definition and unit;
 4. the data source and collection method;
 5. the reference period and relevant population;
@@ -80,11 +80,11 @@ Do not describe a perception measure as an objective service-quality test, an ad
 
 ### 3.1 Use the candidate catalogue selectively
 
-The [indicator catalogue](rhff-indicators.csv) provides candidate measures for research design. All entries are marked as unvalidated candidates. Inclusion in the catalogue is not evidence that a measure is valid, reliable, culturally appropriate, feasible or suitable for every study.
+The [indicator catalogue](rhff-indicators.csv) provides candidate measures for research design. Household-condition candidates are mapped to one of the six measurement domains (M1–M6); X entries capture cross-domain context; Q entries assess the measurement process. X and Q entries must be reported separately from household-condition measures. Inclusion in the catalogue is not evidence that a measure is valid, reliable, culturally appropriate, feasible or suitable for every study.
 
 For each selected indicator, prepare an indicator specification containing:
 - stable indicator ID and catalogue version;
-- domain, construct and precise definition;
+- measurement domain, linked research domain(s), construct and precise definition;
 - purpose and intended decision use;
 - unit of analysis and eligible population;
 - numerator, denominator or response logic where applicable;
@@ -140,7 +140,7 @@ Every empirical RHFF application must have a study-specific protocol proportiona
 2. setting, population, inclusion and exclusion criteria and study period;
 3. unit(s) of analysis and household definition;
 4. design, recruitment, sampling and sample-size rationale;
-5. chosen domains, indicators, instruments and data sources;
+5. chosen measurement domains (M1–M6), linked research domains (D1–D8), indicators, instruments and data sources; identify X and Q entries separately;
 6. analysis plan, including missingness and subgroup comparisons;
 7. consent, accessibility, safeguarding and referral arrangements;
 8. data inventory, lawful purpose, access, storage, transfers, retention and deletion;
@@ -263,7 +263,7 @@ Do not release fine-grained geographic or demographic combinations that could id
 
 ### 9.1 Begin with a dashboard
 
-The default RHFF output is a domain dashboard showing:
+The default RHFF output is a six-domain dashboard showing M1–M6 separately. X cross-domain context and Q measurement-process findings must appear in separate, clearly labelled sections rather than being merged into household outcomes. The dashboard should show:
 - indicator definitions and units;
 - sample or coverage information;
 - distributions and missingness;
@@ -367,7 +367,7 @@ Record instrument changes, deviations, incidents, complaints and corrective acti
 
 ## 13. Related resources
 
-- [RHFF domains](rhff-domains.md)
+- [RHFF six measurement domains and research crosswalk](rhff-domains.md)
 - [RHFF indicator catalogue](rhff-indicators.csv)
 - [RHFF adaptation guide](rhff-adaptation-guide.md)
 - [Platform research methodology](../docs/research-methodology.md)

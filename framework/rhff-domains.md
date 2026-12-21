@@ -1,22 +1,24 @@
-# Regenerative Household Flourishing Framework: Domains
+# Regenerative Household Flourishing Framework: Measurement Domains and Research Crosswalk
 
 **Framework:** Regenerative Household Flourishing Framework (RHFF)  
 **Platform:** Regenerative Home Platform (RHP)  
-**Version:** 0.1 · 21 December 2026  
+**Version:** 0.2 · 21 December 2026  
 **Status:** Research and design draft — not a validated assessment instrument  
 **Companion files:** [Indicator catalogue](rhff-indicators.csv) · [Methodology](rhff-methodology.md) · [Adaptation guide](rhff-adaptation-guide.md)
 
-## 1. Purpose
+## 1. Purpose and scope
 
-The Regenerative Household Flourishing Framework (RHFF) is a shared conceptual and measurement architecture for understanding the conditions that enable people and households to live with dignity, exercise meaningful agency, meet essential needs, sustain relationships, participate in collective life and preserve or improve the ecological and institutional foundations on which future generations depend.
+The Regenerative Household Flourishing Framework (RHFF) is a participatory measurement architecture for understanding the material, relational, economic, collective, ecological and digital conditions that enable people and households to live with dignity, exercise meaningful agency, meet essential needs, sustain relationships, participate in collective life and preserve or improve the foundations on which future generations depend.
 
-The framework starts from a simple proposition: the household is neither an isolated consumer unit nor a substitute for public infrastructure. It is a lived system embedded in communities, markets, public institutions, culture and ecosystems. Flourishing depends on the quality of those connections as much as on resources located inside the home.
+The framework begins from a simple proposition: a household is neither an isolated consumer unit nor a substitute for public infrastructure. It is a lived and relational system embedded in communities, markets, public institutions, culture and ecosystems. Flourishing depends on the quality of these connections as much as on resources located inside a home.
 
-The RHFF is intended to support research, participatory assessment, programme design, institutional learning and public accountability. It is not, in this version, a validated scale, eligibility test, household ranking system, creditworthiness assessment, predictive risk score or basis for withholding services.
+**The RHFF has six measurement domains.** These are distinct from the Platform's **eight research domains**, which organize the wider research programme. The research domains help frame questions and explain systems; the six measurement domains organize candidate observations about household and individual conditions. A third, cross-cutting layer records contextual/system conditions and the quality of the measurement process. These layers must not be collapsed into one score.
+
+The RHFF is intended to support research, participatory assessment, programme design, institutional learning and public accountability. Version 0.2 is not a validated scale, eligibility test, household ranking system, creditworthiness assessment, predictive risk score or basis for withholding services.
 
 ## 2. Conceptual foundations
 
-The framework draws on five mutually reinforcing ideas:
+The RHFF draws on five mutually reinforcing ideas:
 
 1. **Capabilities and substantive freedom.** Resources matter because of the real opportunities people can convert them into. The same resource may produce different outcomes depending on health, disability, gender relations, location, public services and other conversion factors.
 2. **Households as relational systems.** Household members may have different resources, needs, preferences and levels of decision-making power. A household average cannot be assumed to describe every member.
@@ -26,249 +28,215 @@ The framework draws on five mutually reinforcing ideas:
 
 These foundations are normative as well as empirical. Decisions about what counts as flourishing, which indicators matter and what constitutes an acceptable minimum must be open to reasoned public discussion with the people affected.
 
-## 3. The eight-domain architecture
+## 3. The six RHFF measurement domains
 
-The RHFF uses the Platform's eight research domains. The domains are connected lenses, not eight independent sectors and not a prescribed hierarchy.
+The six domains are connected lenses, not independent sectors, a fixed hierarchy or a checklist for judging households. They describe conditions and capabilities; they do not prescribe one ideal household form.
 
-| ID | Domain | Central question | Primary analytical level |
+| ID | Measurement domain | Central question | Main analytical levels |
 |---|---|---|---|
-| D1 | Household Infrastructure & Resource Sovereignty | Are essential material systems and services safe, reliable, affordable and meaningfully accessible? | Household, service and ecosystem |
-| D2 | Poverty as Systems Failure | Which interacting constraints limit capabilities, and which institutional or structural conditions reproduce them? | Individual, household, community and institution |
-| D3 | Care, Time Justice & Emotional Infrastructure | Who provides care, under what conditions, with what support, time autonomy and relational safety? | Individual, care relationship and household |
-| D4 | Food, Water & Energy Sovereignty | How do food, water and energy systems interact, and how are their benefits, costs and decision rights distributed? | Individual, household, community and ecosystem |
-| D5 | AI & Digital Coordination | Can digital systems support agency and coordination without creating surveillance, exclusion or dependency? | Individual, household, service and institution |
-| D6 | Intergenerational Family Economies | How are assets, capabilities, obligations and risks distributed over time and between generations? | Individual, household and institution |
-| D7 | Faith, Community & Social Trust | Do collective institutions and relationships enable inclusive, voluntary and accountable cooperation? | Individual, community and institution |
-| D8 | Measurement & Learning | Is evidence produced, interpreted and used in ways that are valid, safe, transparent and accountable? | Research, programme, community and institution |
+| M1 | Material Infrastructure & Resource Sovereignty | Are essential resources, habitats and services safe, reliable, affordable, accessible and fairly governed? | Individual, household, service, community and ecosystem |
+| M2 | Care & Time Justice | Is care available and adequately supported, and are care responsibilities and time burdens fairly and freely negotiated? | Individual, care relationship and household |
+| M3 | Emotional & Relational Wellbeing | Do people experience safety, belonging, supportive relationships and access to appropriate help? | Individual, relationship and household |
+| M4 | Economic Resilience & Intergenerational Mobility | Can people sustain livelihoods, withstand shocks, build capabilities and exercise fair control over assets and opportunities over time? | Individual, household and institution |
+| M5 | Collective & Spiritual Capital | Do voluntary, inclusive and accountable relationships and institutions enable collective voice, mutual support and shared action? | Individual, community and institution |
+| M6 | Digital & AI Agency | Can people access, understand, control and contest digital systems without surveillance, exclusion or coercion? | Individual, household, service and institution |
 
-**Important distinction:** D1–D7 examine substantive conditions and systems associated with flourishing. D8 is a measurement and learning domain. It assesses the quality and accountability of the learning system; it is not a household wellbeing outcome and must not be added to a household flourishing score.
+### M1. Material Infrastructure & Resource Sovereignty
 
-### D1. Household Infrastructure & Resource Sovereignty
-
-**Definition:** The material systems, services and resources that make everyday life possible, including their quality, reliability, affordability, accessibility and governance.
+**Definition:** The material conditions and essential services that make everyday life possible, including the quality, reliability, affordability, accessibility and governance of resources and infrastructure.
 
 **Constructs to examine**
-- Safe and dependable water, sanitation and hygiene.
-- Adequate, secure and healthy housing.
-- Reliable electricity, lighting, clean cooking and other energy services.
+- Safe, sufficient and dependable water, sanitation and hygiene.
+- Adequate, secure and healthy housing and access to essential physical infrastructure.
+- Reliable energy services, clean cooking options and safe household environments.
+- Food security, access to nutritious and culturally appropriate food, and relevant food-system conditions.
 - Physical access to health, education, transport, communication and other priority services.
-- Household and community influence over resource choices, service design and allocation.
-- Exposure to infrastructure failures and the ability to maintain essential functions during disruption.
+- Exposure to infrastructure or ecological disruption and the distribution of resource decision rights.
 
 **Questions**
-- Is a service present when needed, at an acceptable quality and at a cost people can bear?
-- Who spends time and money obtaining it?
-- Who controls access, payments, maintenance and decisions?
-- Which infrastructure gaps are household-level, and which require public or collective action?
+- Is a service available when needed, at an acceptable quality and at a cost people can bear?
+- Who spends time and money obtaining it, and who can influence service decisions?
+- Which constraints are household-level, and which require public, market or collective action?
+- How do food, water, energy, housing and ecosystem conditions affect one another?
 
-**Boundary:** Resource sovereignty means reliable access, agency and fair governance. It does not mean every household should privately produce its own water, food or energy.
+**Boundary:** Resource sovereignty means reliable access, agency and fair governance. It does not mean every household should privately produce its own water, food or energy. Household perceptions do not replace technical tests of water quality, environmental condition or infrastructure safety.
 
-### D2. Poverty as Systems Failure
+### M2. Care & Time Justice
 
-**Definition:** The interacting deprivations, institutional barriers, unequal power relations and exposure to risk that constrain people's capabilities and reproduce disadvantage.
+**Definition:** The availability, quality and accessibility of care, and the distribution, recognition and governance of paid and unpaid care work and time.
 
 **Constructs to examine**
-- Overlapping unmet needs across the RHFF domains.
-- Repeated barriers to accessing services, rights, markets or social protection.
-- Shocks, vulnerability, coping strategies and recovery.
-- Coordination failures between institutions and service providers.
-- Unequal distribution of constraints by gender, age, disability, location, livelihood and household position.
-- The role of public goods, policy, markets and structural conditions in shaping household options.
+- Unmet or delayed care needs and access to appropriate care services.
+- Paid and unpaid care work, including who performs it and under what conditions.
+- Time poverty, rest, discretionary time and the ability to plan or refuse obligations.
+- The relationship between care responsibilities, livelihoods, education and civic participation.
+- Availability of public, community and market-based care supports.
 
 **Questions**
-- Which constraints reinforce one another?
-- Which institution or system has the authority and resources to address each constraint?
-- Who is excluded from support, and why?
-- What changes would remove a constraint rather than merely transfer its burden to another household member?
+- Who provides care, who receives it and whose needs remain unmet?
+- Are care responsibilities supported, safe and fairly distributed?
+- Can people access rest, learning, paid work and participation without transferring unmanageable burdens to others?
+- Which public or shared systems could reduce avoidable care burdens?
 
-**Boundary:** Poverty must never be framed as a defect or failure of a household. Systems analysis must preserve individual experience and agency, examine structural causes and allow competing explanations.
+**Boundary:** Higher care time is not automatically worse, and equal hours do not by themselves establish justice. Interpret time alongside choice, need, quality, support, safety and the views of those involved. Care must not be treated as an unlimited household resource.
 
-### D3. Care, Time Justice & Emotional Infrastructure
+### M3. Emotional & Relational Wellbeing
 
-**Definition:** The paid and unpaid work, time, relationships and support arrangements that sustain people, and the conditions under which care is recognized, shared and made safe.
+**Definition:** The relational conditions that support people's sense of safety, belonging, dignity, mutual support and ability to seek help.
 
 **Constructs to examine**
-- Paid and unpaid care activities and how they are distributed.
-- Access to affordable, appropriate childcare, elder care, disability support and other care services.
-- Time poverty, rest, leisure, sleep and control over daily schedules.
-- Care-provider wellbeing, support and working conditions.
-- Relational support, belonging, communication and the ability to seek help safely.
-- The interaction between public infrastructure and the time required to perform care.
+- Participant-defined belonging, connection and social support.
+- Perceived relational safety, respect, autonomy and ability to express disagreement.
+- Access to trusted, appropriate and safe support.
+- Relationship quality and the effects of isolation, conflict or coercion where study design and safeguards permit.
+- Emotional and psychosocial conditions as described by participants, without substituting for clinical assessment.
 
 **Questions**
-- Who provides care, how much time does it require and who can decline or redistribute it?
-- Does care reduce access to education, livelihood, rest or community participation?
-- Are care recipients' preferences and rights respected?
-- Are safe support pathways available when relationships become harmful?
+- Do people have support they can use without coercion or unacceptable cost?
+- Can household members express needs and preferences safely?
+- Which relationships strengthen wellbeing, and which may reproduce pressure or harm?
+- What forms of support are missing, inaccessible or unsafe?
 
-**Boundary:** Emotional infrastructure is a social and relational research construct, not a clinical diagnosis. The RHFF is not a mental-health screening instrument. It must not normalize unpaid care as an unlimited resource, particularly for women and girls.
+**Boundary:** This domain is not a clinical diagnostic instrument. Do not infer mental-health status, violence, safety or relationship quality from a proxy or from the absence of disclosure. Sensitive questions require privacy, trained personnel, clear confidentiality limits and functioning referral arrangements.
 
-### D4. Food, Water & Energy Sovereignty
+### M4. Economic Resilience & Intergenerational Mobility
 
-**Definition:** The interdependence of food, water and energy systems in everyday life, including nutrition, affordability, resource use, ecological sustainability and collective governance.
+**Definition:** The material and institutional conditions that support secure livelihoods, economic agency, the ability to absorb and recover from shocks, and the development and transfer of capabilities and assets across generations.
 
 **Constructs to examine**
-- Reliable access to sufficient, safe and nutritious food.
-- Food affordability, diversity, storage, preparation and availability.
-- Energy for cooking, refrigeration, water pumping, livelihoods and other essential uses.
-- Water availability and quality as they affect food production, preparation and health.
-- Climate and ecosystem conditions affecting the food–energy–water nexus.
-- Trade-offs, synergies and unequal distribution of costs and benefits.
-- Community and household participation in decisions about shared food, water and energy resources.
+- Reliability and diversity of livelihoods and access to decent work.
+- Financial resilience, savings buffers and the pressures associated with debt.
+- Practical control over productive assets, land, housing and other resources.
+- Access to education, skills, learning and relevant livelihood pathways.
+- Tenure and housing security, interpreted in local legal and customary contexts.
+- Access to eligible public support, administrative burdens and recovery after disruption.
+- Intergenerational learning, support, obligations and transfer of capabilities.
 
 **Questions**
-- How does a change in one resource affect the availability, cost or quality of another?
-- Are coping strategies shifting costs to unpaid labour, ecosystems or future periods?
-- Which solutions are best provided through public infrastructure, markets, shared systems or household technologies?
-- Who has decision rights over land, water, energy and food systems?
+- Can people sustain valued livelihoods and manage disruptions without sacrificing essential needs?
+- Who controls assets and benefits from them in practice?
+- Which institutions expand or constrain access to education, work, social protection and opportunity?
+- How are economic risks and responsibilities distributed within and between generations?
 
-**Boundary:** The nexus is a method for examining interdependence, not a prescription for household self-sufficiency or a requirement that every household produce its own food or energy.
+**Boundary:** Do not infer income from occupation, treat informal livelihoods as inherently deficient, or equate asset ownership documents with practical control. Financial indicators are sensitive and must never be used for lending, credit scoring, employment screening or service eligibility.
 
-### D5. AI & Digital Coordination
+### M5. Collective & Spiritual Capital
 
-**Definition:** People's ability to access, understand, control and benefit from digital tools and data systems, including their ability to refuse, challenge or seek human review of consequential automated decisions.
+**Definition:** The voluntary relationships, shared practices and locally rooted institutions through which people build mutual support, collective voice, shared meaning and accountable action.
 
 **Constructs to examine**
-- Affordable, reliable and accessible connectivity and devices.
-- Digital capability for tasks people themselves identify as useful.
-- Control over devices, accounts, household information and consent.
-- Privacy, security, data minimization and awareness of data use.
-- Accessibility and fairness of digital public and commercial services.
-- Transparency, human oversight, contestability and remedy for automated decisions.
-- Distribution of benefits and burdens from digital coordination, including time savings and new unpaid work.
+- Availability and quality of practical social support and voluntary mutual aid.
+- Participation, voice and actual influence in community decisions.
+- Trust in specified institutions and perceived institutional responsiveness.
+- Collective problem-solving, cooperation and shared-resource governance.
+- Inclusion, freedom of belief, freedom to decline participation and protection from coercion.
+- Participant-defined sources of meaning, spiritual life and community connection where relevant and voluntarily discussed.
 
 **Questions**
-- Does a tool solve a problem identified by users, or create a new dependency?
-- Can people understand what data is collected and withdraw optional permissions?
-- Is there a meaningful non-digital route to essential services?
-- Can an affected person challenge an error and reach a responsible human?
+- Which networks and institutions help people respond to shared needs?
+- Who can participate, influence decisions or raise concerns, and who is excluded?
+- Are contributions voluntary, reciprocal and accountable?
+- How do faith, cultural and civic institutions relate to people outside their membership?
 
-**Boundary:** Digital participation must be voluntary and proportionate. No one should have to surrender unnecessary personal data to access essential support. AI is not a substitute for services, relationships or accountable public decisions.
+**Boundary:** Do not assume that faith affiliation, religious participation, group membership or network size is evidence of flourishing. Respect pluralism and freedom of belief. Never collect belief identity unless it is necessary, justified, safe and specifically approved. Non-participation may be a legitimate choice, not a deficit.
 
-### D6. Intergenerational Family Economies
+### M6. Digital & AI Agency
 
-**Definition:** The distribution and transmission of assets, capabilities, obligations, opportunities and risks within families and across generations.
+**Definition:** People's meaningful ability to access, understand, control and benefit from digital technologies and AI-enabled services, including their ability to refuse, seek alternatives and contest consequential decisions.
 
 **Constructs to examine**
-- Livelihood quality, stability and economic security.
-- Ownership, control and use of land, housing, productive assets and financial resources.
-- Savings, debt, exposure to shocks and ability to meet essential costs.
-- Access to education, skills, decent work and enterprise opportunities.
-- Tenure, inheritance and other rights affecting long-term security.
-- Intergenerational care, knowledge transfer, mobility and resource transfers.
-- Differences in control and opportunity by gender, age and household position.
+- Device, connectivity and service access, including affordability and accessibility.
+- Practical digital capability and ability to complete relevant tasks.
+- Control over devices, accounts and personal information.
+- Understanding of data use, consent, privacy and security.
+- Access to non-digital service pathways.
+- Ability to question or appeal automated decisions and obtain human review.
+- Distribution of benefits, costs, time savings and new burdens arising from digital coordination.
 
 **Questions**
-- Who owns or controls an asset, and who benefits from it?
-- Do financial obligations undermine food, care, learning or safety?
-- Are young people able to pursue meaningful pathways without coercive obligations?
-- Do current decisions preserve or degrade the opportunities available to future generations?
+- Can each relevant person use a service independently and accessibly?
+- Who controls devices, accounts and data, and can a person refuse or withdraw?
+- Can people understand and contest a consequential automated decision?
+- Are non-digital alternatives real, accessible and not materially inferior?
 
-**Boundary:** Family solidarity must not be presumed or romanticized. Research should attend to unequal power, rights, safety, consent and the possibility that some family relationships are harmful.
+**Boundary:** Device ownership, platform engagement and technical adoption are not equivalent to agency or improved flourishing. Do not collect passwords, private messages or unnecessary identifiers. Technology must not become a condition for access to essential support.
 
-### D7. Faith, Community & Social Trust
+## 4. Eight research domains and their relationship to the six measurement domains
 
-**Definition:** The relationships and locally rooted institutions through which people cooperate, provide mutual support, govern shared resources and participate in collective life.
+The Platform's eight research domains organize questions, papers, collaboration and policy inquiry. They are **not an alternative set of household measurement domains**. One research domain may inform several measurement domains, and a single measurement domain may draw on multiple research domains.
 
-**Constructs to examine**
-- Social support networks and the availability of practical help.
-- Voluntary mutual aid, reciprocity and cooperative arrangements.
-- Community participation, voice and decision-making influence.
-- Trust in specific institutions, assessed separately rather than as one generalized score.
-- Institutional responsiveness, transparency and accountability.
-- Inclusion and barriers affecting people by gender, age, disability, belief, livelihood or social position.
-- Freedom of belief, association and participation without coercion or discrimination.
-
-**Questions**
-- Who is invited into collective decisions, who is heard and who is excluded?
-- Are mutual-aid arrangements reciprocal, voluntary and sustainable?
-- Can people question leaders or seek remedy without retaliation?
-- How do community institutions relate to public authorities and formal rights?
-
-**Boundary:** Faith and community organizations are diverse; their role should be investigated rather than presumed. Partnership must respect pluralism, freedom of belief, safeguarding and the rights of people outside a particular institution.
-
-### D8. Measurement & Learning
-
-**Definition:** The practices, institutions and safeguards through which RHFF evidence is defined, collected, interpreted, challenged, returned and used to improve decisions.
-
-**Constructs to examine**
-- Conceptual clarity and local-language equivalence.
-- Indicator validity, reliability, feasibility and respondent burden.
-- Data quality, provenance, completeness and uncertainty.
-- Safe and meaningful disaggregation.
-- Participant and community influence over interpretation.
-- Accessibility of findings and feedback to participants.
-- Responsible data stewardship, complaint handling and revision of the framework.
-- Evidence that learning changes decisions or practice, without overstating attribution.
-
-**Questions**
-- Do participants understand the questions in the way researchers intend?
-- Whose perspectives are missing from the evidence?
-- Can affected communities challenge interpretations and request correction?
-- Are the methods proportionate to the decision being made?
-
-**Boundary:** D8 measures the integrity of the evidence and learning process. It is not a proxy for the flourishing of a household or community.
-
-## 4. Cross-cutting principles
-
-Every domain should be interpreted through the following lenses:
-
-- **Dignity and rights:** people are rights-holders, not data points or passive beneficiaries.
-- **Agency and voice:** assess whether people can shape decisions that affect them.
-- **Distribution:** report differences between people and groups; do not let averages conceal unequal outcomes.
-- **Accessibility:** include disability, language, literacy, connectivity and other access conditions in design.
-- **Safety and privacy:** collect the minimum information necessary and do not publish identifiable or unsafe small-group results.
-- **Ecological integrity:** consider impacts on shared resources, ecosystems and future generations.
-- **Institutional responsibility:** identify which actors can change the conditions being measured.
-- **Pluralism and context:** allow different communities to articulate valued outcomes without treating one cultural model as universal.
-
-These principles are interpretive requirements, not a ninth score or a reason to collect additional sensitive data by default.
-
-## 5. Units of analysis
-
-The RHFF does not assume that all indicators belong to the household. Each measure must state its unit and respondent.
-
-| Unit | Examples | Measurement rule |
+| Research domain | Primary relationship to RHFF measurement | Important qualification |
 |---|---|---|
-| Individual | Time use, digital agency, education, perceived safety, control over assets | Ask the person concerned where safe and appropriate; do not infer from a household proxy. |
-| Care relationship | Care received, care provided, support and decision-making | Protect the privacy and autonomy of both people in the relationship. |
-| Household | Service reliability, food access, housing, expenditure and shared coping | Define household membership and shared-resource arrangements for the study. |
-| Community | Mutual aid, shared-resource governance, collective participation | Use participatory and institutional evidence; do not infer community conditions from one household. |
-| Institution/service | Accessibility, responsiveness, service continuity and grievance handling | Use administrative, service-user and independent evidence where feasible. |
-| Ecosystem/place | Resource quality, exposure and ecological condition | Use appropriate technical and spatial methods; avoid exact location disclosure where it creates risk. |
-| Programme/research system | Instrument quality, feedback, data quality and learning | Assess the process and its accountability, not household flourishing. |
+| D1 — Household Infrastructure & Resource Sovereignty | M1 | Also examines institutional responsibilities and resource governance. |
+| D2 — Poverty as Systems Failure | Cross-domain; may inform M1–M6 | Treat overlapping constraints and institutional barriers as context and systems analysis, not as a stand-alone household deficit score. |
+| D3 — Care, Time Justice & Emotional Infrastructure | M2 and M3 | Care time and care access belong in M2; relational support and safety belong in M3. |
+| D4 — Food, Water & Energy Sovereignty | Primarily M1; links to M4 and M5 | Food–energy–water interactions, ecological dependencies and shared governance cross boundaries. |
+| D5 — AI & Digital Coordination | M6 | Also raises cross-cutting rights, institutional and distributional questions. |
+| D6 — Intergenerational Family Economies | M4 | Household and individual asset control must remain distinguishable. |
+| D7 — Faith, Community & Social Trust | Primarily M5; links to M3 | Collective institutions may support relationships but can also exclude or coerce. |
+| D8 — Measurement & Learning | Measurement-quality layer (Q) | It evaluates the quality and accountability of evidence production; it is not a household flourishing outcome. |
 
-A household representative cannot automatically speak for every household member. Where individual experiences may differ, the study design must allow them to be represented safely or explicitly acknowledge that they are not measured.
+### Cross-cutting catalogue categories
 
-## 6. Relationships between domains
+The indicator catalogue includes two additional categories that support responsible interpretation without expanding the six measurement domains:
 
-The domains should be mapped as a system rather than treated as independent boxes. Examples include:
+- **X — Cross-domain context:** observations about interacting constraints, shocks, service pathways or institutional responses. They help explain conditions but are not assigned to a single household measurement domain and must not be folded into a domain score.
+- **Q — Measurement process:** observations about instrument comprehension, burden, missingness, accessibility, feedback, provenance, disclosure risk and complaint handling. They assess the research and measurement system, not household flourishing.
 
-- Unreliable water access (D1) can increase unpaid collection time (D3), affect food preparation and hygiene (D4), constrain paid work (D6) and weaken resilience to shocks (D2).
-- A digital service (D5) may reduce travel and waiting time, but it can also exclude people without connectivity or create privacy risks.
-- Community water governance (D7) may improve resource reliability (D1 and D4), provided that participation and benefits are not captured by powerful groups.
-- A poorly designed measurement process (D8) can hide these interactions or expose participants, even when the substantive programme is well intentioned.
+An indicator assigned to M1–M6 is still only a candidate. Its indicator type, unit of analysis and interpretation notes determine whether it describes an outcome, context or process. No catalogue entry is authorized for composite scoring in Version 0.2.
 
-Causal claims require an appropriate research design. Co-occurrence, correlation, participant accounts and a plausible systems map are not, by themselves, proof of causation.
+## 5. Cross-cutting principles
+
+All domains should be interpreted through the following principles:
+
+- **Human dignity and capabilities:** people define valued lives; measures support understanding rather than judging worth.
+- **Distribution and power:** examine differences among people within households and among groups; do not rely on household averages alone.
+- **Structural responsibility:** identify the roles of public institutions, markets, infrastructure and wider systems instead of treating deprivation as household failure.
+- **Agency and consent:** distinguish access, participation, decision influence and control; each is a different construct.
+- **Pluralism and cultural humility:** local meanings matter, but cultural claims must not excuse coercion, exclusion or rights violations.
+- **Ecological interdependence:** consider effects on shared resources and future generations without assuming household self-sufficiency.
+- **Proportionality and privacy:** collect only what is necessary, and suppress unsafe disaggregation.
+- **Transparency and contestability:** make assumptions, uncertainty, sources, limitations and routes for correction visible.
+- **Regeneration over time:** assess whether conditions can be maintained or improved without transferring hidden costs to other people, places or generations.
+
+## 6. Units of analysis
+
+The RHFF does not assume that the household is always the correct unit for every construct. Each indicator must specify its primary unit and any permitted linkage.
+
+| Unit | Examples | Common error to avoid |
+|---|---|---|
+| Individual | Agency, time use, digital access, personal experience | Treating one respondent as representative of every household member |
+| Care relationship | Care need, support, responsibilities and negotiated arrangements | Assuming care is freely given or equally negotiated |
+| Household | Shared services, housing conditions and selected resource measures | Treating shared access as proof of equal access or control |
+| Community | Collective voice, mutual aid and shared-resource governance | Generalizing from a small or unrepresentative group |
+| Institution or service | Service availability, referral continuity and accountability | Treating formal availability as effective access |
+| Ecosystem or place | Water quality, environmental conditions and resource pressures | Inferring technical ecological condition from perceptions alone |
+| Study or measurement system | Instrument quality, provenance, disclosure review and complaints | Counting research outputs as proof of household impact |
+
+Do not join individual, household, community and institutional records without a justified purpose, clear authority and appropriate privacy controls. Household-level reporting should not disclose an individual's responses or sensitive differences within the household.
 
 ## 7. How to use the framework
 
-1. Start with a decision or learning question, not with a desire to collect every indicator.
-2. Select the relevant domains and define the system boundary.
-3. Identify the unit of analysis, affected groups and responsible institutions.
-4. Choose candidate measures from [rhff-indicators.csv](rhff-indicators.csv), existing validated measures or a documented local measure.
-5. Adapt and test the questions using [the adaptation guide](rhff-adaptation-guide.md).
-6. Apply the standards in [the methodology](rhff-methodology.md) and the Platform's [research methodology](../docs/research-methodology.md) and [ethics and data governance guidance](../docs/ethics-and-data-governance.md).
-7. Return findings in an accessible domain dashboard with uncertainty, limitations and distributional differences visible.
-8. Record what changed, what did not change and whose interpretation shaped the next version.
+For a new study or programme:
+
+1. State the question, intended decision and population before selecting indicators.
+2. Identify the relevant research domains (D1–D8) to frame the inquiry.
+3. Select only the RHFF measurement domains (M1–M6) relevant to the question.
+4. Decide whether X contextual measures or Q measurement-process checks are needed; keep them separately labelled.
+5. Define the unit of analysis, source, reference period and interpretation for every measure.
+6. Use the indicator catalogue, an appropriate existing validated measure or a documented local measure.
+7. Co-adapt and test questions through the adaptation guide.
+8. Apply the methodology, the Platform's research methodology and ethics and data governance guidance.
+9. Return findings in a six-domain dashboard with cross-domain context, uncertainty, distributional differences and limitations visible. Do not calculate an overall household flourishing score.
+10. Record what changed, what did not change and whose interpretation shaped the next version.
 
 ## 8. Status and change control
 
-This version establishes a research architecture and a candidate indicator catalogue. It does not establish validated constructs, thresholds, weights, a representative African sample or a composite RHFF score.
+Version 0.2 establishes six provisional measurement domains, a crosswalk to eight research domains and a candidate indicator catalogue. It does not establish validated constructs, thresholds, weights, a representative African sample or a composite RHFF score.
 
-Changes to domain definitions, constructs, indicator wording, thresholds or intended uses should be versioned and explained. Material changes require review with affected communities and relevant research, ethics and governance reviewers. Preserve prior versions so results from different versions are not silently treated as comparable.
+Changes to domain definitions, construct boundaries, indicator wording, mappings, thresholds or intended uses should be versioned and explained. Material changes require review with affected communities and relevant research, ethics and governance reviewers. Preserve prior versions so results from different versions are not silently treated as comparable.
 
-A future validated module must publish its target population, language versions, sampling and scoring rules, psychometric or other validity evidence, limitations, intended uses and prohibited uses before it is represented as validated.
+A future validated module must publish its target population, language versions, sampling and scoring rules, validity evidence, limitations, intended uses and prohibited uses before it is represented as validated. Validation in one population or context does not establish validity elsewhere.
 
 ## 9. Related resources
 

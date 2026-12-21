@@ -1,13 +1,13 @@
 # RHFF Adaptation Guide
 
 **Framework:** Regenerative Household Flourishing Framework (RHFF)  
-**Version:** 0.1 · 21 December 2026  
+**Version:** 0.2 · 21 December 2026  
 **Status:** Guidance for co-design and instrument development — not fieldwork authorization  
 **Companion files:** [Domains](rhff-domains.md) · [Indicator catalogue](rhff-indicators.csv) · [Methodology](rhff-methodology.md)
 
 ## 1. Why adaptation is necessary
 
-The RHFF provides a common research architecture, not a universal definition of a good household or a ready-made survey. The conditions that enable flourishing vary across ecological, economic, linguistic, cultural, institutional and settlement contexts. A measure that is meaningful and feasible in one place may be misleading, inaccessible or unsafe in another.
+The RHFF provides six provisional measurement domains linked to the Platform's eight research domains. It is not a universal definition of a good household or a ready-made survey. The conditions that enable flourishing vary across ecological, economic, linguistic, cultural, institutional and settlement contexts. A measure that is meaningful and feasible in one place may be misleading, inaccessible or unsafe in another.
 
 Adaptation is not simply translating a questionnaire or replacing a few examples. It is a transparent process of determining whether the framework's concepts, indicators, reference periods, response options, methods and intended uses make sense in a particular setting.
 
@@ -90,19 +90,19 @@ Ask:
 
 Do not force consensus. Record important differences, minority views and unanswered questions. Participation is not endorsement.
 
-### Stage 3 — Map local concepts to RHFF domains
+### Stage 3 — Map local concepts to RHFF measurement domains
 
-Create a construct-mapping table. A local concept may map to more than one RHFF domain, and a domain may contain constructs that are not locally prioritized.
+Create a construct-mapping table that keeps measurement domains separate from research domains. A local concept may relate to several measurement domains; a research domain may inform more than one measurement domain. Some concepts belong in the cross-domain context layer (X) or measurement-process layer (Q), not in a household-condition measure.
 
-| Local expression or concept | Local meaning and source | RHFF domain(s) | Proposed construct | Keep/change/add/omit | Reason and open question |
-|---|---|---|---|---|---|
-| [Locally expressed term] | [Meaning confirmed with participants] | [D1–D8] | [Construct] | [Decision] | [Rationale] |
+| Local expression or concept | Local meaning and source | RHFF measurement domain(s) (M1–M6) | Linked research domain(s) (D1–D8) | Proposed construct | Keep/change/add/omit | Reason and open question |
+|---|---|---|---|---|---|---|
+| [Locally expressed term] | [Meaning confirmed with participants] | [M1–M6 or not applicable] | [D1–D8] | [Construct] | [Decision] | [Rationale] |
 
 Do not translate a concept into a nearby English term merely because it sounds similar. Record language, context, contested meanings and the people who helped interpret it.
 
 ### Stage 4 — Select the indicator module
 
-Begin with the [candidate indicator catalogue](rhff-indicators.csv), but select only measures linked to the study question. For every selected indicator, decide:
+Begin with the [candidate indicator catalogue](rhff-indicators.csv), but select only measures linked to the study question. Choose household-condition candidates from the relevant M1–M6 domains. Use X entries only to describe cross-domain context and Q entries only to review measurement quality; neither category is a household flourishing outcome. For every selected indicator, decide:
 
 - Is the construct valued and intelligible in this context?
 - Does an existing local or validated measure already exist?
@@ -239,7 +239,9 @@ Complete one record for each study site or materially different language/context
 | Population and household definition | [Definition] |
 | Languages and formats | [Languages, accessible modes] |
 | Local co-design contributors | [Roles, with consent; avoid unnecessary personal data] |
-| Domains selected | [D1–D8 and rationale] |
+| Measurement domains selected | [M1–M6 and rationale] |
+| Linked research domains | [D1–D8 and rationale] |
+| Cross-domain context (X) / process checks (Q) | [IDs selected and why; report separately] |
 | Indicators retained | [IDs and reasons] |
 | Indicators changed | [IDs, changes and reasons] |
 | Indicators added | [New ID, specification and reason] |

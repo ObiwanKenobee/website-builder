@@ -78,7 +78,7 @@ Evaluation should include people who face access barriers and should not pressur
 
 ## 7. Preliminary design decision
 
-<badge>Illustrative only — not approved for deployment</badge>
+**Design status:** Illustrative only — not approved for deployment.
 
 **Potentially suitable for further design:** a source-grounded, user-directed information and document-preparation assistant, provided it passes the RHP review checklist and all relevant approvals.
 

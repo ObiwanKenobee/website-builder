@@ -19,6 +19,7 @@ import {
   reflectionDomains,
   type ReflectionDomainId,
 } from "@/lib/household-reflection";
+import { FieldworkDeliveryStudio } from "@/components/fieldwork-delivery-studio";
 import {
   createDecisionBrief,
   createEmptyCommunityIntelligence,
@@ -779,6 +780,8 @@ export function CommunityDecisionStudio() {
         <div><ShieldCheck size={15} /><span><strong>Governance boundary:</strong> this tool records facilitator-entered notes; it does not establish consent, representation, consensus or institutional commitment.</span></div>
         <p>All information remains in this page's React state and is lost on refresh or navigation. Do not enter personal names, exact household locations or sensitive personal data. No community records are uploaded, persisted, exported or shared.</p>
       </div>
+
+      <FieldworkDeliveryStudio briefs={data.briefs} />
     </section>
   );
 }

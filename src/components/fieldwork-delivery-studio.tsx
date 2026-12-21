@@ -302,6 +302,10 @@ export function FieldworkDeliveryStudio({
       setFeedback("A project must have a recorded external authorization reference and be in planned or active status before actions can be recorded.");
       return;
     }
+    if (!selectedProject.planningAuthorizationReference?.trim()) {
+      setFeedback("The project is missing its external authorization reference. Resolve the governance record before adding delivery actions.");
+      return;
+    }
     const action: DeliveryAction = {
       id: makeId("action"),
       title: actionDraft.title.trim(),
@@ -325,6 +329,10 @@ export function FieldworkDeliveryStudio({
   };
 
   const updateAction = (project: DeliveryProject, action: DeliveryAction, nextStatus: DeliveryAction["status"]) => {
+    if (nextStatus === "in-progress" && !project.planningAuthorizationReference?.trim()) {
+      setFeedback("The project cannot become active without a recorded external authorization reference.");
+      return;
+    }
     if (nextStatus === "completed") {
       if (project.status !== "active") {
         setFeedback("An action can be marked complete only after its externally authorized project has entered active status.");

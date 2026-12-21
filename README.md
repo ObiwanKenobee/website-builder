@@ -135,6 +135,11 @@ docs/
 ├── research-methodology.md
 └── ethics-and-data-governance.md
 
+ai-design/
+├── design-charter.md            # Responsible AI design principles and use boundaries
+├── review-checklist.md          # Pre-release, pilot and change review gates
+└── case-studies/                # Design scenarios and reusable case-study template
+
 research/
 ├── papers/                       # Eight working-paper drafts
 ├── evidence-briefs/              # Evidence syntheses and source notes
@@ -167,6 +172,9 @@ The [docs/](docs/) directory contains the platform's shared orientation and refe
 - [Glossary](docs/glossary.md) — working definitions for key concepts and terms.
 - [Research methodology](docs/research-methodology.md) — study design, sampling, analysis, reporting and research-integrity standards.
 - [Ethics and data governance](docs/ethics-and-data-governance.md) — participant protections, consent, risk review, data lifecycle and accountability.
+- [AI design charter](ai-design/design-charter.md) — human-agency principles, acceptable-use boundaries and AI lifecycle requirements.
+- [AI review checklist](ai-design/review-checklist.md) — practical review gates for AI features, pilots and provider integrations.
+- [AI case studies](ai-design/case-studies/) — illustrative design exercises and a reusable case-study template.
 
 These documents complement the research papers and evidence briefs. They clarify the Platform's shared concepts; they do not replace the evidence standards or validation requirements described in the Research Programme.
 
@@ -261,7 +269,7 @@ Use the six domains as a shared conversation starter—not as a ranking of house
 
 ### For Technologists
 
-Start with `src/routes/index.tsx`, `src/components/household-reflection.tsx` and `src/lib/household-reflection.ts`. The current reflection tool runs in client-side state only; it does not submit or persist household responses. Do not introduce collection of identifiable household data without an agreed governance and security design. See [Research Methodology](docs/research-methodology.md) and [Ethics and Data Governance](docs/ethics-and-data-governance.md) before adding any data collection or transmission.
+Start with `src/routes/index.tsx`, `src/components/household-reflection.tsx` and `src/lib/household-reflection.ts`. The current reflection tool runs in client-side state only; it does not submit or persist household responses. Do not introduce collection of identifiable household data without an agreed governance and security design. See [Research Methodology](docs/research-methodology.md) and [Ethics and Data Governance](docs/ethics-and-data-governance.md) before adding any data collection or transmission. For AI-enabled features, also apply the [Responsible AI Design Charter](ai-design/design-charter.md) and complete the [AI Design Review Checklist](ai-design/review-checklist.md).
 
 ## 🤝 Contributing
 

@@ -242,6 +242,14 @@ export function RhffMeasurementEngine() {
 
   const toggleIndicator = (indicatorId: string) => {
     if (selectedIndicatorIds.includes(indicatorId)) {
+      const hasEvidence = observations.some((item) => item.indicatorId === indicatorId);
+      if (hasEvidence) {
+        setStatusMessage(
+          "This indicator has evidence in one or more waves. Remove its observations first to preserve the integrity of the exported working file.",
+        );
+        return;
+      }
+
       setSelectedIndicatorIds((current) =>
         current.filter((id) => id !== indicatorId),
       );

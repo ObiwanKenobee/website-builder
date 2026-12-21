@@ -10,6 +10,7 @@ export interface TraceableEvidence extends EvidenceProvenance {
   id: string;
   title: string;
   finding: string;
+  themeId?: string;
   decisionBriefId?: string;
   projectId?: string;
   reviewStatus: EvidenceReviewStatus;
@@ -134,7 +135,9 @@ export function createProjectFromBrief(input: {
   if (!brief.steward.trim()) reasons.push("The decision brief must name an accountable steward role.");
 
   const briefEvidence = input.evidence.filter(
-    (item) => item.decisionBriefId === brief.id && evidenceIsReviewed(item),
+    (item) =>
+      (item.decisionBriefId === brief.id || item.themeId === brief.themeId) &&
+      evidenceIsReviewed(item),
   );
   if (briefEvidence.length === 0) {
     reasons.push("At least one evidence item linked to this brief must have completed a provenance review.");

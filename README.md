@@ -122,25 +122,31 @@ The Platform connects eight domains that are usually siloed:
 
 ## 📁 Repository Structure
 
-The repository currently contains the public-facing platform website and the first interactive household reflection experience.
+The repository contains the public platform website, a household reflection tool, and a local-first household workspace prototype.
 
 ```text
+.github/workflows/
+└── verify.yml                         # Install, test, lint and build checks
+
 public/
 └── favicon.svg
 
 src/
 ├── components/
-│   ├── household-reflection.tsx  # Private, client-side reflection interface
-│   └── ui/                       # Reusable interface primitives
+│   ├── household-reflection.tsx       # Six-domain reflection interface
+│   ├── household-workspace.tsx        # Resources, needs, aspirations, evidence and priorities
+│   └── ui/                            # Reusable interface primitives
 ├── lib/
-│   └── household-reflection.ts   # Six-domain model and reflection summary
+│   ├── household-reflection.ts        # Reflection domains and summary
+│   └── household-workspace.ts         # Workspace types and pure helpers
 ├── routes/
-│   ├── __root.tsx                # Application shell and site metadata
-│   └── index.tsx                 # Platform homepage
+│   ├── __root.tsx                     # Application shell and site metadata
+│   └── index.tsx                      # Platform homepage and workspace entry point
 ├── test/
 │   ├── app-routing.test.tsx
-│   └── household-reflection.test.ts
-└── styles.css                    # Design tokens, layout and responsive styles
+│   ├── household-reflection.test.ts
+│   └── household-workspace.test.ts
+└── styles.css                         # Design tokens, layout and responsive styles
 ```
 
 The research, policy and practice areas described in this README are the platform's programme direction. Dedicated research papers, field instruments, pilot datasets and governance documents should be added as they are developed with the relevant practitioners and communities; they should not be treated as already published simply because they appear in the roadmap.
@@ -231,6 +237,24 @@ Use the six domains as a shared conversation starter—not as a ranking of house
 ### For Technologists
 
 Start with `src/routes/index.tsx`, `src/components/household-reflection.tsx` and `src/lib/household-reflection.ts`. The current reflection tool runs in client-side state only; it does not submit or persist household responses. Do not introduce collection of identifiable household data without an agreed governance and security design.
+
+## 🧭 Household Workspace Prototype
+
+The homepage includes a local-first workspace for organising a working picture of household life across five connected collections:
+
+- **Resources & capabilities** — household, community, social, institutional and ecological strengths.
+- **Needs & constraints** — issues described in participants' own terms, with time sensitivity kept distinct from human worth.
+- **Aspirations** — household-defined desired futures and time horizons.
+- **Evidence register** — sources, findings and limitations, so observation is not confused with interpretation.
+- **Working priorities** — needs or aspirations promoted into a proposed action with a rationale, first step, stewardship and progress stage.
+
+### Prototype data boundary
+
+The workspace is intentionally an in-page prototype. Records are held in React memory only; there is no database, server submission, account, synchronisation, export or sharing feature. Refreshing or leaving the page clears the working session.
+
+Do not enter names, precise addresses, identification numbers, financial account details or other sensitive personal information. Before introducing persistence or multi-party sharing, the project needs a reviewed consent model, role-based access, retention and deletion rules, encryption, auditability, community governance and a clear process for withdrawal and benefit-sharing.
+
+The workspace is a planning and conversation aid—not a validated household assessment, eligibility instrument, poverty classification or composite flourishing score. Its categories and indicators require contextual adaptation and validation with the people who will use them.
 
 ## 🤝 Contributing
 

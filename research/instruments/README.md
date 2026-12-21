@@ -15,6 +15,20 @@ This directory contains blank instruments associated with RHP-PROT-001, the prop
 | RHP-INS-005 | [Community discussion guide](community-discussion-guide.md) | Trained facilitator | Explore shared experience, priorities, trade-offs and interpretations | Draft v0.1 |
 | RHP-INS-006 | [Water-source observation checklist](water-source-observation-checklist.md) | Trained observer; technical specialist where required | Record non-invasive observations and evidence provenance | Draft v0.1 |
 
+## RHFF instrument modules
+
+The following general RHFF modules complement the six RHP-PROT-001 water-study drafts. They are not replacements for study-specific tools and are not approved for use with participants.
+
+| ID | Instrument | Main users | Primary coverage | Status |
+|---|---|---|---|---|
+| RHP-INS-007 | [RHFF core household conditions module](rhff-core-household-module.md) | Trained interviewer; adult respondent | Household context and selected M1 material/service conditions | Draft v0.1 |
+| RHP-INS-008 | [RHFF individual agency and experience module](rhff-individual-experience-module.md) | Trained interviewer; consenting adult | M1 agency, M2 care/time, M3 relational support, M4 economic resilience, M6 digital agency | Draft v0.1 |
+| RHP-INS-009 | [RHFF community and institutional systems module](rhff-community-institution-module.md) | Trained facilitator; community and institutional participants | M5 collective systems and X contextual/institutional conditions | Draft v0.1 |
+| RHP-INS-010 | [RHFF food–water–energy systems module](rhff-few-systems-module.md) | Trained interviewer; technical specialist where required | M1 food, water, energy and ecological interdependence | Draft v0.1 |
+| RHP-INS-QA | [RHFF data dictionary and analysis pipeline](../analysis/README.md) | Researcher; data manager; analyst | Indicator definitions, response states, data integrity and scoring-free summaries | Draft v0.1 |
+
+Use the [RHFF validation protocol](../protocols/rhff-instrument-validation.md) to plan content review, cognitive testing, feasibility assessment and any subsequent validation claim. The [data dictionary](../analysis/rhff-data-dictionary.csv) maps all current candidate indicators to a proposed module and item reference.
+
 ## Instrument use and approval controls
 
 1. **Protocol alignment:** Use these instruments only within [RHP-PROT-001](../protocols/household-water-security-nakuru.md). Material changes may require a protocol amendment.
@@ -45,6 +59,9 @@ This directory contains blank instruments associated with RHP-PROT-001, the prop
 - [Ethics and data governance](../../docs/ethics-and-data-governance.md)
 - [Eight research domains](../../docs/eight-domains.md)
 - [Glossary](../../docs/glossary.md)
+- [RHFF six measurement domains and research crosswalk](../../framework/rhff-domains.md)
+- [RHFF validation protocol](../protocols/rhff-instrument-validation.md)
+- [RHFF data dictionary and scoring-free analysis pipeline](../analysis/README.md)
 
 ## Required release checklist
 
@@ -61,4 +78,4 @@ This directory contains blank instruments associated with RHP-PROT-001, the prop
 - [ ] Cognitive test and pilot findings reviewed.
 - [ ] Final version and authorized use period recorded.
 
-**Current status:** All instruments here are drafts for design review only. No participant-level data collection is authorized by these files.
+**Current status:** All RHP-INS-001–010 instruments and RHFF QA materials are drafts for design review only. No participant-level data collection is authorized by these files. The analysis pipeline is software, not an ethics approval or data authorization.

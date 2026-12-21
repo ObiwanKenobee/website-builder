@@ -1,6 +1,7 @@
 import indicatorCsv from "../../framework/rhff-indicators.csv?raw";
 
-export type RhffDomainId = "D1" | "D2" | "D3" | "D4" | "D5" | "D6" | "D7" | "D8";
+export type RhffMeasurementDomainId = "M1" | "M2" | "M3" | "M4" | "M5" | "M6";
+export type RhffIndicatorGroupId = RhffMeasurementDomainId | "X" | "Q";
 export type RhffSignal = "supportive" | "mixed" | "constraint" | "unknown";
 export type RhffEvidenceSource =
   | "lived-experience"
@@ -9,30 +10,49 @@ export type RhffEvidenceSource =
   | "technical-observation"
   | "public-research"
   | "other";
+export type RhffIndicatorRole =
+  | "household_condition_candidate"
+  | "cross_domain_context"
+  | "measurement_process";
 
 export interface RhffDomain {
-  id: RhffDomainId;
+  id: RhffMeasurementDomainId;
   title: string;
   shortTitle: string;
   description: string;
-  kind: "flourishing-domain" | "learning-domain";
+  kind: "measurement-domain";
+}
+
+export interface RhffIndicatorGroup {
+  id: RhffIndicatorGroupId;
+  title: string;
+  shortTitle: string;
+  description: string;
+  kind: "measurement-domain" | "cross-cutting";
 }
 
 export interface RhffIndicator {
   id: string;
-  domainId: RhffDomainId;
-  domainName: string;
+  legacyId: string;
+  role: RhffIndicatorRole;
+  measurementDomainId: RhffIndicatorGroupId;
+  measurementDomainName: string;
+  researchDomainId: string;
+  researchDomainName: string;
   name: string;
   construct: string;
   type: string;
+  primaryUnit: string;
+  definition: string;
   unit: string;
   referencePeriod: string;
   method: string;
   direction: string;
+  disaggregationPriority: string;
   privacyRisk: string;
   validationStatus: string;
-  definition: string;
   interpretationNotes: string;
+  aggregationStatus: string;
 }
 
 export interface RhffObservation {
@@ -71,8 +91,8 @@ export interface RhffReadiness {
 }
 
 export interface RhffMeasurementExport {
-  schemaVersion: "rhff-measurement-export/1";
-  frameworkVersion: "0.1";
+  schemaVersion: "rhff-measurement-export/2";
+  frameworkVersion: "0.2";
   exportedAt: string;
   adaptation: RhffAdaptationProfile;
   readiness: RhffReadiness;
@@ -81,66 +101,71 @@ export interface RhffMeasurementExport {
   observations: RhffObservation[];
 }
 
-export const rhffDomains: RhffDomain[] = [
+const measurementDomainIds = new Set<RhffMeasurementDomainId>(["M1", "M2", "M3", "M4", "M5", "M6"]);
+const groupIds = new Set<RhffIndicatorGroupId>(["M1", "M2", "M3", "M4", "M5", "M6", "X", "Q"]);
+
+export const rhffMeasurementDomains: RhffDomain[] = [
   {
-    id: "D1",
-    title: "Household Infrastructure & Resource Sovereignty",
-    shortTitle: "Infrastructure",
-    description: "Safe, reliable and affordable material foundations and essential services.",
-    kind: "flourishing-domain",
+    id: "M1",
+    title: "Material Infrastructure & Resource Sovereignty",
+    shortTitle: "Material foundations",
+    description: "Water, sanitation, housing, energy, food access, essential services, ecological dependencies and resource agency.",
+    kind: "measurement-domain",
   },
   {
-    id: "D2",
-    title: "Poverty as Systems Failure",
-    shortTitle: "Systems constraints",
-    description: "Interacting constraints, service barriers, shocks and recovery pathways.",
-    kind: "flourishing-domain",
-  },
-  {
-    id: "D3",
-    title: "Care, Time Justice & Emotional Infrastructure",
+    id: "M2",
+    title: "Care & Time Justice",
     shortTitle: "Care & time",
-    description: "Care work, time autonomy, rest, support and relational safety.",
-    kind: "flourishing-domain",
+    description: "Care availability, unpaid care, time distribution, rest, autonomy and support for care providers.",
+    kind: "measurement-domain",
   },
   {
-    id: "D4",
-    title: "Food, Water & Energy Sovereignty",
-    shortTitle: "Food–water–energy",
-    description: "Food security, resource interdependence and ecological conditions.",
-    kind: "flourishing-domain",
+    id: "M3",
+    title: "Emotional & Relational Wellbeing",
+    shortTitle: "Relationships",
+    description: "Safety, belonging, supportive relationships, dignity and access to appropriate help.",
+    kind: "measurement-domain",
   },
   {
-    id: "D5",
-    title: "AI & Digital Coordination",
-    shortTitle: "Digital agency",
-    description: "Meaningful access, digital rights, privacy and contestability.",
-    kind: "flourishing-domain",
+    id: "M4",
+    title: "Economic Resilience & Intergenerational Mobility",
+    shortTitle: "Economic resilience",
+    description: "Livelihoods, assets, financial resilience, education, skills, tenure and opportunity over time.",
+    kind: "measurement-domain",
   },
   {
-    id: "D6",
-    title: "Intergenerational Family Economies",
-    shortTitle: "Intergenerational economy",
-    description: "Livelihoods, assets, learning and opportunity across generations.",
-    kind: "flourishing-domain",
-  },
-  {
-    id: "D7",
-    title: "Faith, Community & Social Trust",
+    id: "M5",
+    title: "Collective & Spiritual Capital",
     shortTitle: "Collective capacity",
-    description: "Voluntary mutual aid, participation, inclusion and accountability.",
-    kind: "flourishing-domain",
+    description: "Voluntary mutual aid, collective voice, institutional trust, inclusion, shared meaning and accountable community action.",
+    kind: "measurement-domain",
   },
   {
-    id: "D8",
-    title: "Measurement & Learning",
-    shortTitle: "Learning integrity",
-    description: "The quality, safety, provenance and accountability of the evidence process.",
-    kind: "learning-domain",
+    id: "M6",
+    title: "Digital & AI Agency",
+    shortTitle: "Digital agency",
+    description: "Meaningful digital access, capability, data rights, privacy, human oversight and contestability.",
+    kind: "measurement-domain",
   },
 ];
 
-const domainIds = new Set<RhffDomainId>(rhffDomains.map((domain) => domain.id));
+export const rhffIndicatorGroups: RhffIndicatorGroup[] = [
+  ...rhffMeasurementDomains,
+  {
+    id: "X",
+    title: "Cross-domain Context",
+    shortTitle: "Context & systems",
+    description: "Contextual and systems conditions that shape more than one measurement domain; interpret alongside, not inside, household-condition measures.",
+    kind: "cross-cutting",
+  },
+  {
+    id: "Q",
+    title: "Measurement Process",
+    shortTitle: "Evidence quality",
+    description: "Instrument quality, data completeness, provenance, safe interpretation and accountability of the learning process.",
+    kind: "cross-cutting",
+  },
+];
 
 export function parseCsvLine(line: string): string[] {
   const values: string[] = [];
@@ -149,7 +174,6 @@ export function parseCsvLine(line: string): string[] {
 
   for (let index = 0; index < line.length; index += 1) {
     const character = line[index];
-
     if (character === '"') {
       if (quoted && line[index + 1] === '"') {
         value += '"';
@@ -165,10 +189,7 @@ export function parseCsvLine(line: string): string[] {
     }
   }
 
-  if (quoted) {
-    throw new Error("Invalid RHFF indicator catalogue: unclosed quoted field.");
-  }
-
+  if (quoted) throw new Error("Invalid RHFF indicator catalogue: unclosed quoted field.");
   values.push(value);
   return values;
 }
@@ -180,25 +201,16 @@ export function parseRhffIndicatorsCsv(source: string): RhffIndicator[] {
   const headers = parseCsvLine(lines[0] ?? "");
   const index = new Map(headers.map((header, position) => [header, position]));
   const required = [
-    "indicator_id",
-    "domain_id",
-    "domain_name",
-    "indicator_name",
-    "construct",
-    "indicator_type",
-    "operational_definition",
-    "unit_of_measure",
-    "reference_period",
-    "preferred_method",
-    "direction_of_improvement",
-    "privacy_risk",
-    "validation_status",
-    "interpretation_notes",
+    "indicator_id", "legacy_id", "indicator_role", "measurement_domain_id",
+    "measurement_domain", "research_domain_id", "research_domain_name",
+    "indicator_name", "construct", "indicator_type", "primary_unit",
+    "operational_definition", "unit_of_measure", "reference_period",
+    "preferred_method", "direction_of_improvement", "disaggregation_priority",
+    "privacy_risk", "validation_status", "interpretation_notes", "aggregation_status",
   ];
-
   const missing = required.filter((key) => !index.has(key));
   if (missing.length > 0) {
-    throw new Error(`Invalid RHFF indicator catalogue. Missing columns: ${missing.join(", ")}`);
+    throw new Error(`Invalid RHFF v0.2 catalogue. Missing columns: ${missing.join(", ")}`);
   }
 
   return lines.slice(1).filter((line) => line.trim().length > 0).map((line) => {
@@ -207,27 +219,38 @@ export function parseRhffIndicatorsCsv(source: string): RhffIndicator[] {
       const position = index.get(key);
       return position === undefined ? "" : (cells[position] ?? "");
     };
-    const domainId = field("domain_id") as RhffDomainId;
+    const measurementDomainId = field("measurement_domain_id") as RhffIndicatorGroupId;
+    const role = field("indicator_role") as RhffIndicatorRole;
 
-    if (!domainIds.has(domainId)) {
-      throw new Error(`Unknown RHFF domain code: ${domainId}`);
+    if (!groupIds.has(measurementDomainId)) {
+      throw new Error(`Unknown RHFF measurement group: ${measurementDomainId}`);
+    }
+    if (!["household_condition_candidate", "cross_domain_context", "measurement_process"].includes(role)) {
+      throw new Error(`Unknown RHFF indicator role: ${role}`);
     }
 
     return {
       id: field("indicator_id"),
-      domainId,
-      domainName: field("domain_name"),
+      legacyId: field("legacy_id"),
+      role,
+      measurementDomainId,
+      measurementDomainName: field("measurement_domain"),
+      researchDomainId: field("research_domain_id"),
+      researchDomainName: field("research_domain_name"),
       name: field("indicator_name"),
       construct: field("construct"),
       type: field("indicator_type"),
+      primaryUnit: field("primary_unit"),
       definition: field("operational_definition"),
       unit: field("unit_of_measure"),
       referencePeriod: field("reference_period"),
       method: field("preferred_method"),
       direction: field("direction_of_improvement"),
+      disaggregationPriority: field("disaggregation_priority"),
       privacyRisk: field("privacy_risk"),
       validationStatus: field("validation_status"),
       interpretationNotes: field("interpretation_notes"),
+      aggregationStatus: field("aggregation_status"),
     };
   });
 }
@@ -235,25 +258,32 @@ export function parseRhffIndicatorsCsv(source: string): RhffIndicator[] {
 export const rhffIndicators = parseRhffIndicatorsCsv(indicatorCsv);
 
 export function summarizeDomainEvidence(
-  domainId: RhffDomainId,
+  groupId: RhffIndicatorGroupId,
   observations: RhffObservation[],
   waveId: string,
 ) {
-  const inDomain = observations.filter(
-    (observation) =>
-      observation.waveId === waveId &&
-      rhffIndicators.some(
-        (indicator) => indicator.id === observation.indicatorId && indicator.domainId === domainId,
-      ),
+  const groupIndicators = new Set(
+    rhffIndicators.filter((indicator) => indicator.measurementDomainId === groupId).map((indicator) => indicator.id),
+  );
+  const inGroup = observations.filter(
+    (observation) => observation.waveId === waveId && groupIndicators.has(observation.indicatorId),
   );
 
   return {
-    recorded: inDomain.length,
-    supportive: inDomain.filter((item) => item.signal === "supportive").length,
-    mixed: inDomain.filter((item) => item.signal === "mixed").length,
-    constraints: inDomain.filter((item) => item.signal === "constraint").length,
-    unknown: inDomain.filter((item) => item.signal === "unknown").length,
+    recorded: inGroup.length,
+    supportive: inGroup.filter((item) => item.signal === "supportive").length,
+    mixed: inGroup.filter((item) => item.signal === "mixed").length,
+    constraints: inGroup.filter((item) => item.signal === "constraint").length,
+    unknown: inGroup.filter((item) => item.signal === "unknown").length,
   };
+}
+
+export function getIndicatorRoleLabel(role: RhffIndicatorRole): string {
+  switch (role) {
+    case "household_condition_candidate": return "Household-condition candidate";
+    case "cross_domain_context": return "Cross-domain context";
+    case "measurement_process": return "Measurement-process indicator";
+  }
 }
 
 export function createEmptyAdaptationProfile(): RhffAdaptationProfile {
@@ -263,7 +293,7 @@ export function createEmptyAdaptationProfile(): RhffAdaptationProfile {
     settlement: "rural",
     language: "",
     purpose: "",
-    referencePeriod: "Previous 30 days unless indicator specifies otherwise",
+    referencePeriod: "Use the period specified by each indicator; document local seasonality.",
   };
 }
 
@@ -282,8 +312,8 @@ export function createRhffExport(
   exportedAt = new Date().toISOString(),
 ): RhffMeasurementExport {
   return {
-    schemaVersion: "rhff-measurement-export/1",
-    frameworkVersion: "0.1",
+    schemaVersion: "rhff-measurement-export/2",
+    frameworkVersion: "0.2",
     exportedAt,
     ...data,
   };
@@ -291,54 +321,47 @@ export function createRhffExport(
 
 export function validateRhffExport(value: unknown): value is RhffMeasurementExport {
   if (!value || typeof value !== "object") return false;
-
   const record = value as Partial<RhffMeasurementExport>;
+
   if (
-    record.schemaVersion !== "rhff-measurement-export/1" ||
-    record.frameworkVersion !== "0.1" ||
-    !record.adaptation ||
-    !record.readiness ||
+    record.schemaVersion !== "rhff-measurement-export/2" ||
+    record.frameworkVersion !== "0.2" ||
+    !record.adaptation || typeof record.adaptation !== "object" ||
+    !record.readiness || typeof record.readiness !== "object" ||
     !Array.isArray(record.selectedIndicatorIds) ||
     !Array.isArray(record.waves) ||
     !Array.isArray(record.observations)
-  ) {
-    return false;
-  }
+  ) return false;
 
   const indicatorIds = new Set(rhffIndicators.map((indicator) => indicator.id));
   const waveIds = new Set<string>();
 
   if (!record.waves.every((wave) => {
-    if (
-      !wave ||
-      typeof wave.id !== "string" ||
-      typeof wave.label !== "string" ||
-      typeof wave.date !== "string" ||
-      wave.id.length === 0
-    ) return false;
+    if (!wave || typeof wave.id !== "string" || typeof wave.label !== "string" || typeof wave.date !== "string" || !wave.id) return false;
     if (waveIds.has(wave.id)) return false;
     waveIds.add(wave.id);
     return true;
   })) return false;
 
-  if (!record.selectedIndicatorIds.every(
-    (id) => typeof id === "string" && indicatorIds.has(id),
-  )) return false;
+  if (!record.selectedIndicatorIds.every((id) => typeof id === "string" && indicatorIds.has(id))) return false;
 
-  return record.observations.every((observation) => {
-    if (!observation || typeof observation !== "object") return false;
-    return (
-      typeof observation.id === "string" &&
-      typeof observation.indicatorId === "string" &&
-      indicatorIds.has(observation.indicatorId) &&
-      typeof observation.waveId === "string" &&
-      waveIds.has(observation.waveId) &&
-      ["supportive", "mixed", "constraint", "unknown"].includes(observation.signal) &&
-      typeof observation.value === "string" &&
-      typeof observation.source === "string" &&
-      typeof observation.sourceReference === "string" &&
-      typeof observation.interpretation === "string" &&
-      typeof observation.recordedOn === "string"
-    );
-  });
+  const validSignals: RhffSignal[] = ["supportive", "mixed", "constraint", "unknown"];
+  const validSources: RhffEvidenceSource[] = [
+    "lived-experience", "community-deliberation", "service-record",
+    "technical-observation", "public-research", "other",
+  ];
+  return record.observations.every((observation) => Boolean(
+    observation &&
+    typeof observation.id === "string" &&
+    typeof observation.indicatorId === "string" &&
+    indicatorIds.has(observation.indicatorId) &&
+    typeof observation.waveId === "string" &&
+    waveIds.has(observation.waveId) &&
+    validSignals.includes(observation.signal) &&
+    typeof observation.value === "string" &&
+    validSources.includes(observation.source) &&
+    typeof observation.sourceReference === "string" &&
+    typeof observation.interpretation === "string" &&
+    typeof observation.recordedOn === "string"
+  ));
 }

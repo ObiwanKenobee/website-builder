@@ -1,0 +1,13 @@
+record_id,study_id,protocol_id,instrument_id,instrument_version,indicator_id,site_code,unit_type,unit_code,observation_date,reference_period,response_status,consent_status,authorization_status,source_type,value_numeric,value_category
+SYN-N-1,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-006,SITE-SYN,household,SYN-HH-1,2026-12-21,previous_30_days,observed,confirmed,approved,self_report,12,
+SYN-N-2,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-006,SITE-SYN,household,SYN-HH-2,2026-12-21,previous_30_days,observed,confirmed,approved,self_report,13,
+SYN-N-3,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-006,SITE-SYN,household,SYN-HH-3,2026-12-21,previous_30_days,observed,confirmed,approved,self_report,14,
+SYN-N-4,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-006,SITE-SYN,household,SYN-HH-4,2026-12-21,previous_30_days,observed,confirmed,approved,self_report,15,
+SYN-N-5,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-006,SITE-SYN,household,SYN-HH-5,2026-12-21,previous_30_days,observed,confirmed,approved,self_report,16,
+SYN-N-6,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-006,SITE-SYN,household,SYN-HH-6,2026-12-21,previous_30_days,observed,confirmed,approved,self_report,17,
+SYN-C-1,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-003,SITE-SYN,household,SYN-HH-1,2026-12-21,current,observed,confirmed,approved,self_report,,basic
+SYN-C-2,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-003,SITE-SYN,household,SYN-HH-2,2026-12-21,current,observed,confirmed,approved,self_report,,basic
+SYN-C-3,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-003,SITE-SYN,household,SYN-HH-3,2026-12-21,current,observed,confirmed,approved,self_report,,basic
+SYN-C-4,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-003,SITE-SYN,household,SYN-HH-4,2026-12-21,current,observed,confirmed,approved,self_report,,basic
+SYN-C-5,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-003,SITE-SYN,household,SYN-HH-5,2026-12-21,current,observed,confirmed,approved,self_report,,basic
+SYN-C-6,SYNTHETIC-001,SYNTHETIC-PROT-001,SYNTHETIC-INSTR-001,0.1,RHFF-IND-003,SITE-SYN,household,SYN-HH-6,2026-12-21,current,observed,confirmed,approved,self_report,,basic

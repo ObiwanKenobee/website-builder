@@ -329,6 +329,10 @@ export function FieldworkDeliveryStudio({
   };
 
   const updateAction = (project: DeliveryProject, action: DeliveryAction, nextStatus: DeliveryAction["status"]) => {
+    if (nextStatus === "in-progress" && project.status === "completed") {
+      setFeedback("A completed project is closed. Create a separately governed proposal for additional work.");
+      return;
+    }
     if (nextStatus === "in-progress" && !project.planningAuthorizationReference?.trim()) {
       setFeedback("The project cannot become active without a recorded external authorization reference.");
       return;
@@ -440,7 +444,7 @@ export function FieldworkDeliveryStudio({
     <section className="delivery-section" aria-label="Fieldwork delivery and outcome traceability">
       <div className="delivery-heading">
         <span className="community-kicker">THE THIRD FIELDWORK PRODUCT / TRACEABILITY LAYER</span>
-        <h3>From evidence to <em>verified learning.</em></h3>
+        <h3>From evidence to <em>accountable learning.</em></h3>
         <p>
           Keep the chain visible: sources inform a decision record; the record can seed a proposed project;
           actions require delivery evidence; outcomes retain baseline, observation, context and a separate human review.
@@ -574,7 +578,7 @@ export function FieldworkDeliveryStudio({
                   <button type="submit" className="delivery-text-button">Record reference & mark planned</button>
                 </form>
               )}
-              {project.status !== "completed" && (
+              {project.status === "active" && (
                 <div className="delivery-project__actions">
                   <button type="button" className="delivery-text-button" onClick={() => markProjectCompleted(project)}>Mark project complete</button>
                 </div>
@@ -586,9 +590,15 @@ export function FieldworkDeliveryStudio({
                   <p>{action.description}</p>
                   {action.status !== "completed" && (
                     <div className="delivery-action__controls">
-                      <button type="button" className="delivery-text-button" onClick={() => updateAction(project, action, "in-progress")}>Start</button>
-                      <button type="button" className="delivery-text-button" onClick={() => updateAction(project, action, "blocked")}>Mark blocked</button>
-                      <button type="button" className="delivery-text-button" onClick={() => updateAction(project, action, "completed")}>Mark complete with evidence</button>
+                      {action.status !== "in-progress" && (
+                        <button type="button" className="delivery-text-button" onClick={() => updateAction(project, action, "in-progress")}>Start</button>
+                      )}
+                      {action.status !== "blocked" && (
+                        <button type="button" className="delivery-text-button" onClick={() => updateAction(project, action, "blocked")}>Mark blocked</button>
+                      )}
+                      {project.status === "active" && action.status === "in-progress" && (
+                        <button type="button" className="delivery-text-button" onClick={() => updateAction(project, action, "completed")}>Mark complete with evidence</button>
+                      )}
                     </div>
                   )}
                 </div>

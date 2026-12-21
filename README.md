@@ -141,10 +141,16 @@ ai-design/
 └── case-studies/                # Design scenarios and reusable case-study template
 
 governance/
+├── README.md                    # Governance architecture, status and establishment guide
 ├── steering-committee.md        # Strategic oversight, authority and accountability
 ├── community-advisory-board.md  # Community rights, co-decision and pause procedures
 ├── ethics-protocols.md          # Ethics review, safeguarding and research approval gates
-└── data-sovereignty.md          # Data rights, custody, use, sharing and remedy
+├── data-sovereignty.md          # Data rights, custody, use, sharing and remedy
+├── establishment-roadmap.md     # Staged path from draft charters to operational governance
+├── public-consultation-protocol.md # Open review and community-feedback process
+├── adoption-resolution-template.md # Formal adoption record for an authorized body
+├── member-nomination-template.md # Transparent and privacy-conscious selection process
+└── meeting-decision-record-template.md # Governance minutes and decision register
 
 research/
 ├── papers/                       # Eight working-paper drafts
@@ -182,6 +188,7 @@ The [docs/](docs/) directory contains the platform's shared orientation and refe
 - [AI review checklist](ai-design/review-checklist.md) — practical review gates for AI features, pilots and provider integrations.
 - [AI case studies](ai-design/case-studies/) — illustrative design exercises and a reusable case-study template.
 - [Governance charters](governance/) — proposed Steering Committee, Community Advisory Board, ethics protocols and data-sovereignty rules. These documents are drafts for review, not evidence that bodies have been constituted.
+- [Governance establishment package](governance/README.md) — consultation, nomination, adoption and meeting templates for moving from draft policies to legitimate governance.
 
 These documents complement the research papers and evidence briefs. They clarify the Platform's shared concepts; they do not replace the evidence standards or validation requirements described in the Research Programme.
 
@@ -323,12 +330,15 @@ git push origin feature/your-contribution
 
 ## 🏛️ Governance
 
-RHP's proposed governance architecture connects strategic oversight, community authority, research integrity and operational accountability. The detailed charters are **drafts for public and community review**; the repository does not claim that any committee has been appointed or that a legal entity has adopted these rules.
+RHP's proposed governance architecture connects strategic oversight, community authority, research integrity and operational accountability. The charters are drafts for review; the repository does not claim that any committee has been appointed or that a legal entity has adopted these rules.
 
 - [Steering Committee Charter](governance/steering-committee.md) — mission, strategy, institutional oversight, decision rights, conflicts and public accountability.
 - [Community Advisory Board Charter](governance/community-advisory-board.md) — community representation, reserved co-decision rights, pause requests and mandatory responses.
 - [Ethics Protocols](governance/ethics-protocols.md) — risk screening, independent review, permissions, monitoring, incident response and go/no-go gates.
 - [Data Sovereignty Charter](governance/data-sovereignty.md) — individual and collective rights, data classification, lifecycle controls, sharing, AI use and remedy.
+- [Governance establishment package](governance/README.md) — a staged roadmap, public consultation protocol, adoption resolution, nomination process and decision-record template.
+
+**Current institutional status:** All governance bodies remain proposed. Consultation has not been evidenced, nominations are not open, no members are appointed and no charter is formally adopted. The next step is to identify the responsible founding authority and temporary convenor, confirm resources and establish a privacy-safe consultation channel.
 
 The proposed architecture is not a substitute for a responsible legal entity, a competent independent ethics review body, individual consent, applicable regulatory permissions or the legitimate governance of each participating community. Until the appointment and adoption processes are completed, each project must identify its actual accountable people and obtain the independent reviews and permissions that apply.
 

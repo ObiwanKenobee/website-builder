@@ -127,6 +127,14 @@ The Platform connects eight domains that are usually siloed:
 The repository contains the public-facing platform, an interactive household reflection experience and an initial research library.
 
 ```text
+docs/
+├── overview.md
+├── eight-domains.md
+├── theory-of-change.md
+├── glossary.md
+├── research-methodology.md
+└── ethics-and-data-governance.md
+
 research/
 ├── papers/                       # Eight working-paper drafts
 └── evidence-briefs/              # Evidence syntheses and source notes
@@ -155,6 +163,8 @@ The [docs/](docs/) directory contains the platform's shared orientation and refe
 - [The eight research domains](docs/eight-domains.md) — the research architecture and how its domains connect.
 - [Theory of change](docs/theory-of-change.md) — proposed pathways, assumptions, risks and learning questions.
 - [Glossary](docs/glossary.md) — working definitions for key concepts and terms.
+- [Research methodology](docs/research-methodology.md) — study design, sampling, analysis, reporting and research-integrity standards.
+- [Ethics and data governance](docs/ethics-and-data-governance.md) — participant protections, consent, risk review, data lifecycle and accountability.
 
 These documents complement the research papers and evidence briefs. They clarify the Platform's shared concepts; they do not replace the evidence standards or validation requirements described in the Research Programme.
 
@@ -249,7 +259,7 @@ Use the six domains as a shared conversation starter—not as a ranking of house
 
 ### For Technologists
 
-Start with `src/routes/index.tsx`, `src/components/household-reflection.tsx` and `src/lib/household-reflection.ts`. The current reflection tool runs in client-side state only; it does not submit or persist household responses. Do not introduce collection of identifiable household data without an agreed governance and security design.
+Start with `src/routes/index.tsx`, `src/components/household-reflection.tsx` and `src/lib/household-reflection.ts`. The current reflection tool runs in client-side state only; it does not submit or persist household responses. Do not introduce collection of identifiable household data without an agreed governance and security design. See [Research Methodology](docs/research-methodology.md) and [Ethics and Data Governance](docs/ethics-and-data-governance.md) before adding any data collection or transmission.
 
 ## 🤝 Contributing
 
@@ -332,7 +342,7 @@ git push origin feature/your-contribution
 
 ## 🔐 Ethics & Data Sovereignty
 
-The Platform treats household data as **intimate and sovereign**. All work follows these principles:
+Read the [Ethics and Data Governance standard](docs/ethics-and-data-governance.md) for operational requirements, and the [Research Methodology standard](docs/research-methodology.md) for study design and reporting. The Platform treats household data as **intimate and sovereign**. All work follows these principles:
 
 ### Core Principles
 

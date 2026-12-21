@@ -190,6 +190,9 @@ export function evaluateActionCompletion(
     if (item.projectId !== project.id) {
       reasons.push(`Evidence '${item.title}' is not scoped to this project.`);
     }
+    if (item.reviewedByRole?.trim().toLowerCase() === action.accountableRole.trim().toLowerCase()) {
+      reasons.push("Delivery evidence was reviewed by the same role accountable for the action.");
+    }
     if (!evidenceIsReviewed(item)) {
       reasons.push(`Evidence '${item.title}' has not completed provenance review.`);
     }
@@ -319,6 +322,12 @@ export function evaluateOutcomeReview(input: {
     }
     if (item.projectId !== project.id) {
       reasons.push(`Evidence '${item.title}' is not scoped to this project.`);
+    }
+    if (
+      outcome.verificationEvidenceIds.includes(evidenceId) &&
+      item.reviewedByRole?.trim().toLowerCase() === review.reviewerRole.trim().toLowerCase()
+    ) {
+      reasons.push("The verification evidence was reviewed by the same role now recording the outcome review.");
     }
     if (!evidenceIsReviewed(item)) {
       reasons.push(`Evidence '${item.title}' has not completed provenance review.`);

@@ -218,9 +218,9 @@ export function FieldworkDeliveryStudio({
       accessBasis: evidenceDraft.accessBasis,
       permissionReference: evidenceDraft.permissionReference.trim(),
       finding: evidenceDraft.finding.trim(),
-      themeId: evidenceTargetKind === "theme" ? evidenceTargetId : undefined,
-      decisionBriefId: evidenceTargetKind === "brief" ? evidenceTargetId : undefined,
-      projectId: evidenceTargetKind === "project" ? evidenceTargetId : undefined,
+      ...(evidenceTargetKind === "theme" ? { themeId: evidenceTargetId } : {}),
+      ...(evidenceTargetKind === "brief" ? { decisionBriefId: evidenceTargetId } : {}),
+      ...(evidenceTargetKind === "project" ? { projectId: evidenceTargetId } : {}),
       reviewStatus: "draft",
     };
 

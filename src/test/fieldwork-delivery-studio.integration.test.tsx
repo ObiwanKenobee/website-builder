@@ -126,6 +126,13 @@ describe("fieldwork delivery workspace integration", () => {
     expect(screen.getByText(/Project created as a proposal/)).toBeTruthy();
     expect(screen.getByText("1 proposals")).toBeTruthy();
 
+    // A recorded external authorization reference is required before planning.
+    fireEvent.change(screen.getByLabelText(/External authorization reference/), {
+      target: { value: "AUTH-REF-WATER-001" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Record reference & mark planned" }));
+    expect(screen.getByText("planned")).toBeTruthy();
+
     // A project-scoped record is reviewed and attached to an accountable action.
     vi.setSystemTime(new Date("2027-01-11T10:00:00.000Z"));
     addEvidence(container, "Service-point repair record", "project", undefined, "2027-01-11");
@@ -137,12 +144,19 @@ describe("fieldwork delivery workspace integration", () => {
       optionValue(container, "delivery-action-evidence", "Service-point repair record"),
     );
     fireEvent.click(screen.getByRole("button", { name: "Add planned action" }));
+    fireEvent.click(screen.getByRole("button", { name: "Start" }));
     fireEvent.click(screen.getByRole("button", { name: "Mark complete with evidence" }));
     expect(screen.getByText(/Action marked complete with reviewed delivery evidence/)).toBeTruthy();
 
     // Project completion requires the recorded action to pass its evidence gate.
     fireEvent.click(screen.getByRole("button", { name: "Mark project complete" }));
     expect(screen.getByText(/Project marked complete after all recorded actions passed the evidence gate/)).toBeTruthy();
+
+    // A completed project is closed to new actions.
+    setField(container, "delivery-action-title", "Attempted late action");
+    setField(container, "delivery-action-owner", "Maintenance coordinator");
+    fireEvent.click(screen.getByRole("button", { name: "Add planned action" }));
+    expect(screen.getByText(/Completed projects are closed to new actions/)).toBeTruthy();
 
     // Separate project-scoped evidence records support the later outcome observation.
     vi.setSystemTime(new Date("2027-01-21T10:00:00.000Z"));

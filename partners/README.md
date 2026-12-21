@@ -141,7 +141,7 @@ Start with the [Nakuru County departments directory](https://www.nakuru.go.ke/co
 
 Confirm the provider responsible for each proposed site through WASREB and the provider before any research activity. A county or provider conversation is not permission to recruit participants, test water or alter services.
 
-**All 47 county governments are potential future institutional counterparts.** Use the [State Department for Devolution county directory](https://www.devolution.go.ke/county-information/) and the Council of Governors to identify the correct county contacts after the research question and expansion criteria are defined. Do not assume all counties are suitable for the same intervention or measurement design.
+**All 47 county governments are potential future institutional counterparts.** The official Government of Kenya and State Department for Devolution directories identify these counties (the KDSP directory lists them alphabetically): Baringo, Bomet, Bungoma, Busia, Elgeyo-Marakwet, Embu, Garissa, Homa Bay, Isiolo, Kajiado, Kakamega, Kericho, Kiambu, Kilifi, Kirinyaga, Kisii, Kisumu, Kitui, Kwale, Laikipia, Lamu, Machakos, Makueni, Mandera, Marsabit, Meru, Migori, Mombasa, Murang'a, Nairobi City, Nakuru, Nandi, Narok, Nyamira, Nyandarua, Nyeri, Samburu, Siaya, Taita-Taveta, Tana River, Tharaka-Nithi, Trans Nzoia, Turkana, Uasin Gishu, Vihiga, Wajir and West Pokot. See the [State Department for Devolution county directory](https://www.devolution.go.ke/county-information/) and [KDSP's list of 47 counties](https://kdsp.devolution.go.ke/counties) for county profiles and official website routes. Do not assume all counties are suitable for the same intervention or measurement design.
 
 ## 5. Civil society and women's organizations
 
@@ -162,7 +162,7 @@ Confirm the provider responsible for each proposed site through WASREB and the p
 | [Akili Dada](https://www.akilidada.org/) | P2 | African girls' and young women's leadership development | Intergenerational capability, leadership and inclusion |
 | [Amref Health Africa](https://amref.org/kenya/) | P2 | Community health systems and health-related development | Community health and household wellbeing |
 | [Kenya Red Cross Society](https://www.redcross.or.ke/) | P2 | Humanitarian response, resilience, community preparedness and recovery | Household vulnerability and resilience to shocks |
-| [ActionAid Kenya](https://kenya.actionaid.org/) | P2 | Rights-based development, women's rights and community mobilization | Social justice, gender and community accountability |
+| [ActionAid Kenya](https://actionaid-kenya.org/) | P2 | Rights-based development, women's rights and community mobilization | Social justice, gender and community accountability |
 | [CARE Kenya](https://www.care.org/our-work/where-we-work/kenya/) | P2 | Women's economic justice, poverty reduction, livelihoods and resilience | Women's economic agency and household livelihoods |
 | [KELIN](https://www.kelinkenya.org/) | P2 | Health and human-rights law, community rights and accountability | Rights safeguards for health-related research |
 
@@ -189,9 +189,9 @@ Start with pluralistic convening, not a single-faith partnership model.
 | [National Council of Churches of Kenya (NCCK)](https://ncck.org/) | P1 | Christian member network with work on livelihoods, climate resilience, governance, education and health |
 | [Kenya Conference of Catholic Bishops (KCCB)](https://kccb.or.ke/) | P1 | National Catholic coordinating body and pastoral/social-development structures |
 | [Supreme Council of Kenya Muslims (SUPKEM)](https://www.supkem.org/) | P1 | National umbrella body for Muslim organizations, societies, mosque committees and groups |
-| [Evangelical Alliance of Kenya (EAK)](https://eakenya.org/) | P2 | Evangelical church network and convening platform |
+| Evangelical Alliance of Kenya (EAK) | P2 | Evangelical church network and convening platform |
 | [Organization of African Instituted Churches (OAIC)](https://oaic.org/) | P2 | African instituted church network and community engagement |
-| [Hindu Council of Kenya](https://www.hinducouncilofkenya.org/) | P3 | Hindu community representation and pluralistic engagement |
+| Hindu Council of Kenya (HCK) — use a contact route independently verified through IRCK; its website could not be reliably verified during this review | P3 | Hindu community representation and pluralistic engagement |
 
 IRCK's constituent networks also include the Seventh-day Adventist Church, National Muslim Leaders Forum, Shia Ithnasharia Muslim Association and other faith bodies. Use IRCK to identify appropriate, locally accountable entry points rather than assuming a single office represents every congregation or community.
 
@@ -243,7 +243,7 @@ SASRA is a regulator, not an umbrella association for all chamas or cooperatives
 | Organization | Priority | Relevant contribution | Suggested workstream |
 |---|---:|---|---|
 | [Strathmore CIPIT](https://cipit.strathmore.edu/) | P1 | AI governance, data protection, digital rights, cyber policy and African technology law | AI and data-governance review |
-| [ACTS AI Institute / African Centre for Artificial Intelligence and Innovation](https://ai4d.acts-net.org/ai4d-africa/) | P1 | Responsible AI policy, research capacity, skills and support for African innovators | Public-interest AI research and institutional readiness |
+| [ACTS AI Institute (ACAII)](https://ai4d.acts-net.org/ai4d-africa/) | P1 | Responsible AI policy, research capacity, skills and support for African innovators | Public-interest AI research and institutional readiness |
 | [AI4D — Artificial Intelligence for Development](https://www.ai4d.ai/) | P1 | Responsible AI ecosystem, local research labs, policy research and development innovation across Africa and Asia | Research funding, lab collaboration and policy networks |
 | [AI Kenya](https://kenya.ai/) | P2 | East African AI and data-science community, learning, practitioners and cross-sector collaboration | Technical community and volunteer/research network |
 | [iHUB](https://ihub.co.ke/) | P2 | African innovation ecosystem, startup support and technology-and-society programmes | Product design, prototyping and ecosystem connections |

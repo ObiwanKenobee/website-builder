@@ -75,11 +75,11 @@ function Index() {
           </a>
 
           <nav className="site-nav" aria-label="Main navigation">
-            <a href="#framework">The framework</a>
-            <a href="#approach">Our approach</a>
+            <a href="#framework">Framework</a>
+            <a href="#approach">Approach</a>
             <a href="#workspace">Workspace</a>
-            <a href="#community-studio">Community studio</a>
-            <a href="#reflection">Reflection tool</a>
+            <a href="#community-studio">Community</a>
+            <a href="#reflection">Reflection</a>
           </nav>
 
           <a className="button button--small button--outline-light" href="#participate">

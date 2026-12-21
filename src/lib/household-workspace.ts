@@ -56,6 +56,7 @@ export interface PriorityEntry {
   firstStep: string;
   steward: PrioritySteward;
   stage: PriorityStage;
+  evidenceIds: string[];
 }
 
 export interface HouseholdWorkspaceData {
@@ -112,6 +113,7 @@ export function createPriorityFromSource(
     firstStep: "",
     steward: "shared",
     stage: "proposed",
+    evidenceIds: [],
   };
 }
 

@@ -97,6 +97,8 @@ For editorial standards, see the [Research Programme](../research/README.md).
 | [Eight domains](eight-domains.md) | Defines the research architecture and its boundaries |
 | [Theory of change](theory-of-change.md) | Describes the proposed pathway from research to contribution and learning |
 | [Glossary](glossary.md) | Establishes shared meanings for recurring terms |
+| [Research methodology](research-methodology.md) | Defines minimum standards for study design, analysis and reporting |
+| [Ethics and data governance](ethics-and-data-governance.md) | Sets participant protections, approval gates and data-handling requirements |
 | [Research papers](../research/papers/) | Eight connected conceptual and evidence-synthesis working papers |
 | [Evidence briefs](../research/evidence-briefs/) | Focused readings of selected evidence and policy sources |
 | [Research programme guide](../research/README.md) | Explains research standards, paper status and the research cycle |

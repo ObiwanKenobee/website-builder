@@ -377,19 +377,13 @@ The data-sovereignty principles in this README are a starting point; operational
 
 ## 🌐 Partners
 
-### Partner Categories
+The Platform maintains a researched, Kenya-first **[Stakeholder and Partnership Landscape](partners/README.md)** covering universities and research institutes, national and local governments, civil society and women's organizations, faith institutions, community groups and savings networks, public-interest technology and AI labs, and development partners and funders.
 
-- 🎓 Universities and research institutes
-- 🏛️ National and local governments
-- 🤲 Civil society and women's organizations
-- 🕊️ Faith-based organizations
-- 🏘️ Community groups and stokvels
-- 💻 Technology designers and public-interest AI labs
-- 🌍 Development partners and funders
+The directory distinguishes research, policy, community governance, implementation, technology, oversight and funding roles. It is a prospect map—not a list of existing partners, endorsements or funding commitments. Community-level groups must be identified through locally governed introductions and consent-based mapping.
 
 ### Become a Partner
 
-Open an issue with the label `partnership` or contact the Secretariat.
+Read the [partnership landscape](partners/README.md), then open an issue with the label `partnership` or contact the Secretariat.
 
 ---
 

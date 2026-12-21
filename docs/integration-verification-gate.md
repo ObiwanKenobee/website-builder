@@ -91,7 +91,19 @@ A recorded endorsement is not a verified mandate or authorization. A review stat
 
 Do not enter personal names, exact household locations, identifiers, account details or sensitive participant data. Do not use this prototype to determine eligibility for essential services or allocate aid.
 
-## 6. Merge decision
+## 6. Branch synchronization check
+
+Before every verification or merge decision:
+
+1. Compare the feature head against its target base branch.
+2. Require the feature branch to be **zero commits behind** the target.
+3. If the target advanced, merge its current head into the feature branch while preserving both trees and reviewing overlapping files.
+4. Re-run the comparison after synchronization; do not rely only on a cached PR mergeability value.
+5. Record the exact feature SHA and target SHA used for the verification run.
+
+A branch can be mergeable while already behind a moving target. The comparison and commit SHAs are the release evidence.
+
+## 7. Merge decision
 
 Keep this change as a draft until:
 

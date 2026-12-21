@@ -20,6 +20,7 @@
 - [Repository Structure](#-repository-structure)
 - [Platform Documentation](#-platform-documentation)
 - [Research Programme](#-research-programme)
+- [Community of Practice](#-community-of-practice)
 - [The Regenerative Household Flourishing Framework](#-the-regenerative-household-flourishing-framework)
 - [Roadmap](#-roadmap)
 - [Getting Started](#-getting-started)
@@ -126,7 +127,7 @@ The Platform connects eight domains that are usually siloed:
 
 ## 📁 Repository Structure
 
-The repository contains the public-facing platform, an interactive household reflection experience and an initial research library.
+The repository contains the public-facing platform, an interactive household reflection experience, an initial research library, governance materials and a proposed community-of-practice programme.
 
 ```text
 docs/
@@ -160,6 +161,18 @@ research/
 ├── protocols/                    # Study protocols and approval status
 └── instruments/                  # Blank research instruments and field guides
 
+community/
+├── README.md                     # Community-of-practice purpose, principles and status
+├── fellowships/
+│   ├── README.md                 # Fellowship pathways, selection and support standards
+│   └── fellowship-call-template.md # Controlled template for a future approved call
+├── events/
+│   ├── README.md                 # Event formats, participation and safeguarding
+│   └── event-brief-template.md   # Planning and approval template for events
+└── learning-network/
+    ├── README.md                 # Peer learning, thematic circles and network safeguards
+    └── practice-circle-charter-template.md # Charter template for a co-designed circle
+
 src/
 ├── components/
 │   ├── household-reflection.tsx
@@ -191,6 +204,7 @@ The [docs/](docs/) directory contains the platform's shared orientation and refe
 - [AI case studies](ai-design/case-studies/) — illustrative design exercises and a reusable case-study template.
 - [Governance charters](governance/) — proposed Steering Committee, Community Advisory Board, ethics protocols and data-sovereignty rules. These documents are drafts for review, not evidence that bodies have been constituted.
 - [Governance establishment package](governance/README.md) — consultation, nomination, adoption and meeting templates for moving from draft policies to legitimate governance.
+- [Community of practice](community/README.md) — the proposed fellowship, event and learning-network programme, with status and establishment safeguards.
 
 These documents complement the research papers and evidence briefs. They clarify the Platform's shared concepts; they do not replace the evidence standards or validation requirements described in the Research Programme.
 
@@ -199,6 +213,12 @@ These documents complement the research papers and evidence briefs. They clarify
 ## 🔬 Research Programme
 
 Start with [`research/README.md`](research/README.md) for the research series, evidence standards and editorial principles. The [protocol directory](research/protocols/) contains proposed study designs and their approval status; the first is a Nakuru County household water-security concept protocol, not an authorization to begin fieldwork. The [instrument register](research/instruments/) contains six review-draft field tools mapped to that protocol; none is approved for participant use yet. The eight papers are in [`research/papers/`](research/papers/), with concise evidence syntheses in [`research/evidence-briefs/`](research/evidence-briefs/). Browse the collection through the platform's [Research Library](https://atlas-home-woad.vercel.app/research) after the feature branch is deployed.
+
+## 🤝 Community of Practice
+
+The [`community/`](community/README.md) directory defines a proposed community-of-practice programme with three connected pillars: [fellowships](community/fellowships/README.md), [events and convenings](community/events/README.md), and a [peer learning network](community/learning-network/README.md). The programme is intended to connect community knowledge, research, policy and practice through reciprocal learning—not to create a central body that claims to represent communities.
+
+The directory also contains a [fellowship call template](community/fellowships/fellowship-call-template.md), an [event brief template](community/events/event-brief-template.md) and a [practice-circle charter template](community/learning-network/practice-circle-charter-template.md). These are planning resources only. No fellowship cohort, event or network membership is currently open or established. Public invitations must wait until a responsible host, resources, selection or participation rules, safeguarding, privacy and relevant governance and ethics approvals are in place.
 
 ## 📊 The Regenerative Household Flourishing Framework
 

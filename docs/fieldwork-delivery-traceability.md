@@ -50,11 +50,18 @@ The generated project copies the decision reference, selected option, next step,
 
 The brief's “endorsed” status is a facilitator-entered label. This prototype does not collect, verify or enforce a community mandate, statutory authority, institutional authorization, representative participation or consent. Project creation is not a spending approval, procurement instruction, service eligibility decision or permission to begin work. The project must pass the governance and authorization process that applies in its real context.
 
+Before delivery actions can be recorded, a facilitator must enter a **non-identifying reference** to the external authorization process. The proposal then moves to **planned** status. This is a record of a reference supplied by a facilitator; the prototype does not authenticate the issuing authority, validate the mandate, confirm the reference, or grant permission to spend or begin work. The applicable approval must already have been obtained outside this prototype.
+
+A planned project moves to **active** when an action is explicitly started. An action can be marked complete only while its project is active and only with reviewed, project-scoped delivery evidence. A project can be marked completed only from active status after every recorded action passes that evidence gate. Completed projects are closed to new actions; material changes require a separately governed proposal.
+
 ## 4. Actions and delivery records
 
 Each project action has a title, description, accountable role, due date, status and delivery-evidence references.
 
+An action can be recorded only after the project has moved from proposed to planned using a facilitator-entered external authorization reference. The project must then be active before action completion can be recorded.
+
 An action can be marked complete only when:
+- its project is active;
 - it has a clear title and accountable role;
 - at least one linked delivery evidence record exists;
 - the evidence is linked to that project; and
@@ -82,6 +89,7 @@ An outcome observation records:
 The application does not calculate a winner, automatically grade performance, aggregate a composite impact score or infer causation. A change in a measure after a project begins does not by itself establish that the project produced the change. Contextual factors and rival explanations must be recorded.
 
 A human review can be recorded only when the following are present:
+- the project is active or completed;
 - a valid baseline and a later observation date;
 - finite baseline and observed values;
 - a defined indicator and unit;
@@ -127,4 +135,7 @@ The core model should demonstrate that:
 7. source and verification evidence must be separate and project-scoped;
 8. both evidence records must have complete provenance review;
 9. the reviewing role must differ from the project's steward role;
-10. a human review record does not create a causal claim or impact score.
+10. a human review record does not create a causal claim or impact score;
+11. a proposed project cannot record delivery actions without a recorded external authorization reference;
+12. a delivery action cannot be marked complete before its project is active;
+13. a completed project cannot accept additional actions.

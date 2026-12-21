@@ -18,6 +18,7 @@
 - [The Eight Domains](#-the-eight-domains)
 - [Vision, Mission & Objectives](#-vision-mission--objectives)
 - [Repository Structure](#-repository-structure)
+- [Platform Documentation](#-platform-documentation)
 - [Research Programme](#-research-programme)
 - [The Regenerative Household Flourishing Framework](#-the-regenerative-household-flourishing-framework)
 - [Roadmap](#-roadmap)
@@ -145,6 +146,19 @@ src/
 ```
 
 The repository now includes eight Version 0.1 working-paper drafts and two evidence briefs under `research/`. These are programme working documents, not peer-reviewed publications or empirical findings from an RHP field pilot. They identify concepts, selected literature, propositions and methods for future validation with researchers and participating communities.
+
+## 📚 Platform Documentation
+
+The [docs/](docs/) directory contains the platform's shared orientation and reference documents:
+
+- [Platform overview](docs/overview.md) — purpose, scope, principles and repository guide.
+- [The eight research domains](docs/eight-domains.md) — the research architecture and how its domains connect.
+- [Theory of change](docs/theory-of-change.md) — proposed pathways, assumptions, risks and learning questions.
+- [Glossary](docs/glossary.md) — working definitions for key concepts and terms.
+
+These documents complement the research papers and evidence briefs. They clarify the Platform's shared concepts; they do not replace the evidence standards or validation requirements described in the Research Programme.
+
+---
 
 ## 🔬 Research Programme
 

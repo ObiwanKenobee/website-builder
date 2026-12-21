@@ -7,6 +7,7 @@ import {
   evaluateActionCompletion,
   evaluateProjectCompletion,
   recordHumanOutcomeReview,
+  recordProjectPlanningAuthorization,
   reviewEvidenceMetadata,
   type DeliveryAction,
   type DeliveryProject,
@@ -134,6 +135,7 @@ export function FieldworkDeliveryStudio({
   const [projects, setProjects] = useState<DeliveryProject[]>([]);
   const [outcomes, setOutcomes] = useState<OutcomeRecord[]>([]);
   const [feedback, setFeedback] = useState("");
+  const [planningAuthorizationReferences, setPlanningAuthorizationReferences] = useState<Record<string, string>>({});
 
   const [evidenceTargetKind, setEvidenceTargetKind] = useState<EvidenceTargetKind>("theme");
   const [evidenceTargetId, setEvidenceTargetId] = useState("");
@@ -272,10 +274,32 @@ export function FieldworkDeliveryStudio({
     setFeedback("Project created as a proposal. A facilitator-entered endorsement is not proof of a valid mandate or approval to spend resources.");
   };
 
+  const planProject = (project: DeliveryProject) => {
+    const result = recordProjectPlanningAuthorization({
+      project,
+      authorizationReference: planningAuthorizationReferences[project.id] ?? "",
+    });
+    if (!result.allowed || !result.project) {
+      setFeedback(result.reasons.join(" "));
+      return;
+    }
+    setProjects((current) => current.map((item) => item.id === project.id ? result.project! : item));
+    setPlanningAuthorizationReferences((current) => ({ ...current, [project.id]: "" }));
+    setFeedback("An external authorization reference was recorded and the project moved to planned status. The reference is facilitator-entered and is not authenticated or verified by this prototype.");
+  };
+
   const addAction = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!selectedProject) {
       setFeedback("Choose a project before adding an action.");
+      return;
+    }
+    if (selectedProject.status === "completed") {
+      setFeedback("Completed projects are closed to new actions. Record a governed amendment as a separate proposal.");
+      return;
+    }
+    if (selectedProject.status !== "planned" && selectedProject.status !== "active") {
+      setFeedback("A project must have a recorded external authorization reference and be in planned or active status before actions can be recorded.");
       return;
     }
     const action: DeliveryAction = {
@@ -302,6 +326,10 @@ export function FieldworkDeliveryStudio({
 
   const updateAction = (project: DeliveryProject, action: DeliveryAction, nextStatus: DeliveryAction["status"]) => {
     if (nextStatus === "completed") {
+      if (project.status !== "active") {
+        setFeedback("An action can be marked complete only after its externally authorized project has entered active status.");
+        return;
+      }
       const check = evaluateActionCompletion(action, project, evidence);
       if (!check.allowed) {
         setFeedback(check.reasons.join(" "));
@@ -513,7 +541,31 @@ export function FieldworkDeliveryStudio({
                 <span><strong>{project.title}</strong><StatusLabel value={project.status} /></span>
                 <small>{project.objective}</small>
                 <small>{project.actions.length} actions · {project.sourceEvidenceIds.length} originating evidence items</small>
+                {project.planningAuthorizationReference && <small>Recorded external authorization reference: {project.planningAuthorizationReference}</small>}
               </button>
+              {project.status === "proposed" && (
+                <form
+                  className="delivery-review-form"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    planProject(project);
+                  }}
+                >
+                  <Field
+                    id={`delivery-project-authorization-${project.id}`}
+                    label="External authorization reference (non-identifying; not independently verified)"
+                    value={planningAuthorizationReferences[project.id] ?? ""}
+                    onChange={(authorizationReference) =>
+                      setPlanningAuthorizationReferences((current) => ({
+                        ...current,
+                        [project.id]: authorizationReference,
+                      }))
+                    }
+                    required
+                  />
+                  <button type="submit" className="delivery-text-button">Record reference & mark planned</button>
+                </form>
+              )}
               {project.status !== "completed" && (
                 <div className="delivery-project__actions">
                   <button type="button" className="delivery-text-button" onClick={() => markProjectCompleted(project)}>Mark project complete</button>

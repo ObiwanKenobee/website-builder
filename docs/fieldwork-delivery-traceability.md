@@ -62,6 +62,7 @@ An action can be recorded only after the project has moved from proposed to plan
 
 An action can be marked complete only when:
 - its project is active;
+- it has been explicitly started and is in progress;
 - it has a clear title and accountable role;
 - at least one linked delivery evidence record exists;
 - the evidence is linked to that project; and

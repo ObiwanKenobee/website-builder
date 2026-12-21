@@ -5,6 +5,7 @@ import type { CommunityDecisionBrief } from "@/lib/community-intelligence";
 import {
   createProjectFromBrief,
   evaluateActionCompletion,
+  evaluateProjectCompletion,
   recordHumanOutcomeReview,
   reviewEvidenceMetadata,
   type DeliveryAction,
@@ -184,6 +185,8 @@ export function FieldworkDeliveryStudio({
     [evidence, selectedProjectId],
   );
   const reviewedProjectEvidence = projectEvidence.filter((item) => item.reviewStatus === "reviewed");
+  const outcomeProjectEvidence = evidence.filter((item) => item.projectId === outcomeDraft.projectId);
+  const outcomeReviewedEvidence = outcomeProjectEvidence.filter((item) => item.reviewStatus === "reviewed");
   const evidenceTargets = evidenceTargetKind === "brief"
     ? briefs.map((brief) => ({ value: brief.id, label: brief.decisionQuestion }))
     : projects.map((project) => ({ value: project.id, label: project.title }));
@@ -301,11 +304,27 @@ export function FieldworkDeliveryStudio({
       }
     }
     setProjects((current) => current.map((item) => item.id === project.id
-      ? { ...item, actions: item.actions.map((entry) => entry.id === action.id ? { ...entry, status: nextStatus } : entry) }
+      ? {
+          ...item,
+          status: nextStatus === "in-progress" ? "active" : nextStatus === "blocked" ? "blocked" : item.status,
+          actions: item.actions.map((entry) => entry.id === action.id ? { ...entry, status: nextStatus } : entry),
+        }
       : item));
     setFeedback(nextStatus === "completed"
       ? "Action marked complete with reviewed delivery evidence. This is a record of the entered evidence, not an independent audit."
       : `Action status updated to ${nextStatus.replaceAll("-", " ")}.`);
+  };
+
+  const markProjectCompleted = (project: DeliveryProject) => {
+    const check = evaluateProjectCompletion(project, evidence);
+    if (!check.allowed) {
+      setFeedback(check.reasons.join(" "));
+      return;
+    }
+    setProjects((current) => current.map((item) => item.id === project.id
+      ? { ...item, status: "completed" }
+      : item));
+    setFeedback("Project marked complete after all recorded actions passed the evidence gate. This is a facilitator-entered lifecycle status, not an independent audit.");
   };
 
   const addOutcome = (event: FormEvent<HTMLFormElement>) => {
@@ -374,7 +393,7 @@ export function FieldworkDeliveryStudio({
     label: `${brief.decisionQuestion} (${brief.status})`,
   }));
   const evidenceOptions = reviewedProjectEvidence.map((item) => ({ value: item.id, label: item.title }));
-  const selectedEvidenceOptions = projectEvidence.map((item) => ({ value: item.id, label: `${item.title} — ${item.reviewStatus}` }));
+  const outcomeEvidenceOptions = outcomeReviewedEvidence.map((item) => ({ value: item.id, label: item.title }));
 
   return (
     <section className="delivery-section" aria-label="Fieldwork delivery and outcome traceability">
@@ -490,6 +509,11 @@ export function FieldworkDeliveryStudio({
                 <small>{project.objective}</small>
                 <small>{project.actions.length} actions · {project.sourceEvidenceIds.length} originating evidence items</small>
               </button>
+              {project.status !== "completed" && (
+                <div className="delivery-action__controls" style={{ padding: "0 15px 8px" }}>
+                  <button type="button" className="delivery-text-button" onClick={() => markProjectCompleted(project)}>Mark project complete</button>
+                </div>
+              )}
               {project.actions.map((action) => (
                 <div className="delivery-action" key={action.id}>
                   <div><strong>{action.title}</strong><StatusLabel value={action.status} /></div>
@@ -550,7 +574,7 @@ export function FieldworkDeliveryStudio({
             <Field id="delivery-outcome-observed-date" label="Observation date" type="date" value={outcomeDraft.observedAt} onChange={(observedAt) => setOutcomeDraft({ ...outcomeDraft, observedAt })} required />
           </div>
           <SelectField id="delivery-outcome-source-evidence" label="Evidence supporting observation" value={outcomeDraft.sourceEvidenceId} onChange={(sourceEvidenceId) => setOutcomeDraft({ ...outcomeDraft, sourceEvidenceId })} options={[{ value: "", label: "Choose evidence" }, ...evidenceOptions]} required />
-          <SelectField id="delivery-outcome-verification-evidence" label="Separate verification evidence" value={outcomeDraft.verificationEvidenceId} onChange={(verificationEvidenceId) => setOutcomeDraft({ ...outcomeDraft, verificationEvidenceId })} options={[{ value: "", label: "Choose separate evidence" }, ...evidenceOptions.filter((item) => item.value !== outcomeDraft.sourceEvidenceId)]} required />
+          <SelectField id="delivery-outcome-verification-evidence" label="Separate verification evidence" value={outcomeDraft.verificationEvidenceId} onChange={(verificationEvidenceId) => setOutcomeDraft({ ...outcomeDraft, verificationEvidenceId })} options={[{ value: "", label: "Choose separate evidence" }, ...outcomeEvidenceOptions.filter((item) => item.value !== outcomeDraft.sourceEvidenceId)]} required />
           <TextAreaField id="delivery-outcome-interpretation" label="Interpretation and limits" value={outcomeDraft.interpretation} onChange={(interpretation) => setOutcomeDraft({ ...outcomeDraft, interpretation })} placeholder="Describe what the recorded change may mean, without claiming causation." required />
           <TextAreaField id="delivery-outcome-context" label="Other contextual factors" value={outcomeDraft.contextualFactors} onChange={(contextualFactors) => setOutcomeDraft({ ...outcomeDraft, contextualFactors })} placeholder="What else could explain or influence the observed change?" required />
           <button className="community-submit" type="submit">Add unreviewed outcome <Plus size={15} /></button>

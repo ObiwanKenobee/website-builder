@@ -137,7 +137,9 @@ docs/
 
 research/
 ├── papers/                       # Eight working-paper drafts
-└── evidence-briefs/              # Evidence syntheses and source notes
+├── evidence-briefs/              # Evidence syntheses and source notes
+├── literature-review/            # Literature and evidence matrices
+└── methods/                      # Research protocol blueprints
 
 src/
 ├── components/
@@ -153,7 +155,7 @@ src/
 └── styles.css
 ```
 
-The repository now includes eight Version 0.1 working-paper drafts and two evidence briefs under `research/`. These are programme working documents, not peer-reviewed publications or empirical findings from an RHP field pilot. They identify concepts, selected literature, propositions and methods for future validation with researchers and participating communities.
+The repository includes eight working papers, two evidence briefs and an expanding set of research resources under `research/`. Paper 01, *The Household as Infrastructure*, has been expanded to Version 0.2 with a bounded concept, theoretical foundations, a layered systems model, testable propositions, a measurement architecture and a proposed empirical design. It is accompanied by a source matrix and a pilot protocol blueprint. These are programme working documents, not peer-reviewed publications or approved field protocols.
 
 ## 📚 Platform Documentation
 
@@ -172,7 +174,7 @@ These documents complement the research papers and evidence briefs. They clarify
 
 ## 🔬 Research Programme
 
-Start with [`research/README.md`](research/README.md) for the research series, evidence standards and editorial principles. The eight papers are in [`research/papers/`](research/papers/), with concise evidence syntheses in [`research/evidence-briefs/`](research/evidence-briefs/). Browse the collection through the platform's [Research Library](https://atlas-home-woad.vercel.app/research) after the feature branch is deployed.
+Start with [`research/README.md`](research/README.md) for the research series, evidence standards and editorial principles. Browse the papers in [`research/papers/`](research/papers/), evidence syntheses in [`research/evidence-briefs/`](research/evidence-briefs/), source reviews in [`research/literature-review/`](research/literature-review/) and method blueprints in [`research/methods/`](research/methods/). Paper 01 is the expanded conceptual foundation for the series. Browse the collection through the platform's [Research Library](https://atlas-home-woad.vercel.app/research) after the feature branch is deployed.
 
 ## 📊 The Regenerative Household Flourishing Framework
 

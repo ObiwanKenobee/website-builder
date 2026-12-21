@@ -323,7 +323,7 @@ A decision brief is a structured record, not proof of consent, democratic legiti
 
 ## 🧭 Fieldwork Delivery & Outcome Traceability
 
-The third fieldwork layer connects reviewed evidence to decision briefs, proposed projects, accountable actions and human-reviewed outcome records. It keeps a defined baseline separate from observed values, records evidence and contextual factors, and does not calculate composite impact scores or infer causation.
+The third fieldwork layer connects reviewed evidence—registered against a community theme, decision brief or project—to proposed projects, accountable actions and human-reviewed outcome records. It keeps a defined baseline separate from observed values, records evidence and contextual factors, and does not calculate composite impact scores or infer causation.
 
 See the [Fieldwork Delivery & Outcome Traceability specification](docs/fieldwork-delivery-traceability.md) for the workflow and release requirements.
 

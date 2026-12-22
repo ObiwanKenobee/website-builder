@@ -105,7 +105,7 @@ describe("community intelligence model", () => {
     expect(brief.selectedOptionId).toBe("");
     expect(brief.selectedOptionTitle).toContain("deliberation remains open");
     expect(brief.optionsConsidered).toHaveLength(1);
-    expect(brief.optionsConsidered[0].tradeoffs.ecology).toBe("unknown");
+    expect(brief.optionsConsidered[0]?.tradeoffs.ecology).toBe("unknown");
     expect(brief).toHaveProperty("unresolvedIssues");
   });
 });

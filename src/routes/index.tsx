@@ -11,7 +11,7 @@ import {
   Droplets,
   type LucideIcon,
 } from "lucide-react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { HouseholdReflection } from "@/components/household-reflection";
 import { HouseholdWorkspace } from "@/components/household-workspace";
@@ -85,9 +85,9 @@ function Index() {
             <a href="/research">Research library</a>
           </nav>
 
-          <a className="button button--small button--outline-light" href="#participate">
-            Join the work <ArrowUpRight size={15} />
-          </a>
+          <Link className="button button--small button--outline-light" to="/research/">
+            Explore research <ArrowUpRight size={15} />
+          </Link>
         </div>
       </header>
 
@@ -105,9 +105,9 @@ function Index() {
               opportunity meet. We work to make that system visible, supported and regenerative.
             </p>
             <div className="hero__actions">
-              <a className="button button--gold" href="#framework">
-                Explore the framework <ArrowRight size={17} />
-              </a>
+              <Link className="button button--gold" to="/research/">
+                Explore the research <ArrowRight size={17} />
+              </Link>
               <a className="button button--text-light" href="#reflection">
                 Begin a reflection <span aria-hidden="true">↗</span>
               </a>

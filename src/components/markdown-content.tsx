@@ -64,10 +64,13 @@ function parseMarkdown(source: string): MarkdownBlock[] {
     const heading = /^(#{2,4})\s+(.+)$/.exec(line);
     if (heading) {
       flushAll();
+      const headingLevel = heading[1];
+      const headingText = heading[2];
+      if (!headingLevel || !headingText) continue;
       blocks.push({
         type: "heading",
-        level: Math.min(4, heading[1].length) as 2 | 3 | 4,
-        text: heading[2],
+        level: Math.min(4, headingLevel.length) as 2 | 3 | 4,
+        text: headingText,
       });
       continue;
     }

@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent, type LucideIcon, type ReactNode } from "react";
+import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Boxes,
@@ -16,6 +16,7 @@ import {
   Trash2,
   UsersRound,
   Droplets,
+  type LucideIcon,
 } from "lucide-react";
 
 import {

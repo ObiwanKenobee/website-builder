@@ -1,72 +1,73 @@
 # Financial Model — RHP
 
-**Model version:** 0.1 · **Prepared:** 22 December 2026 · **Currency:** KES  
+**Model version:** 0.2  
+**Prepared:** 22 December 2026  
+**Currency:** Kenyan shillings (KES)  
 **Classification:** Internal planning model; illustrative assumptions only.
 
 ## Workbook
 
-The editable workbook is supplied separately as `RHP_Three_Year_Financial_Model_v0.1.xlsx`. It contains:
+The editable workbook is supplied separately as `RHP_Financial_Sustainability_Model_v0.2.xlsx`. It contains eleven sheets:
 
-- **Executive Summary** — three-year KPIs, break-even revenue, capital requirement, and visual trend.
-- **Assumptions** — editable scenario, revenue drivers, direct cost ratios, fixed operating costs and hosted-service readiness gate.
-- **Unit Economics** — indicative cost floors for research and implementation engagements plus a sponsor-funded community cohort budget.
-- **3Y Projection** — formula-driven revenue, direct delivery costs, contribution, operating result and capital investment.
-- **Cash Flow** — simplified annual collection lag, outflows, closing cash and runway.
-- **Scenario Analysis** — low, base and stretch sensitivity.
-- **Read Me** — model boundaries and instructions.
+- **Executive Summary** — three-year KPIs, break-even, reserve and funding requirement.
+- **Assumptions** — editable scenario, revenue drivers, direct cost ratios and fixed operating costs.
+- **Unit Economics** — underlying research, implementation and sponsored cohort cost assumptions.
+- **3Y Projection** — revenue, delivery costs, contribution and operating result.
+- **Cash Flow** — original annual cash bridge retained for comparison.
+- **Scenario Analysis** — low/base/stretch sensitivity.
+- **Read Me** — original model notes.
+- **Monthly Cash Flow** — 36-month collection timing, unfunded cash, reserve, hypothetical financing draws and receivables.
+- **Pipeline** — blank opportunity register with editable stage probabilities.
+- **Pricing Methodology** — cost-plus floor builder linked to Unit Economics.
+- **Sustainability Path** — proposed targets and eligible-surplus cross-subsidy allocations.
 
-The CSV files in this directory are the human-readable companion inputs and cost assumptions. Update them when assumptions change.
+## Current illustrative base case
 
-## Base-case output — not a forecast
+| Metric | Output |
+|---|---:|
+| Year 1 revenue | KES 3,300,000 |
+| Year 2 revenue | KES 6,800,000 |
+| Year 3 revenue | KES 10,900,000 |
+| Year 3 operating result | (KES 330,000) |
+| Year 3 break-even revenue | About KES 11.88 million |
+| Year 3 break-even revenue gap | About KES 977,446 |
+| 36-month hypothetical financing draws to preserve 3-month reserve | About KES 4.302 million |
+| Month 36 reserve target | KES 1,002,500 |
+| Month 36 unfunded cash balance | About (KES 3.300 million) |
+| Month 36 receivables | About KES 499,583 |
+| Probability-weighted pipeline | KES 0 until verified opportunities are entered |
+| Current eligible cross-subsidy pool | KES 0 |
 
-| KES | Year 1 | Year 2 | Year 3 |
-|---|---:|---:|---:|
-| Revenue | 3,300,000 | 6,800,000 | 10,900,000 |
-| Gross contribution | 990,000 | 2,190,000 | 3,680,000 |
-| Operating result | (960,000) | (760,000) | (330,000) |
-| Closing cash, opening at zero | (1,605,000) | (3,140,000) | (4,435,000) |
+The monthly model assumes 60% collection in the month of revenue recognition, 25% in the following month and 15% two months later. Revenue is evenly distributed across each year; costs are paid in the month incurred. These are placeholders, not contractual terms.
 
-Under this editable planning case, Year 3 break-even revenue is approximately **KES 11.88 million**, compared with modeled revenue of KES 10.90 million. The revenue shortfall at the modeled contribution margin is approximately **KES 977,446**.
+The monthly financing amount is a calculated liquidity requirement, not secured capital or a fundraising target. The annual cash-flow sheet uses a different collection convention and is retained as a comparison. Use the monthly sheet as the working-capital view until contract-specific terms are available.
 
-The simplified annual cash model indicates a cumulative external cash requirement of **KES 4.435 million**. An illustrative three-month Year 3 fixed-cost reserve is **KES 1.0025 million**, producing a combined capital-and-reserve indicator of **KES 5.4375 million**.
+## Indicative unit-cost floors
 
-These are spreadsheet outputs from editable placeholders, not actual results, fundraising targets, signed opportunities or cash commitments. Annual cash periods do not establish peak monthly working capital; a monthly cash model is required before financing decisions.
+- Scoped research engagement: KES 510,000.
+- Institutional implementation engagement: KES 870,000.
+- Sponsor-funded community learning cohort: KES 176,000.
 
-## Scenario analysis
+The first two are cost-plus planning floors, not market-tested rates or approved quotations. The cohort is never billed to participating households.
 
-| Scenario | Revenue multiplier | Year 1 operating result | Year 2 operating result | Year 3 operating result |
-|---|---:|---:|---:|---:|
-| Low | 0.65x | (1,306,500) | (1,526,500) | (1,618,000) |
-| Base | 1.00x | (960,000) | (760,000) | (330,000) |
-| Stretch | 1.35x | (613,500) | 6,500 | 958,000 |
+## Proposed cross-subsidy
 
-The stretch case holds fixed costs constant. It may therefore understate the staffing, contractor, governance, working-capital and systems capacity required to deliver greater volume.
+Eligible unrestricted surplus only, after obligations and the approved reserve:
+- 35% open research and public methods.
+- 30% community access and participation.
+- 20% digital commons and maintenance.
+- 15% operating reserve.
 
-## Indicative unit-cost outputs
-
-- Research partnership engagement: **KES 510,000** cost-plus floor.
-- Institutional implementation engagement: **KES 870,000** cost-plus floor.
-- Sponsor-funded community learning cohort: **KES 176,000** programme budget.
-
-The first two figures use editable costs and a target margin; they are not market-tested prices or quotations. The cohort amount is a programme funding requirement, never a fee payable by participating households.
-
-## Model logic
-
-- Revenue = grants/programme funding + research engagement budgets + implementation budgets + gated hosted-service income.
-- Gross contribution = revenue less direct delivery costs.
-- Operating result = gross contribution less fixed operating costs.
-- Cash receipts assume 85% collection in the current year and the prior year's 15% receivable in the following year.
-- Hosted-service revenue remains zero until the readiness switch is enabled.
-- Scenario multipliers scale revenue and related direct delivery costs while holding fixed costs constant for sensitivity comparison.
+The current base case has no eligible distributable surplus, so the workbook allocates zero. The percentages require formal adoption.
 
 ## Required updates before external use
 
-1. Replace all yellow inputs with actual payroll/contractor rates, partner quotations, field costs, technology costs and overhead.
-2. Replace engagement counts and grant targets with a qualified pipeline and probability-weighted conversion assumptions.
-3. Build a monthly cash model covering advance payments, milestones, delayed reimbursements, payables and restricted-fund balances.
-4. Confirm the legal contracting entity, signatory, tax, VAT, payroll and regulatory obligations.
-5. Validate accessibility, safeguarding, ethics and data-governance budgets with delivery partners.
-6. Re-estimate unit costs from completed engagements and distinguish reimbursable expenses from professional fees.
-7. Keep hosted-service revenue gated off until security, identity, tenant separation, persistence, backups, incident response, support and service terms are demonstrated.
+1. Replace placeholder rates and costs with actual payroll, supplier, partner and fieldwork evidence.
+2. Populate the pipeline with verified opportunities and calibrate probabilities from conversion history.
+3. Replace even revenue phasing and blended collections with signed contract milestones.
+4. Verify contracting authority, tax/VAT, finance controls and restricted-fund treatment.
+5. Review runway against unrestricted balances and monthly payables.
+6. Confirm service readiness before recurring software fees.
+7. Formally adopt cross-subsidy percentages and sustainability targets.
 
-**Decision rule:** This workbook is an internal scenario-planning and cost-discovery instrument. No figure should be published as a price or represented as an approved budget without review and authorization.
+**Decision rule:** Use this model for cost discovery and cash discipline. Do not publish numeric tariffs or represent modeled financing draws as a fundraising ask without validation and approval.

@@ -45,6 +45,7 @@ This register is an engineering control, not legal advice. Before distributing, 
 The repository already includes:
 
 - TanStack Start, TanStack Router, React 19, TypeScript and Vite.
+- TanStack Table v9.3.3 powers the RHFF indicator catalogue; Bun and `bun.lock` are the source of its installed version.
 - Radix UI primitives and existing table presentation components in `src/components/ui/table.tsx`.
 - React Hook Form and Zod for form state and validation.
 - Recharts for current dashboard visualizations.

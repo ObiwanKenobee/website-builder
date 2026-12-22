@@ -24,6 +24,8 @@ import {
   X,
 } from "lucide-react";
 
+import { RhffIndicatorTable } from "@/components/rhff-indicator-table";
+
 import "./rhff-measurement-engine.css";
 import {
   createEmptyAdaptationProfile,
@@ -669,73 +671,12 @@ export function RhffMeasurementEngine() {
               </label>
             </div>
 
-            <div className="rhff-indicator-list" aria-live="polite">
-              {filteredIndicators.length === 0 ? (
-                <div className="rhff-empty-note">
-                  No indicators match those filters. Try another term or domain.
-                </div>
-              ) : (
-                filteredIndicators.map((indicator) => {
-                  const selected = selectedIndicatorIds.includes(indicator.id);
-                  return (
-                    <article
-                      className={selected ? "rhff-indicator is-selected" : "rhff-indicator"}
-                      key={indicator.id}
-                    >
-                      <div className="rhff-indicator__main">
-                        <div className="rhff-indicator__meta">
-                          <span>{indicator.id}</span>
-                          <span>{indicator.measurementDomainId} · {indicator.measurementDomainName}</span>
-                          <span className="rhff-candidate-tag">
-                            {getIndicatorRoleLabel(indicator.role)}
-                          </span>
-                          <span className="rhff-candidate-tag">
-                            Research link {indicator.researchDomainId}
-                          </span>
-                        </div>
-                        <h4>{indicator.name}</h4>
-                        <p>{indicator.definition}</p>
-                        <details>
-                          <summary>Measurement notes</summary>
-                          <dl>
-                            <div><dt>Construct</dt><dd>{indicator.construct}</dd></div>
-                            <div><dt>Unit of analysis</dt><dd>{indicator.primaryUnit}</dd></div>
-                            <div><dt>Unit of measure</dt><dd>{indicator.unit}</dd></div>
-                            <div><dt>Reference period</dt><dd>{indicator.referencePeriod}</dd></div>
-                            <div><dt>Suggested method</dt><dd>{indicator.method}</dd></div>
-                            <div><dt>Privacy risk</dt><dd>{indicator.privacyRisk}</dd></div>
-                            <div><dt>Disaggregation</dt><dd>{indicator.disaggregationPriority}</dd></div>
-                            <div><dt>Aggregation status</dt><dd>{indicator.aggregationStatus.replaceAll("_", " ")}</dd></div>
-                            <div><dt>Interpretation</dt><dd>{indicator.interpretationNotes}</dd></div>
-                          </dl>
-                        </details>
-                      </div>
-                      <div className="rhff-indicator__actions">
-                        <button
-                          type="button"
-                          className="rhff-button rhff-button--quiet"
-                          onClick={() => selectForObservation(indicator.id)}
-                        >
-                          Record evidence
-                        </button>
-                        <button
-                          type="button"
-                          className={selected ? "rhff-icon-button is-selected" : "rhff-icon-button"}
-                          onClick={() => toggleIndicator(indicator.id)}
-                          aria-label={
-                            selected
-                              ? `Remove ${indicator.name} from module`
-                              : `Add ${indicator.name} to module`
-                          }
-                        >
-                          {selected ? <Check size={16} /> : <Plus size={16} />}
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })
-              )}
-            </div>
+            <RhffIndicatorTable
+              indicators={filteredIndicators}
+              selectedIndicatorIds={selectedIndicatorIds}
+              onToggleIndicator={toggleIndicator}
+              onSelectForObservation={selectForObservation}
+            />
             <p className="rhff-footnote">
               <Info size={14} />
               Indicator inclusion does not establish validity, comparability, a threshold or a right to collect data.

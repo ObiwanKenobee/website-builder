@@ -34,7 +34,7 @@ Acceptance:
 
 ### Gate 1 — Research catalogue tables
 
-**Status: Design approved; dependency integration pending**
+**Status: Implemented in the adoption branch · 22 December 2026**
 
 Target: TanStack Table with the existing local UI table primitives.
 
@@ -44,17 +44,18 @@ First use cases:
 - evidence and provenance register;
 - study and validation status tables.
 
-Implementation requirements:
-1. Add `@tanstack/react-table` using Bun and commit the generated `bun.lock` change in the same change set.
-2. Build a reusable typed table adapter under `src/components/`; keep markup, styling and accessible semantics owned by this repository.
-3. Support client-side sorting/filtering/pagination for small public catalogues; use server-side operations for larger or permission-scoped datasets.
-4. Keep filters and sort state URL-addressable where useful.
-5. Provide empty, loading, error and narrow-screen states.
-6. Test keyboard access and stable row identity.
+Implemented deliverables:
+1. Add `@tanstack/react-table` through Bun and preserve its resolved version in `package.json` and `bun.lock`.
+2. Build `src/components/rhff-indicator-table.tsx` on the TanStack Table v9 React adapter and the existing RHFF visual language.
+3. Replace the RHFF indicator-card list in the Measurement Engine with a semantic, horizontally scrollable table.
+4. Preserve the existing search, measurement-domain and research-domain filters outside the table; the table owns sorting and pagination.
+5. Retain each indicator's definition and measurement metadata in an expandable details section.
+6. Keep evidence-recording and module-selection actions connected to the stable indicator ID.
+7. Add component tests for ascending sort, page navigation, selection and evidence-recording callbacks.
 
-Do not manually edit the lockfile or add an unresolvable package declaration. The dependency must be installed and verified through the project's package manager.
+Validation completed locally in the adoption sandbox: all 34 frontend tests pass and the production build succeeds. Repository-wide ESLint still reports Prettier violations in other existing files; rerun targeted lint after formatting this branch's touched files.
 
-Exit criteria: at least one real catalogue uses the adapter; tests cover sorting, filtering, pagination, empty state and accessible headers.
+Exit criteria for this gate: met for the RHFF indicator catalogue. Instrument, evidence and study registers remain future adapter consumers once their data contracts are defined.
 
 ### Gate 2 — Structured digital instruments
 

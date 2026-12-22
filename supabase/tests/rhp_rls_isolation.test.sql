@@ -132,14 +132,17 @@ select throws_ok(
   'application fieldworker cannot read identity linkage'
 );
 
-select throws_ok(
-  $update public.rhp_study_memberships
-    set role = 'principal_investigator'
-    where tenant_id = 'aaaaaaaa-0000-4000-8000-000000000001'
-      and study_id = 'aaaaaaaa-1000-4000-8000-000000000001'
-      and user_id = auth.uid()$,
-  '42501',
-  null,
+select results_eq(
+  $with attempted as (
+      update public.rhp_study_memberships
+      set role = 'principal_investigator'
+      where tenant_id = 'aaaaaaaa-0000-4000-8000-000000000001'
+        and study_id = 'aaaaaaaa-1000-4000-8000-000000000001'
+        and user_id = auth.uid()
+      returning 1
+    )
+    select count(*)::bigint from attempted$,
+  array[0::bigint],
   'fieldworker cannot elevate own study role'
 );
 

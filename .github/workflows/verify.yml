@@ -16,9 +16,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  runner-probe:
+    name: Confirm hosted runner allocation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Report runner assignment
+        run: |
+          echo "Runner dispatch reached a hosted runner."
+          echo "Runner name: ${RUNNER_NAME}"
+          echo "Runner OS: ${RUNNER_OS}"
+
   quality:
-    name: Install, test, lint and build
+    name: Typecheck, test, lint and build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -31,7 +43,10 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Run tests
+      - name: TypeScript check
+        run: bun run typecheck
+
+      - name: Run application tests
         run: bun run test
 
       - name: Lint
@@ -39,3 +54,19 @@ jobs:
 
       - name: Build for production
         run: bun run build
+
+  research-analysis:
+    name: Test reproducible RHFF analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run standard-library analysis tests
+        run: python -m unittest discover -s research/analysis/tests -p "test_*.py" -v

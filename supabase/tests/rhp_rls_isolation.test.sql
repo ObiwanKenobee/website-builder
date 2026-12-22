@@ -126,14 +126,14 @@ select throws_ok(
 );
 
 select throws_ok(
-  $select * from rhp_private.rhp_identity_linkage$,
+  $query$select * from rhp_private.rhp_identity_linkage$query$,
   '42501',
   null,
   'application fieldworker cannot read identity linkage'
 );
 
 select results_eq(
-  $with attempted as (
+  $query$with attempted as (
       update public.rhp_study_memberships
       set role = 'principal_investigator'
       where tenant_id = 'aaaaaaaa-0000-4000-8000-000000000001'
@@ -141,7 +141,7 @@ select results_eq(
         and user_id = auth.uid()
       returning 1
     )
-    select count(*)::bigint from attempted$,
+    select count(*)::bigint from attempted$query$,
   array[0::bigint],
   'fieldworker cannot elevate own study role'
 );

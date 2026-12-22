@@ -5,7 +5,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
-select plan(11);
+select plan(12);
 
 insert into auth.users (
   id, instance_id, aud, role, email, encrypted_password,
@@ -126,10 +126,21 @@ select throws_ok(
 );
 
 select throws_ok(
-  $$select * from rhp_private.rhp_identity_linkage$$,
+  $select * from rhp_private.rhp_identity_linkage$,
   '42501',
   null,
   'application fieldworker cannot read identity linkage'
+);
+
+select throws_ok(
+  $update public.rhp_study_memberships
+    set role = 'principal_investigator'
+    where tenant_id = 'aaaaaaaa-0000-4000-8000-000000000001'
+      and study_id = 'aaaaaaaa-1000-4000-8000-000000000001'
+      and user_id = auth.uid()$,
+  '42501',
+  null,
+  'fieldworker cannot elevate own study role'
 );
 
 reset role;

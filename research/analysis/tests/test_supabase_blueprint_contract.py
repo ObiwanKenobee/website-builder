@@ -78,7 +78,7 @@ class SupabaseBlueprintContractTests(unittest.TestCase):
         self.assertIn("analyst is read-only", self.tests)
         self.assertIn("second tenant sees only its own study record", self.tests)
         self.assertIn("application fieldworker cannot read identity linkage", self.tests)
-        self.assertIn("select plan(11)", self.tests.lower())
+        self.assertIn("select plan(12)", self.tests.lower())
 
     def test_blueprint_is_not_mislabeled_as_a_migration(self):
         self.assertIn("NOT a deployable migration", self.sql)

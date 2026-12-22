@@ -358,6 +358,10 @@ as $function$
     where p.tenant_id = p_tenant_id
       and p.study_id = p_study_id
       and p.id = p_protocol_release_id
+      and rhp_private.current_user_has_study_role(
+        p_tenant_id, p_study_id,
+        array['principal_investigator', 'study_admin', 'data_steward', 'fieldworker']::text[]
+      )
       and p.release_status = 'approved'
       and p.ethics_review_status in ('approved', 'determined_not_human_subjects', 'not_required')
       and p.site_permission_status in ('approved', 'not_required')
@@ -399,6 +403,10 @@ as $function$
       and p.study_id = p_study_id
       and p.id = p_protocol_release_id
       and p.protocol_id = p_protocol_id
+      and rhp_private.current_user_has_study_role(
+        p_tenant_id, p_study_id,
+        array['principal_investigator', 'study_admin', 'data_steward', 'fieldworker']::text[]
+      )
       and p.release_status = 'approved'
       and p.ethics_review_status in ('approved', 'determined_not_human_subjects', 'not_required')
       and p.site_permission_status in ('approved', 'not_required')
@@ -449,6 +457,10 @@ as $function$
     where p.tenant_id = p_tenant_id
       and p.study_id = p_study_id
       and p.id = p_protocol_release_id
+      and rhp_private.current_user_has_study_role(
+        p_tenant_id, p_study_id,
+        array['principal_investigator', 'study_admin', 'data_steward', 'fieldworker']::text[]
+      )
       and p.release_status = 'approved'
       and latest.effective_at <= statement_timestamp()
       and (latest.expires_at is null or latest.expires_at > statement_timestamp())
@@ -679,7 +691,8 @@ grant select on public.rhp_tenants, public.rhp_studies,
   public.rhp_study_memberships, public.rhp_protocol_releases,
   public.rhp_protocol_indicator_map, public.rhp_observations,
   public.rhp_audit_events to authenticated;
-grant insert, update on public.rhp_study_memberships to authenticated;
+grant insert on public.rhp_study_memberships to authenticated;
+grant update (role, membership_status) on public.rhp_study_memberships to authenticated;
 grant insert on public.rhp_observations to authenticated;
 
 revoke all on rhp_private.rhp_consent_events, rhp_private.rhp_identity_linkage

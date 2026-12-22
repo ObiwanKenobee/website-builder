@@ -25,6 +25,7 @@ The data protocols translate the Platform's ethics, data-sovereignty and researc
 - [RHFF scoring-free analysis pipeline and input contract](../../research/analysis/README.md)
 - [RHFF analytical data dictionary](../../research/analysis/rhff-data-dictionary.csv)
 - [Fieldwork governance checks](../../src/lib/fieldwork-governance.ts)\n- [Secure research infrastructure architecture](../../docs/secure-research-infrastructure.md)\n- [Research data threat model](../../docs/research-data-threat-model.md)
+- [Supabase database blueprint and pgTAP isolation suite](../../supabase/README.md)
 
 If a study protocol, ethics condition, applicable law, data-sharing agreement or institutional policy imposes a stricter control, apply the stricter requirement and document the decision.
 

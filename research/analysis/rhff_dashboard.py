@@ -294,6 +294,78 @@ def summarize(rows, output: Path, minimum: int):
     }
 
 
+def write_data_package(output: Path, manifest: dict) -> Path:
+    """Write a Frictionless Data Package descriptor for derived run artifacts."""
+    resources = []
+    resource_specs = [
+        ("numeric_summary.csv", "Numeric indicator summaries", "text/csv"),
+        ("category_distribution.csv", "Categorical indicator distributions", "text/csv"),
+        ("response_status_summary.csv", "Response-state summaries", "text/csv"),
+        ("run_manifest.json", "Reproducibility and run manifest", "application/json"),
+    ]
+
+    for filename, title, media_type in resource_specs:
+        path = output / filename
+        if not path.is_file():
+            raise PipelineError(f"Expected analysis output is missing: {filename}")
+
+        resource = {
+            "name": path.stem.replace("_", "-"),
+            "title": title,
+            "path": filename,
+            "format": path.suffix.lstrip("."),
+            "mediatype": media_type,
+            "encoding": "utf-8",
+            "bytes": path.stat().st_size,
+            "hash": "sha256:" + sha256(path),
+        }
+
+        if path.suffix == ".csv":
+            with path.open("r", encoding="utf-8-sig", newline="") as stream:
+                header = next(csv.reader(stream), [])
+            numeric_fields = {"mean", "median", "minimum", "maximum"}
+            resource["profile"] = "tabular-data-resource"
+            resource["schema"] = {
+                "fields": [
+                    {
+                        "name": field,
+                        "type": "number" if field in numeric_fields else "string",
+                    }
+                    for field in header
+                ],
+                "missingValues": [""],
+            }
+
+        resources.append(resource)
+
+    descriptor = {
+        "profile": "data-package",
+        "name": "rhff-scoring-free-analysis",
+        "title": "RHFF Scoring-Free Analysis Outputs",
+        "description": (
+            "Derived descriptive summaries and a reproducibility manifest from one "
+            "scoring-free RHFF analysis run. This package does not contain source "
+            "observation rows or participant-level records. External release still "
+            "requires disclosure and authorization review."
+        ),
+        "created": manifest["run_timestamp_utc"],
+        "resources": resources,
+        "x-rhff": {
+            "pipeline_version": manifest["script_version"],
+            "input_sha256": manifest["input_sha256"],
+            "dictionary_sha256": manifest["dictionary_sha256"],
+            "composite_or_household_score_calculated": False,
+            "imputation_performed": False,
+            "causal_effect_estimated": False,
+        },
+    }
+    descriptor_path = output / "datapackage.json"
+    descriptor_path.write_text(
+        json.dumps(descriptor, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return descriptor_path
+
 def run(input_path: Path, output: Path, dictionary_path: Path, minimum: int):
     if minimum < 2:
         raise PipelineError("--min-cell-size must be at least 2")
@@ -315,6 +387,7 @@ def run(input_path: Path, output: Path, dictionary_path: Path, minimum: int):
         "dictionary_indicators": len(dictionary),
         "minimum_cell_size": minimum,
         "outputs": outputs,
+        "data_package_file": "datapackage.json",
         "composite_or_household_score_calculated": False,
         "imputation_performed": False,
         "causal_effect_estimated": False,
@@ -329,6 +402,7 @@ def run(input_path: Path, output: Path, dictionary_path: Path, minimum: int):
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+    write_data_package(output, manifest)
     return manifest
 
 
@@ -352,6 +426,7 @@ def main(argv=None):
         "status": "completed",
         "validated_rows": result["validated_rows"],
         "outputs": result["outputs"],
+        "data_package_file": result["data_package_file"],
         "composite_or_household_score_calculated": False,
     }, indent=2))
     return 0

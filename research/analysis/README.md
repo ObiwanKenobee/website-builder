@@ -48,6 +48,7 @@ Do not write sensitive source files or outputs into the public repository. Use t
 | category_distribution.csv | Component-level category counts; full distribution suppressed if any category is a small cell |
 | response_status_summary.csv | Component-level response-state counts; suppressed when any status is a small cell |
 | run_manifest.json | Software, run timestamp, input/dictionary SHA-256, record counts, suppression parameter and no-score statement |
+| datapackage.json | Frictionless Data Package descriptor for derived summaries and the run manifest, including relative paths, field schemas, byte sizes and SHA-256 hashes |
 
 Outputs include component code and value unit for traceability. Record IDs and unit codes are never released. Suppression does not eliminate differencing or contextual re-identification risk.
 
@@ -62,3 +63,12 @@ Archive in the secure study environment: input and hash; RHFF catalogue/data dic
 The synthetic example is fabricated test data, not evidence about any community. Run tests using:
 
 python3 -m unittest discover -s research/analysis/tests -v
+
+
+## Interoperable data package
+
+Each successful run also writes `datapackage.json` using the Frictionless Data Package metadata conventions. The descriptor identifies only derived summaries and the run manifest; it does not package the source observation CSV or participant-level records. CSV resources include a field schema, UTF-8 declaration, byte size and SHA-256 hash.
+
+The descriptor improves handoff and reproducibility, but it does not certify statistical validity, anonymization or permission to publish. Keep the output directory in the approved secure environment and complete the study's disclosure and release review before sharing any package externally.
+
+The optional Frictionless validator can be installed separately in a research/CI environment. It is intentionally not a runtime dependency of the standard-library-only RHFF pipeline.

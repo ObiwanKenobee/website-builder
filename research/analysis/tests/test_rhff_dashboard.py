@@ -70,6 +70,13 @@ class RhffDashboardTests(unittest.TestCase):
             saved = json.loads((output / "run_manifest.json").read_text(encoding="utf-8"))
             self.assertFalse(saved["imputation_performed"])
 
+    def test_repository_synthetic_example_matches_the_dictionary_contract(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "out"
+            manifest = run(EXAMPLE, output, DICTIONARY, 5)
+            self.assertEqual(manifest["validated_rows"], 12)
+            self.assertFalse(manifest["composite_or_household_score_calculated"])
+
     def test_split_components_are_summarized_separately(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

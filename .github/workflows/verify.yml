@@ -23,6 +23,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run RHFF analysis tests
+        run: python -m unittest discover -s research/analysis/tests -v
+
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
         with:

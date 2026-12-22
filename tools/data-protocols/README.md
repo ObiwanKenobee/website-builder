@@ -13,6 +13,7 @@ The data protocols translate the Platform's ethics, data-sovereignty and researc
 |---|---|
 | [Field data collection protocol](field-data-collection-protocol.md) | Pre-field readiness, consent, safe administration, supervision, stop rules and incident escalation |
 | [Data management protocol](data-management-protocol.md) | Data inventory, pseudonymization, access, storage, transfer, retention, deletion and reproducibility |
+| [Data entry and validation guide](data-entry-validation-guide.md) | Dictionary-driven browser prototype, validation rules, pipeline CSV mapping and secure-service release gates |
 
 ## Existing authoritative resources
 

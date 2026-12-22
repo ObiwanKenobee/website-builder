@@ -1,11 +1,11 @@
 # RHFF Scoring-Free Analysis Pipeline
 
-**Version:** 0.2 · 21 December 2026 · **Status:** Research tooling draft, not a validated statistical package.  
+**Version:** 0.2.1 · 22 December 2026 · **Status:** Research tooling draft, not a validated statistical package.  
 **Runtime:** Python 3.10+; standard library only.
 
 ## Purpose
 
-Validate de-identified observation records and produce descriptive summaries at indicator-component level without constructing scores. The pipeline checks schema, indicator IDs, declared authorization/consent states, response states and value types; summarizes numeric and categorical components separately; applies small-cell suppression; and records input/dictionary hashes.
+Validate de-identified observation records and produce descriptive summaries at indicator-component level without constructing scores. The pipeline checks schema, indicator IDs and their instrument IDs, declared authorization/consent states, response states and value types; summarizes numeric and categorical components separately; applies small-cell suppression; and records input/dictionary hashes.
 
 It does not calculate an RHFF score, weighted index, flourishing threshold, household ranking, causal effect or population estimate. It does not impute values or automatically disaggregate by personal attributes. X context and Q process measures remain separate from M1–M6 outcomes.
 

@@ -5,7 +5,7 @@
 
 ## Interactive studio
 
-The application exposes the [Measurement & Data Studio](/measurement), which starts with labelled synthetic examples and supports import of the pipeline's `numeric_summary.csv`, `category_distribution.csv`, `response_status_summary.csv` and optional `run_manifest.json`. Imported aggregate outputs remain in browser memory for the current session; the page does not connect to a participant database or upload files to a server. Users must confirm that outputs are approved for release before import.
+The application exposes the [Measurement & Data Studio](/measurement), which starts with labelled synthetic examples and supports import of the pipeline's `numeric_summary.csv`, `category_distribution.csv`, `response_status_summary.csv` and optional `run_manifest.json`. Imported aggregate outputs remain in browser memory for the current session; the page does not connect to a participant database or upload files to a server. Users must confirm that outputs are approved for release before import. The separate [Data Entry & Validation prototype](/collection) creates pipeline-input CSV files for fabricated testing only; it is not a secure collection environment.
 
 ## Purpose
 

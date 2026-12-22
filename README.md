@@ -471,7 +471,7 @@ Core commitments:
 6. People and communities have accessible routes to question, correct, restrict or seek remedy for relevant data uses.
 7. Community advisory decisions, independent ethics determinations and statutory rights cannot be overridden by the Steering Committee.
 
-The classifications and controls in [Data Sovereignty](governance/data-sovereignty.md) are minimum internal standards. Actual legal roles and obligations must be determined for each project and jurisdiction.
+The classifications and controls in [Data Sovereignty](governance/data-sovereignty.md) are minimum internal standards. Actual legal roles and obligations must be determined for each project and jurisdiction.\n\nThe [Secure Research Infrastructure Architecture](docs/secure-research-infrastructure.md) sets a gated target design for study-scoped access, separated identity/consent records, protected storage, audit, analysis and aggregate release. Its companion [Research Data Threat Model](docs/research-data-threat-model.md) records abuse cases and residual risks. The [Secure Research Platform Readiness Checklist](tools/data-protocols/secure-research-readiness-checklist.md) defines evidence required before any live use. These are design artefacts only: no secure research backend or production authorization is claimed.
 
 A draft implementation baseline is available in [the Fieldwork Governance Protocol](docs/governance/fieldwork-governance.md). It specifies consent, mandate, disclosure, evidence-provenance and production-readiness gates for community review. The pure policy contracts in `src/lib/fieldwork-governance.ts` are not yet wired into the local-only prototype and do not make it consent-managed, secure or production-ready.
 

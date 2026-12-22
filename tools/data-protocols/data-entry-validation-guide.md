@@ -63,7 +63,7 @@ A separate secure service is required. Its minimum architecture should include:
 - retention, participant-rights, incident response and approved deletion workflows;
 - independent security testing, accessibility review and operational monitoring.
 
-A Supabase or other database project should not be connected until a named institution/data controller has approved the data flow, location, processor terms, access model, retention and security design. A front-end check or a user checkbox is not a substitute for backend enforcement.
+A Supabase or other database project should not be connected until a named institution/data controller has approved the data flow, location, processor terms, access model, retention and security design. A front-end check or a user checkbox is not a substitute for backend enforcement. See the [Secure Research Infrastructure Architecture](../../docs/secure-research-infrastructure.md), [Research Data Threat Model](../../docs/research-data-threat-model.md) and [Secure Research Platform Readiness Checklist](secure-research-readiness-checklist.md). No connected database project is currently approved for RHP live research data.
 
 ## Release gates
 

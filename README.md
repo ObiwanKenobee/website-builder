@@ -19,6 +19,7 @@
 - [Vision, Mission & Objectives](#-vision-mission--objectives)
 - [Repository Structure](#-repository-structure)
 - [Platform Documentation](#-platform-documentation)
+- [Engineering Practice](#-engineering-practice)
 - [Research Programme](#-research-programme)
 - [Community of Practice](#-community-of-practice)
 - [The Regenerative Household Flourishing Framework](#-the-regenerative-household-flourishing-framework)
@@ -169,6 +170,12 @@ research/
 ├── protocols/                    # Study protocols and approval status
 └── instruments/                  # Blank research instruments and field guides
 
+engineering/
+├── README.md                     # Engineering mission, principles and stack
+├── architecture/overview.md      # Logical architecture and system invariants
+├── decisions/                     # Architecture Decision Records
+└── quality/verification-gates.md  # Engineering verification and release gates
+
 community/
 ├── README.md                     # Community-of-practice purpose, principles and status
 ├── fellowships/
@@ -217,6 +224,19 @@ The [docs/](docs/) directory contains the platform's shared orientation and refe
 - [Community of practice](community/README.md) — the proposed fellowship, event and learning-network programme, with status and establishment safeguards.
 
 These documents complement the research papers and evidence briefs. They clarify the Platform's shared concepts; they do not replace the evidence standards or validation requirements described in the Research Programme.
+
+## 🛠️ Engineering Practice
+
+The Platform's engineering approach is documented in [engineering/](engineering/README.md). It applies the maintainer's **Build · Learn · Serve · Impact** philosophy to a disciplined systems-craft practice: understand the problem, model the domain, preserve human authority, minimize data, test important boundaries and communicate limitations honestly.
+
+- [Engineering charter](engineering/README.md) — engineering mission, principles, current stack and delivery sequence.
+- [System architecture overview](engineering/architecture/overview.md) — application layers, evidence-to-outcome lifecycle and architectural invariants.
+- [Architecture decision records](engineering/decisions/README.md) — a durable record of consequential technical choices.
+- [ADR-0001: Local-first prototype boundary](engineering/decisions/ADR-0001-local-first-prototype.md) — why persistence and multi-user infrastructure remain deferred.
+- [Verification and release gates](engineering/quality/verification-gates.md) — typecheck, tests, lint, build, human review and release evidence.
+
+These documents describe engineering intent and current limitations; they are not a certification of production readiness, security or accessibility.
+
 
 ---
 
@@ -327,6 +347,7 @@ bun run dev
 Run the available checks before opening a pull request:
 
 ```bash
+bun run typecheck
 bun run test
 bun run lint
 bun run build

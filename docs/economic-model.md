@@ -1,8 +1,8 @@
 # Economic Model & Pricing Principles
 
 **Project:** Regenerative Home Platform (RHP)  
-**Version:** 0.2  
-**Status:** Proposed economic architecture with quantitative planning model; not an adopted fee schedule  
+**Version:** 0.3  
+**Status:** Proposed economic architecture with monthly cash, pipeline and sustainability controls; not an adopted fee schedule  
 **Date:** 22 December 2026
 
 ## 1. Executive position
@@ -243,3 +243,32 @@ The low/base/stretch sensitivity shows whether higher funding and engagement con
 ### Decision
 
 Use this model to identify the cost, pipeline and cash evidence still needed. Do not publish numeric tariffs until the assumptions have been validated, service capacity confirmed and the accountable contracting entity has approved a fee schedule.
+
+
+## 12. Monthly cash flow and working capital
+
+The workbook includes a 36-month monthly cash schedule. Its default blended collection assumption is 60% in the month of recognition, 25% in the following month and 15% two months later. Annual revenue is evenly phased by month and direct costs are assumed paid in the month incurred. Replace these placeholders with contract-specific payment milestones.
+
+Under the current base-case assumptions, the workbook calculates approximately KES 4.302 million in cumulative hypothetical financing draws to preserve a three-month reserve; a Month 36 reserve target of KES 1.0025 million; an unfunded Month 36 cash balance of approximately negative KES 3.300 million; and Month 36 receivables of approximately KES 499,583.
+
+The financing-draw amount is a modelled liquidity requirement, not secured finance, available cash or a fundraising target. The annual cash-flow tab retains its earlier collection convention and is a comparison only. See [Monthly Cash Flow & Working-Capital Methodology](../financial-model/monthly-cash-flow-methodology.md).
+
+## 13. Pipeline and institutional pricing
+
+The workbook includes a blank funding and contract pipeline. Stage probabilities (5%, 15%, 25%, 35%, 50%, 65%, 80%, 100%, and 0% for declined) are initial hypotheses, not observed conversion rates. Weighted pipeline is not cash or committed revenue. Only signed opportunities with verified authority, scope, payment schedule, restrictions, safeguards and delivery capacity may enter the operating forecast.
+
+The pricing worksheet calculates cost-plus floors from editable unit costs, overhead, contingency, target gross margin and rounding assumptions. Current indicative outputs are KES 510,000 for a scoped research engagement and KES 870,000 for an institutional implementation engagement. A sponsor-funded learning cohort is budgeted at KES 176,000 and is not charged to participating households. These figures are not market-tested tariffs or approved quotations.
+
+See [Funding & Contract Pipeline Governance](../financial-model/pipeline-governance.md) and [Financial Model Guide](../financial-model/README.md).
+
+## 14. Sustainability targets and cross-subsidy
+
+Proposed Year 1–3 guardrails are: largest single payer exposure at or below 60%, 45% and 35%; earned income share at or above 30%, 40% and 50%; operating break-even; and unrestricted cash reserves of 1, 3 and 6 months. These are targets, not achieved performance.
+
+The workbook proposes allocating eligible unrestricted surplus as follows: 35% to open research and public methods, 30% to community access and participation, 20% to digital commons and maintenance, and 15% to operating reserves. This applies only after direct costs, staff/supplier obligations, statutory liabilities, restricted grant commitments and the approved minimum reserve are satisfied. It is not automatic, and the current base case has zero eligible distributable surplus.
+
+Restricted grants remain ring-fenced unless their terms expressly permit otherwise. The allocation policy requires adoption by an identified accountable governing authority.
+
+See [Three-Year Financial Sustainability & Cross-Subsidy Policy](../financial-model/sustainability-policy.md).
+
+**Financial governance boundary:** Governance bodies in the repository remain proposed. Targets, probability weights and allocation percentages are proposals for review, not formal institutional policy until adopted.

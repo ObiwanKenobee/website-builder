@@ -31,6 +31,7 @@
 - [Governance](#-governance)
 - [Ethics & Data Sovereignty](#-ethics--data-sovereignty)
 - [Partners](#-partners)
+- [Economic Model & Pricing](#-economic-model--pricing)
 - [Citation](#-citation)
 - [License](#-license)
 - [Contact](#-contact)
@@ -466,6 +467,14 @@ The directory distinguishes research, policy, community governance, implementati
 ### Become a Partner
 
 Read the [partnership landscape](partners/README.md), then open an issue with the label `partnership` or contact the Secretariat.
+
+---
+
+## 💷 Economic Model & Pricing
+
+RHP proposes a blended public-interest economic model: keep research, frameworks and software open under their stated licences; fund community access through grants and institutional sponsors; and use transparent, scoped budgets for research, implementation and future managed services.
+
+The project does not charge households to participate or monetise household data. The current workspaces are local-first prototypes, so production software subscriptions are not yet offered. See the [Economic Model & Pricing Principles](docs/economic-model.md) and the [public pricing and engagement page](https://regenerativehome.org/pricing) for the proposed approach and current readiness boundaries.
 
 ---
 

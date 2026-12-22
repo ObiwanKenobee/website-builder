@@ -39,3 +39,20 @@ jobs:
 
       - name: Build for production
         run: bun run build
+
+  research-analysis:
+    name: Validate RHFF research analysis
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run scoring-free analysis tests
+        run: python -m unittest discover -s research/analysis/tests -v

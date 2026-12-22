@@ -277,6 +277,7 @@ export function RhffMeasurementStudio() {
           <nav aria-label="Measurement studio navigation">
             <Link to="/">Platform home</Link>
             <Link to="/research/">Research library</Link>
+            <Link to="/collection">Data entry prototype</Link>
             <a href="https://github.com/ObiwanKenobee/website-builder/tree/main/tools" target="_blank" rel="noreferrer">
               Tools repository <ArrowUpRight size={13} />
             </a>

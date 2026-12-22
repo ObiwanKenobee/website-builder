@@ -13,6 +13,7 @@ The data protocols translate the Platform's ethics, data-sovereignty and researc
 |---|---|
 | [Field data collection protocol](field-data-collection-protocol.md) | Pre-field readiness, consent, safe administration, supervision, stop rules and incident escalation |
 | [Data management protocol](data-management-protocol.md) | Data inventory, pseudonymization, access, storage, transfer, retention, deletion and reproducibility |
+| [Data entry and validation guide](data-entry-validation-guide.md) | Dictionary-driven browser prototype, validation rules, pipeline CSV mapping and secure-service release gates |\n| [Secure research platform readiness checklist](secure-research-readiness-checklist.md) | Staged governance, security, operations and controlled-pilot gates for a future live system |
 
 ## Existing authoritative resources
 
@@ -23,7 +24,8 @@ The data protocols translate the Platform's ethics, data-sovereignty and researc
 - [Research instrument register](../../research/instruments/README.md)
 - [RHFF scoring-free analysis pipeline and input contract](../../research/analysis/README.md)
 - [RHFF analytical data dictionary](../../research/analysis/rhff-data-dictionary.csv)
-- [Fieldwork governance checks](../../src/lib/fieldwork-governance.ts)
+- [Fieldwork governance checks](../../src/lib/fieldwork-governance.ts)\n- [Secure research infrastructure architecture](../../docs/secure-research-infrastructure.md)\n- [Research data threat model](../../docs/research-data-threat-model.md)
+- [Supabase database blueprint and pgTAP isolation suite](../../supabase/README.md)
 
 If a study protocol, ethics condition, applicable law, data-sharing agreement or institutional policy imposes a stricter control, apply the stricter requirement and document the decision.
 
@@ -48,4 +50,4 @@ Do not put confidential approvals, participant records, signed consent forms, co
 
 Stop or defer collection if consent cannot be freely given or understood, the setting is unsafe, a participant is being pressured, privacy cannot be protected, a required approval is absent or expired, an instrument version is not authorized, a data system is unavailable or compromised, or an unanticipated safeguarding concern requires escalation.
 
-A checklist does not establish lawful processing or genuine participant consent. Responsible human review remains necessary.
+A checklist does not establish lawful processing or genuine participant consent. Responsible human review remains necessary. The secure-infrastructure architecture and readiness checklist are design artefacts, not deployment approval.

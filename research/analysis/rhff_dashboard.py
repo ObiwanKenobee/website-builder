@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 INPUT_COLUMNS = {
     "record_id", "study_id", "protocol_id", "instrument_id", "instrument_version",
     "indicator_id", "component_code", "value_unit", "site_code", "unit_type", "unit_code",
@@ -124,6 +124,10 @@ def validate(rows, columns, dictionary):
         if indicator not in dictionary:
             raise PipelineError(f"Row {line}: unknown indicator_id {indicator}")
         spec = dictionary[indicator]
+        if row["instrument_id"] != spec["instrument_id"]:
+            raise PipelineError(
+                f"Row {line}: instrument_id must match {spec['instrument_id']} for indicator {indicator}"
+            )
 
         if spec["component_handling"] == "single" and row["component_code"] != "primary":
             raise PipelineError(f"Row {line}: single-component indicator must use component_code=primary")
@@ -361,7 +365,6 @@ def write_data_package(output: Path, manifest: dict) -> Path:
         encoding="utf-8",
     )
     return descriptor_path
-
 
 def run(input_path: Path, output: Path, dictionary_path: Path, minimum: int):
     if minimum < 2:

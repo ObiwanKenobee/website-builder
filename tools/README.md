@@ -22,6 +22,8 @@ The tools are designed to support researchers and participating communities. The
 | Survey instruments | Assemble proportionate, question-led RHFF survey modules from the existing instrument library | [Survey instrument guide](survey-instruments/README.md) |
 | Time-use modules | Specify individual time-use collection, activity coding, diary administration and quality checks | [Time-use guide](time-use-modules/README.md) |
 | Data protocols | Establish fieldwork controls, data lifecycle responsibilities, secure handling and reproducibility | [Data protocol guide](data-protocols/README.md) |
+
+The app also includes a [Data Entry & Validation prototype](/collection). It is for fabricated test records only; it does not provide secure storage, authentication or fieldwork authorization.
 | Dashboards | Define scoring-free, uncertainty-aware and disclosure-reviewed reporting | [Dashboard guide](dashboards/README.md) |
 
 The app's [Measurement & Data Studio](/measurement) provides a browser-session interface for exploring six-domain evidence, inspecting indicator provenance and reviewing response-quality and disclosure states. It starts with clearly labelled synthetic examples and can import the analysis pipeline's aggregate CSV outputs. It is not a live database or a field-data collection system.

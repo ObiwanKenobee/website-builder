@@ -10,6 +10,12 @@ sys.path.insert(0, str(ROOT))
 from rhff_dashboard import PipelineError, run  # noqa: E402
 
 DICTIONARY = ROOT / "rhff-data-dictionary.csv"
+EXAMPLE = ROOT / "examples/synthetic-observations.csv"
+with DICTIONARY.open("r", encoding="utf-8", newline="") as dictionary_stream:
+    INSTRUMENT_BY_INDICATOR = {
+        row["indicator_id"]: row["instrument_id"]
+        for row in csv.DictReader(dictionary_stream)
+    }
 COLUMNS = [
     "record_id", "study_id", "protocol_id", "instrument_id", "instrument_version",
     "indicator_id", "component_code", "value_unit", "site_code", "unit_type", "unit_code",
@@ -24,7 +30,7 @@ def observation(record_id, indicator_id, numeric="", category="", status="observ
         "record_id": record_id,
         "study_id": "SYNTHETIC-001",
         "protocol_id": "SYNTHETIC-PROT-001",
-        "instrument_id": "SYNTHETIC-INSTR",
+        "instrument_id": INSTRUMENT_BY_INDICATOR.get(indicator_id, "SYNTHETIC-INSTR"),
         "instrument_version": "0.1",
         "indicator_id": indicator_id,
         "component_code": component,
@@ -70,6 +76,7 @@ class RhffDashboardTests(unittest.TestCase):
             saved = json.loads((output / "run_manifest.json").read_text(encoding="utf-8"))
             self.assertFalse(saved["imputation_performed"])
 
+
             package = json.loads((output / "datapackage.json").read_text(encoding="utf-8"))
             self.assertEqual(package["profile"], "data-package")
             self.assertFalse(package["x-rhff"]["composite_or_household_score_calculated"])
@@ -87,6 +94,13 @@ class RhffDashboardTests(unittest.TestCase):
                 self.assertFalse(resource["path"].startswith("/"))
                 self.assertRegex(resource["hash"], r"^sha256:[0-9a-f]{64}$")
                 self.assertGreater(resource["bytes"], 0)
+
+    def test_repository_synthetic_example_matches_the_dictionary_contract(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "out"
+            manifest = run(EXAMPLE, output, DICTIONARY, 5)
+            self.assertEqual(manifest["validated_rows"], 12)
+            self.assertFalse(manifest["composite_or_household_score_calculated"])
 
     def test_split_components_are_summarized_separately(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -173,6 +187,14 @@ class RhffDashboardTests(unittest.TestCase):
             self.write_input(source, [observation("A1", "RHFF-NOT-REAL", numeric="20")])
             with self.assertRaises(PipelineError):
                 run(source, root / "out", DICTIONARY, 5)
+
+
+    def test_repository_synthetic_example_matches_the_dictionary_contract(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "out"
+            manifest = run(EXAMPLE, output, DICTIONARY, 5)
+            self.assertEqual(manifest["validated_rows"], 12)
+            self.assertFalse(manifest["composite_or_household_score_calculated"])
 
 
 if __name__ == "__main__":

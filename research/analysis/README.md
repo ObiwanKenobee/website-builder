@@ -1,11 +1,11 @@
 # RHFF Scoring-Free Analysis Pipeline
 
-**Version:** 0.2 · 21 December 2026 · **Status:** Research tooling draft, not a validated statistical package.  
+**Version:** 0.2.1 · 22 December 2026 · **Status:** Research tooling draft, not a validated statistical package.  
 **Runtime:** Python 3.10+; standard library only.
 
 ## Purpose
 
-Validate de-identified observation records and produce descriptive summaries at indicator-component level without constructing scores. The pipeline checks schema, indicator IDs, declared authorization/consent states, response states and value types; summarizes numeric and categorical components separately; applies small-cell suppression; and records input/dictionary hashes.
+Validate de-identified observation records and produce descriptive summaries at indicator-component level without constructing scores. The pipeline checks schema, indicator IDs and their instrument IDs, declared authorization/consent states, response states and value types; summarizes numeric and categorical components separately; applies small-cell suppression; and records input/dictionary hashes.
 
 It does not calculate an RHFF score, weighted index, flourishing threshold, household ranking, causal effect or population estimate. It does not impute values or automatically disaggregate by personal attributes. X context and Q process measures remain separate from M1–M6 outcomes.
 
@@ -48,7 +48,7 @@ Do not write sensitive source files or outputs into the public repository. Use t
 | category_distribution.csv | Component-level category counts; full distribution suppressed if any category is a small cell |
 | response_status_summary.csv | Component-level response-state counts; suppressed when any status is a small cell |
 | run_manifest.json | Software, run timestamp, input/dictionary SHA-256, record counts, suppression parameter and no-score statement |
-| datapackage.json | Frictionless Data Package descriptor for the three derived CSV summaries and run manifest, including relative paths, field schemas, byte sizes and SHA-256 hashes |
+| datapackage.json | Frictionless Data Package descriptor for derived summaries and the run manifest, including relative paths, field schemas, byte sizes and SHA-256 hashes |
 
 Outputs include component code and value unit for traceability. Record IDs and unit codes are never released. Suppression does not eliminate differencing or contextual re-identification risk.
 

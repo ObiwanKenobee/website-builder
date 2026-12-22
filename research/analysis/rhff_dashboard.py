@@ -357,7 +357,7 @@ def write_data_package(output: Path, manifest: dict) -> Path:
     }
     descriptor_path = output / "datapackage.json"
     descriptor_path.write_text(
-        json.dumps(descriptor, indent=2, ensure_ascii=False) + "\\n",
+        json.dumps(descriptor, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     return descriptor_path

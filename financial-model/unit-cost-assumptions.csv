@@ -1,0 +1,32 @@
+package,cost_component,quantity,unit,rate_KES,cost_KES,notes
+research_engagement,research_specialist_days,12,days,10000,120000,Illustrative rate; validate with actual researchers
+research_engagement,community_participation_accessibility,1,package,80000,80000,Participation and accessibility placeholder
+research_engagement,field_operations_local_logistics,1,package,60000,60000,Local field operations allowance
+research_engagement,governance_safeguarding_data_stewardship,1,package,35000,35000,Review and data stewardship placeholder
+research_engagement,technology_tools_analysis,1,package,20000,20000,Tools and analysis allowance
+research_engagement,learning_reporting_return_of_findings,1,package,35000,35000,Reporting and feedback allowance
+research_engagement,direct_delivery_total,,,,350000,Calculated from component rows
+research_engagement,allocated_overhead_rate,0.15,percent,,,Editable internal assumption
+research_engagement,fully_loaded_cost,,,,402500,Direct delivery plus 15 percent overhead
+research_engagement,target_gross_margin,0.20,percent,,,Editable internal assumption
+research_engagement,indicative_minimum_quote_rounded,,,,510000,Calculated floor rounded up to KES 10000; not a published price
+implementation_engagement,implementation_specialist_days,20,days,12000,240000,Illustrative rate; validate effort and partner rates
+implementation_engagement,community_participation_accessibility,1,package,100000,100000,Participation and accessibility budget
+implementation_engagement,field_operations_local_logistics,1,package,90000,90000,Travel and local operations placeholder
+implementation_engagement,governance_safeguarding_data_stewardship,1,package,50000,50000,Review and data stewardship placeholder
+implementation_engagement,technology_integration_materials,1,package,55000,55000,Technology and integration allowance
+implementation_engagement,learning_reporting_handover,1,package,65000,65000,Reporting, learning and handover allowance
+implementation_engagement,direct_delivery_total,,,,600000,Calculated from component rows
+implementation_engagement,allocated_overhead_rate,0.15,percent,,,Editable internal assumption
+implementation_engagement,fully_loaded_cost,,,,690000,Direct delivery plus 15 percent overhead
+implementation_engagement,target_gross_margin,0.20,percent,,,Editable internal assumption
+implementation_engagement,indicative_minimum_quote_rounded,,,,870000,Calculated floor rounded up to KES 10000; not a published price
+community_cohort,participants_supported,20,people,3000,60000,Participation support budget; not a household charge
+community_cohort,translation_accessibility,1,package,25000,25000,Translation and accessibility
+community_cohort,venue_transport_logistics,1,package,20000,20000,Venue and transport
+community_cohort,facilitator_days,3,days,10000,30000,Facilitation cost
+community_cohort,safeguarding_participant_support,1,package,15000,15000,Safeguarding and participant support
+community_cohort,feedback_reporting_return_of_findings,1,package,10000,10000,Feedback and accessible reporting
+community_cohort,direct_cohort_budget,,,,160000,Calculated from component rows
+community_cohort,allocated_overhead_rate,0.10,percent,,,Editable internal assumption
+community_cohort,sponsor_funding_requirement,,,,176000,Programme budget; never billed to households

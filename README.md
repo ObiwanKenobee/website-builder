@@ -170,6 +170,12 @@ research/
 ├── protocols/                    # Study protocols and approval status
 └── instruments/                  # Blank research instruments and field guides
 
+engineering/
+├── README.md                     # Engineering mission, principles and stack
+├── architecture/overview.md      # Logical architecture and system invariants
+├── decisions/                     # Architecture Decision Records
+└── quality/verification-gates.md  # Engineering verification and release gates
+
 community/
 ├── README.md                     # Community-of-practice purpose, principles and status
 ├── fellowships/

@@ -20,6 +20,7 @@
 - [Repository Structure](#-repository-structure)
 - [Platform Documentation](#-platform-documentation)
 - [Research Programme](#-research-programme)
+- [Measurement & Data Tools](#-measurement--data-tools)
 - [Community of Practice](#-community-of-practice)
 - [The Regenerative Household Flourishing Framework](#-the-regenerative-household-flourishing-framework)
 - [RHFF Measurement Engine Prototype](#-rhff-measurement-engine-prototype)
@@ -169,6 +170,13 @@ research/
 ├── protocols/                    # Study protocols and approval status
 └── instruments/                  # Blank research instruments and field guides
 
+tools/
+├── README.md                     # Measurement and data tools architecture
+├── survey-instruments/           # RHFF survey assembly and instrument guidance
+├── time-use-modules/             # Individual time-use specifications and diary
+├── data-protocols/               # Fieldwork, data management and security controls
+└── dashboards/                   # Scoring-free reporting and release standards
+
 community/
 ├── README.md                     # Community-of-practice purpose, principles and status
 ├── fellowships/
@@ -223,6 +231,17 @@ These documents complement the research papers and evidence briefs. They clarify
 ## 🔬 Research Programme
 
 Start with [`research/README.md`](research/README.md) for the research series, evidence standards and editorial principles. The [protocol directory](research/protocols/) contains proposed study designs and their approval status; the first is a Nakuru County household water-security concept protocol, not an authorization to begin fieldwork. The [instrument register](research/instruments/) contains six review-draft field tools mapped to that protocol; none is approved for participant use yet. The eight papers are in [`research/papers/`](research/papers/), with concise evidence syntheses in [`research/evidence-briefs/`](research/evidence-briefs/). Browse the collection through the platform's [Research Library](https://atlas-home-woad.vercel.app/research) after the feature branch is deployed.
+
+## 🧰 Measurement & Data Tools
+
+The [tools/](tools/README.md) directory connects the RHFF indicator catalogue and existing research instruments to practical survey assembly, individual time-use modules, field and data-management protocols, and dashboard release standards. It is designed as an operational layer—not a second indicator framework or a new authorization to collect data.
+
+- [Survey instruments](tools/survey-instruments/README.md) — module selection, item specifications and shared response conventions.
+- [Time-use modules](tools/time-use-modules/README.md) — individual diaries, activity coding and time-use interpretation.
+- [Data protocols](tools/data-protocols/README.md) — fieldwork readiness, secure data lifecycle and incident controls.
+- [Dashboards](tools/dashboards/README.md) — transparent, scoring-free reporting and disclosure review.
+
+All resources are review drafts. Participant work requires a study-specific protocol, responsible institution and data controller, required independent ethics and licensing/site approvals, tested instruments, safeguards and a secure data environment.
 
 ## 🤝 Community of Practice
 

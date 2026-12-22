@@ -209,7 +209,7 @@ function PricingPage() {
             <span><ShieldCheck size={16} /> No subscription for prototype software</span>
           </div>
           <div className="pricing-hero__foot">
-            <span>AN OPEN PUBLIC-INTEREST FOUNDATION</span>
+            <span>A PUBLIC-INTEREST KNOWLEDGE COMMONS</span>
             <span>BUILT FOR AFRICA · OPEN TO THE WORLD</span>
           </div>
         </div>

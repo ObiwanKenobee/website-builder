@@ -3,6 +3,10 @@
 **Status:** Dashboard design specification · review draft v0.1  
 **Framework:** RHFF v0.2 · six provisional measurement domains
 
+## Interactive studio
+
+The application exposes the [Measurement & Data Studio](/measurement), which starts with labelled synthetic examples and supports import of the pipeline's `numeric_summary.csv`, `category_distribution.csv`, `response_status_summary.csv` and optional `run_manifest.json`. Imported aggregate outputs remain in browser memory for the current session; the page does not connect to a participant database or upload files to a server. Users must confirm that outputs are approved for release before import.
+
 ## Purpose
 
 Dashboards should make evidence understandable without hiding uncertainty, collapsing distinct experiences or exposing people. The RHFF dashboard is a descriptive and learning interface—not a household scorecard, eligibility engine, public ranking or substitute for deliberation.

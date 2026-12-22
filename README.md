@@ -234,7 +234,7 @@ Start with [`research/README.md`](research/README.md) for the research series, e
 
 ## 🧰 Measurement & Data Tools
 
-The [tools/](tools/README.md) directory connects the RHFF indicator catalogue and existing research instruments to practical survey assembly, individual time-use modules, field and data-management protocols, and dashboard release standards. It is designed as an operational layer—not a second indicator framework or a new authorization to collect data.
+The [tools/](tools/README.md) directory connects the RHFF indicator catalogue and existing research instruments to practical survey assembly, individual time-use modules, field and data-management protocols, and dashboard release standards. It is designed as an operational layer—not a second indicator framework or a new authorization to collect data. Explore the [Measurement & Data Studio](/measurement) for synthetic examples or to import release-reviewed aggregate outputs from the scoring-free analysis pipeline.
 
 - [Survey instruments](tools/survey-instruments/README.md) — module selection, item specifications and shared response conventions.
 - [Time-use modules](tools/time-use-modules/README.md) — individual diaries, activity coding and time-use interpretation.

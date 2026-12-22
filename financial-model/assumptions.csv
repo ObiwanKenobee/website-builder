@@ -1,0 +1,23 @@
+category,key,unit,year_1,year_2,year_3,notes
+model_control,selected_scenario,choice,Base,Base,Base,Editable workbook control; Low/Base/Stretch
+model_control,opening_unrestricted_cash,KES,0,,,Set to actual unrestricted cash; zero is a neutral placeholder
+model_control,current_year_collection_rate,percent,0.85,,,Illustrative collection timing; replace with payment schedules
+model_control,hosted_service_readiness_gate,binary,0,,,Keep off until production-readiness evidence is accepted
+scenario,low_revenue_multiplier,x,0.65,,,Sensitivity multiplier; fixed costs held flat
+scenario,base_revenue_multiplier,x,1.00,,,Central planning case; not a forecast
+scenario,stretch_revenue_multiplier,x,1.35,,,Sensitivity only; requires added capacity
+revenue,public_good_grants_and_programme_funding,KES,1800000,3000000,4000000,Illustrative funding target; no award or pipeline assumed secured
+revenue,research_partnership_engagement_count,engagements,1,2,3,Only scoped engagements within team/partner capacity
+revenue,average_research_budget_per_engagement,KES,600000,700000,800000,Planning budget; not a published tariff
+revenue,institutional_implementation_engagement_count,engagements,1,2,3,Requires named delivery lead and accountable partners
+revenue,average_implementation_budget_per_engagement,KES,900000,1200000,1500000,Scope-dependent placeholder; validate with workplans and quotations
+revenue,hosted_institutional_service_customers,customers,0,0,4,Blocked by readiness gate; revenue remains zero while gate is off
+revenue,average_annual_managed_service_fee,KES,180000,180000,180000,Future price hypothesis only; service is not yet offered
+direct_cost,grants_and_sponsored_programmes,percent,0.80,,,Illustrative direct programme delivery share
+direct_cost,research_partnerships,percent,0.55,,,Illustrative direct cost ratio
+direct_cost,institutional_implementation,percent,0.60,,,Illustrative direct cost ratio
+direct_cost,hosted_institutional_services,percent,0.25,,,Future marginal servicing placeholder
+fixed_cost,core_team_and_delivery_leadership,KES_per_month,120000,180000,240000,Lean planning allowance; not verified payroll
+fixed_cost,technology_admin_and_workspace,KES_per_month,30000,45000,65000,Tools/finance/general operations placeholder
+fixed_cost,governance_compliance_and_insurance,KES_per_year,150000,250000,350000,Independent review/legal/admin/insurance placeholder
+investment,capital_expenditure_and_product_investment,KES_per_year,150000,250000,350000,Equipment/software/product investment placeholder

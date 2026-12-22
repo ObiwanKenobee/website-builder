@@ -1,8 +1,8 @@
 # Economic Model & Pricing Principles
 
 **Project:** Regenerative Home Platform (RHP)  
-**Version:** 0.1  
-**Status:** Proposed economic architecture for review; not an adopted fee schedule  
+**Version:** 0.2  
+**Status:** Proposed economic architecture with quantitative planning model; not an adopted fee schedule  
 **Date:** 22 December 2026
 
 ## 1. Executive position
@@ -213,3 +213,33 @@ The project should resolve these questions with its accountable leadership and p
 ---
 
 **Decision proposed:** Adopt the blended public-interest model as the basis for consultation. Keep the pricing page transparent and scope-based until delivery costs, contracting authority and production readiness are evidenced.
+
+
+## 11. Three-year financial model — version 0.1
+
+A formula-driven planning workbook accompanies this policy. The editable workbook is supplied separately as `RHP_Three_Year_Financial_Model_v0.1.xlsx`; its human-readable assumptions and methodology are maintained in [`financial-model/`](../financial-model/).
+
+### Base-case planning outputs
+
+| KES | Year 1 | Year 2 | Year 3 |
+|---|---:|---:|---:|
+| Revenue | 3,300,000 | 6,800,000 | 10,900,000 |
+| Gross contribution | 990,000 | 2,190,000 | 3,680,000 |
+| Operating result | (960,000) | (760,000) | (330,000) |
+| Closing cash, opening cash set to zero | (1,605,000) | (3,140,000) | (4,435,000) |
+
+The illustrative base case does **not** reach operating break-even within three years. Year 3 break-even revenue is approximately KES 11.88 million, leaving an estimated KES 977,446 revenue gap at the modeled contribution margin. The simplified annual cash schedule indicates a cumulative capital shortfall of KES 4.435 million; a separate three-month Year 3 fixed-cost reserve adds KES 1.0025 million.
+
+These are conditional spreadsheet outputs from editable placeholders—not actual accounts, forecasts, signed revenue, qualified pipeline, a grant target or a fundraising ask. Annual periods do not establish peak monthly working capital; a detailed monthly cash flow and validated engagement pipeline are needed before financing decisions.
+
+### Unit economics — internal cost floors only
+
+Under current editable cost assumptions, the workbook calculates a rounded indicative floor of KES 510,000 for a scoped research engagement and KES 870,000 for an institutional implementation engagement. A sponsor-funded community learning cohort is budgeted at KES 176,000. These are planning calculations, not market-tested rates or public price points; the cohort budget is not charged to households.
+
+### Scenario view
+
+The low/base/stretch sensitivity shows whether higher funding and engagement conversion could cover the fixed cost base. The stretch case holds fixed costs constant and is therefore optimistic if higher delivery volume requires additional capacity. See the workbook guide and CSV inputs for assumptions and limitations.
+
+### Decision
+
+Use this model to identify the cost, pipeline and cash evidence still needed. Do not publish numeric tariffs until the assumptions have been validated, service capacity confirmed and the accountable contracting entity has approved a fee schedule.

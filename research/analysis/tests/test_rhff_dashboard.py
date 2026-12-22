@@ -70,6 +70,24 @@ class RhffDashboardTests(unittest.TestCase):
             saved = json.loads((output / "run_manifest.json").read_text(encoding="utf-8"))
             self.assertFalse(saved["imputation_performed"])
 
+            package = json.loads((output / "datapackage.json").read_text(encoding="utf-8"))
+            self.assertEqual(package["profile"], "data-package")
+            self.assertFalse(package["x-rhff"]["composite_or_household_score_calculated"])
+            resource_names = {resource["name"] for resource in package["resources"]}
+            self.assertEqual(
+                resource_names,
+                {
+                    "numeric-summary",
+                    "category-distribution",
+                    "response-status-summary",
+                    "run-manifest",
+                },
+            )
+            for resource in package["resources"]:
+                self.assertFalse(resource["path"].startswith("/"))
+                self.assertRegex(resource["hash"], r"^sha256:[0-9a-f]{64}$")
+                self.assertGreater(resource["bytes"], 0)
+
     def test_split_components_are_summarized_separately(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

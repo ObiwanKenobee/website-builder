@@ -83,7 +83,7 @@ function Index() {
             <a href="#reflection">Reflection</a>
             <a href="#measurement-engine">Measurement engine</a>
             <a href="/research">Research library</a>
-            <Link to="/pricing">Pricing &amp; economics</Link>
+            <Link to="/pricing">Pricing</Link>
           </nav>
 
           <Link className="button button--small button--outline-light" to="/research/">

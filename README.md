@@ -26,6 +26,7 @@
 - [RHFF Measurement Engine Prototype](#-rhff-measurement-engine-prototype)
 - [Roadmap](#-roadmap)
 - [Getting Started](#-getting-started)
+- [Fieldwork Delivery & Outcome Traceability](#-fieldwork-delivery--outcome-traceability)
 - [Household Workspace Prototype](#-household-workspace-prototype)
 - [Community Intelligence & Decision Studio](#-community-intelligence--decision-studio)
 - [Contributing](#-contributing)
@@ -400,6 +401,14 @@ The homepage also includes a local-first community facilitation workbench with f
 Community notes are facilitator-entered and held in React memory only. This prototype does not automatically aggregate data from household workspaces, infer representation or consent, establish consensus, contact partners, or claim an institutional commitment unless the facilitator records that status. Refreshing or leaving the page clears the session. Do not enter personal names, exact household locations or sensitive personal data.
 
 A decision brief is a structured record, not proof of consent, democratic legitimacy, legal approval or impact. The qualitative trade-off review does not calculate a winner. Community governance, representation, consent, dissent, evidence quality, safeguarding and independent review must be established before live institutional use or multi-party data collection.
+
+## 🧭 Fieldwork Delivery & Outcome Traceability
+
+The third fieldwork layer connects reviewed evidence to decision briefs, proposed projects, accountable actions and human-reviewed outcome records. It preserves dated baselines, later observations, source limitations and contextual factors without calculating composite impact scores or inferring causation.
+
+See the [Fieldwork Delivery & Outcome Traceability specification](docs/fieldwork-delivery-traceability.md) and the [integration and verification gate](docs/integration-verification-gate.md).
+
+The current interface remains local-only. Records disappear when the page is refreshed or left. A recorded review is not an independent audit, proof of a valid mandate or authorization, or evidence that a project caused an observed change. Persistence and multi-party use remain blocked on the governance and security release gates.
 
 ## 🤝 Contributing
 
